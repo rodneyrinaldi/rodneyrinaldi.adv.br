@@ -28,7 +28,7 @@ const C = {
   line: "rgba(233, 216, 196, 0.13)",
 };
 
-type Art = { kind: "photo"; round: boolean } | { kind: "motif"; seeds: string[] } | { kind: "contact" };
+type Art = { kind: "photo" } | { kind: "motif"; seeds: string[] } | { kind: "contact" };
 type Card = { label: string; title: string; text: string; art: Art };
 
 /** What the image of a view says. Same texts as the page itself. */
@@ -41,7 +41,7 @@ export function cardOf(view: View, lang: Locale): Card | null {
         label: `${L(t.roleShort)} · ${site.contact.address.city}, ${site.contact.address.state}`,
         title: L(t.heroTitleA) + L(t.heroTitleB) + L(t.heroTitleC),
         text: "",
-        art: { kind: "photo", round: false },
+        art: { kind: "photo" },
       };
     case "situations":
       return { label: L(t.navSituations), title: L(t.situationsTitle), text: L(t.situationsDescription), art: { kind: "motif", seeds: situations.slice(0, 3).map((s) => s.id) } };
@@ -62,7 +62,7 @@ export function cardOf(view: View, lang: Locale): Card | null {
       return { label, title: x.title, text: x.summary, art: { kind: "motif", seeds: [r.id] } };
     }
     case "about":
-      return { label: L(t.navAbout), title: site.author.name, text: L(t.aboutDescription), art: { kind: "photo", round: true } };
+      return { label: L(t.navAbout), title: site.author.name, text: L(t.aboutDescription), art: { kind: "photo" } };
     case "help":
       return { label: L(t.navHelpShort), title: L(t.navHelp), text: L(t.helpDescription), art: { kind: "contact" } };
     case "privacy":
@@ -145,11 +145,7 @@ export function CardImage({ card, lang, assets }: { card: Card; lang: Locale; as
 
 function art(a: Art, lang: Locale, assets: Assets) {
   if (a.kind === "photo") {
-    return a.round ? (
-      <img src={assets.photo} width={320} height={320} style={{ borderRadius: 999, border: `6px solid ${C.surface}` }} alt="" />
-    ) : (
-      <img src={assets.photo} width={340} height={420} style={{ borderRadius: 28, objectFit: "cover", objectPosition: "50% 30%" }} alt="" />
-    );
+    return <img src={assets.photo} width={320} height={320} style={{ borderRadius: 999, border: `6px solid ${C.surface}` }} alt="" />;
   }
   if (a.kind === "contact") {
     const rows: [string, string][] = [
