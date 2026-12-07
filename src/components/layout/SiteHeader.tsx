@@ -1,0 +1,44 @@
+import { BookOpen, Compass, MessageCircle, User } from "lucide-react";
+import { pick, prefix, type Locale } from "@/lib/i18n";
+import { pathOf } from "@/lib/routes";
+import { t } from "@/lib/texts";
+import { Mark } from "../Brand";
+import { HeaderShell } from "./HeaderShell";
+import { Prefs } from "./Prefs";
+import styles from "./SiteHeader.module.css";
+
+/**
+ * Top bar, same on every page: mark and name, menu with icons (links open panels), theme and language.
+ * Same useful width as body and footer.
+ */
+export function SiteHeader({ lang }: { lang: Locale }) {
+  const items = [
+    { href: pathOf("situations", lang), label: pick(t.navSituations, lang), short: pick(t.navSituations, lang), Icon: Compass },
+    { href: pathOf("readings", lang), label: pick(t.navReadings, lang), short: pick(t.navReadings, lang), Icon: BookOpen },
+    { href: pathOf("about", lang), label: pick(t.navAbout, lang), short: pick(t.navAbout, lang), Icon: User },
+    { href: pathOf("help", lang), label: pick(t.navHelp, lang), short: pick(t.navHelpShort, lang), Icon: MessageCircle, primary: true },
+  ];
+  return (
+    <HeaderShell className={styles.header} solidClassName={styles.solid}>
+      <div className={`container ${styles.inner}`}>
+        <a href={prefix(lang) || "/"} className={styles.brand} aria-label={pick(t.homeLabel, lang)} data-home>
+          <Mark size={40} />
+          <span className={styles.name}>
+            <b>Rodney Rinaldi</b>
+            <small>{pick(t.role, lang)}</small>
+          </span>
+        </a>
+        <nav className={styles.nav} aria-label={pick(t.mainNav, lang)}>
+          {items.map(({ href, label, short, Icon, primary }) => (
+            <a key={href} href={href} className={primary ? `${styles.item} ${styles.primary}` : styles.item}>
+              <Icon className={styles.icon} aria-hidden="true" strokeWidth={2} />
+              <span className={styles.long}>{label}</span>
+              <span className={styles.short}>{short}</span>
+            </a>
+          ))}
+        </nav>
+        <Prefs lang={lang} />
+      </div>
+    </HeaderShell>
+  );
+}

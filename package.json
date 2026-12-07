@@ -1,0 +1,34 @@
+{
+  "name": "advogado-rodneyrinaldi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Página pessoal de Rodney Rinaldi, advogado: situações, como trabalho, leituras e contato, em português, inglês e espanhol.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run check:config && next build",
+    "start": "next start",
+    "check:config": "tsx scripts/check-config.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "5.3.2",
+    "@fontsource/nunito-sans": "5.3.0",
+    "lucide-react": "1.81.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

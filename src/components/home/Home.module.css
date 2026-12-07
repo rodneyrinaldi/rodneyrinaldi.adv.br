@@ -1,0 +1,393 @@
+/*
+  Home page: opening scene and its motion (D-008), section heads, card grids, method rail,
+  support + orbit, "Sou Rodney Rinaldi" with the photo frame, and the contact channels.
+  Movement is decoration only: text is complete without it.
+*/
+
+/* ---------- Opening ---------- */
+.hero {
+  position: relative;
+  min-height: min(100svh, 980px);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.layer {
+  transition: transform var(--duration-slow) var(--ease);
+  will-change: transform;
+}
+.skyTop {
+  stop-color: var(--sky-top);
+}
+.skyBottom {
+  stop-color: var(--sky-bottom);
+}
+.halo {
+  stop-color: var(--halo);
+}
+.hill1Top {
+  stop-color: var(--hill1-top);
+}
+.hill1Bottom {
+  stop-color: var(--hill1-bottom);
+}
+.hill2Top {
+  stop-color: var(--hill2-top);
+}
+.hill2Bottom {
+  stop-color: var(--hill2-bottom);
+}
+.hill3Top {
+  stop-color: var(--hill3-top);
+}
+.hill3Bottom {
+  stop-color: var(--hill3-bottom);
+}
+.stars {
+  fill: var(--stars);
+}
+.ring {
+  stroke: var(--rings);
+}
+.edge1 {
+  stroke: var(--edge1);
+}
+.edge2 {
+  stroke: var(--edge2);
+}
+.way {
+  stroke: var(--path);
+}
+.dot {
+  fill: var(--path);
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--bg) 93%, transparent) 0%, color-mix(in srgb, var(--bg) 58%, transparent) 42%, transparent 70%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 35%);
+}
+/* Above the scrim, below the text: lightens at night, darkens at dawn. */
+.pointerLight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), var(--pointer-light), transparent 60%);
+}
+.heroInner {
+  width: 100%;
+  padding-top: 140px;
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+.heroTitle {
+  font-weight: 300;
+  font-size: var(--title-hero);
+  max-width: 14ch;
+  margin-bottom: var(--space-5);
+}
+.heroTitle strong {
+  font-weight: 600;
+}
+.heroLead {
+  margin-bottom: var(--space-6);
+}
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: grid;
+  gap: 2px;
+  opacity: 0.7;
+}
+.cue span {
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--accent-ink);
+  border-bottom: 2px solid var(--accent-ink);
+  rotate: 45deg;
+  animation: cue 1.8s infinite;
+}
+.cue span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cue span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes cue {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    min-height: auto;
+    align-items: start;
+  }
+  .scene {
+    position: relative;
+    height: 56svh;
+    inset: auto;
+  }
+  .scrim,
+  .pointerLight {
+    height: 56svh;
+  }
+  .scrim {
+    background: linear-gradient(0deg, var(--bg) 0%, transparent 40%);
+  }
+  .heroInner {
+    padding-top: 0;
+    margin-top: -10svh;
+  }
+  .cue {
+    display: none;
+  }
+}
+
+/* ---------- Section heads and grids ---------- */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px 64px;
+  align-items: end;
+  margin-bottom: 44px;
+}
+.head p {
+  margin: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sectionLead {
+  margin-top: 18px;
+}
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .head,
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Method rail ---------- */
+.route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 56px;
+}
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27px;
+  height: 2px;
+  background: var(--line);
+}
+.rail i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--prog, 1) * 100%);
+  background: linear-gradient(90deg, var(--rail), var(--terracotta));
+}
+.rail b {
+  position: absolute;
+  top: -6px;
+  left: calc(var(--prog, 1) * 100%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: var(--radius-dot);
+  background: var(--terracotta);
+  box-shadow: 0 0 0 6px rgba(212, 149, 106, 0.18);
+}
+.step h3 {
+  margin-bottom: 10px;
+}
+.step p {
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+.stepIcon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-dot);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.stepIcon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-ink);
+}
+@media (max-width: 800px) {
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-left: 76px;
+  }
+  .rail {
+    left: 27px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+  }
+  .rail i {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: calc(var(--prog, 1) * 100%);
+  }
+  .rail b {
+    left: -6px;
+    top: calc(var(--prog, 1) * 100%);
+    margin: -7px 0 0;
+  }
+  .stepIcon {
+    position: absolute;
+    left: 0;
+    margin-top: -4px;
+  }
+}
+
+/* ---------- Support and orbit ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.support {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.orbit {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.orbit svg {
+  width: 100%;
+  height: 100%;
+}
+.orbitLine {
+  stroke: var(--orbit-line);
+}
+.orbitDotA {
+  fill: var(--orbit-dot-a);
+}
+.orbitDotB {
+  fill: var(--orbit-dot-b);
+}
+.orbitYou,
+.orbitMe {
+  fill: #f2ede5;
+  font-family: var(--font-display);
+}
+.orbitYou {
+  font-weight: 600;
+  font-size: 17px;
+}
+.orbitMe {
+  font-weight: 300;
+  font-size: 15px;
+}
+.spin {
+  transform-origin: 260px 260px;
+  animation: spin 90s linear infinite;
+}
+.spinBack {
+  animation-duration: 140s;
+  animation-direction: reverse;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orbit {
+    max-width: 340px;
+    order: -1;
+  }
+}
+@media (max-width: 420px) {
+  .support {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Me: the author's portrait ---------- */
+.frame {
+  position: relative;
+  width: 50%;
+  justify-self: end; /* next to the text */
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--frame-from), var(--frame-to));
+  box-shadow: 0 24px 50px var(--shadow-color);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.mePlace {
+  color: var(--text-soft);
+}
+@media (max-width: 860px) {
+  .frame {
+    max-width: 210px;
+    justify-self: start;
+    aspect-ratio: 1;
+  }
+}
+
+.helpActions {
+  margin-top: var(--space-5);
+}

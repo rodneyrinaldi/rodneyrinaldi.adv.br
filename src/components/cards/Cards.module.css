@@ -1,0 +1,89 @@
+/* Cards: situation, reading and support. One look, one hover; motif always in the top right corner. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 150px;
+  padding: 22px 76px 22px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease),
+    border-color var(--duration-base),
+    box-shadow var(--duration-base);
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-hover-border);
+  box-shadow: var(--shadow-card);
+}
+.motif {
+  position: absolute;
+  right: -26px;
+  top: -26px;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+}
+.motifSmall {
+  right: -24px;
+  top: -24px;
+  width: 100px;
+  height: 100px;
+}
+.icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-ink);
+  flex: none;
+}
+.title {
+  font: 600 1.125rem/1.3 var(--font-display);
+}
+.foot {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+
+.reading {
+  min-height: 220px;
+}
+.label {
+  color: var(--label);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+.readingTitle {
+  font: 400 1.375rem/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.support {
+  min-height: 0;
+  gap: 8px;
+  padding: 18px 64px 18px 18px;
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+  cursor: default;
+}
+.support .icon {
+  width: 22px;
+  height: 22px;
+}
+.supportTitle {
+  display: block;
+  color: var(--text);
+  font: 600 1.0625rem/1.3 var(--font-display);
+}
+
+@media (max-width: 640px) {
+  .card {
+    min-height: 0;
+  }
+}

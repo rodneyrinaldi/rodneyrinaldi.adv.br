@@ -1,0 +1,105 @@
+/**
+ * Every public address of the site, in the three languages (docs/requisitos.md, "Páginas e painéis").
+ * Single source: links, panels, the catch-all page, sitemap, hreflang and the language menu all use it.
+ *
+ * A "view" is a page independent of language ("about", "situation:familia"); pathOf() gives its address
+ * in one language and resolvePath() goes back from an address to the view.
+ */
+import { readings, situations } from "./content";
+import { DEFAULT_LOCALE, LOCALES, isLocale, pick, prefix, type Locale, type Tr } from "./i18n";
+
+const SECTIONS = {
+  situations: ["situacoes", "situations", "situaciones"],
+  readings: ["leituras", "readings", "lecturas"],
+  about: ["quem-sou", "about", "quien-soy"],
+  help: ["como-posso-ajudar", "how-can-i-help", "como-puedo-ayudar"],
+  privacy: ["privacidade", "privacy", "privacidad"],
+  sent: ["mensagem-enviada", "message-sent", "mensaje-enviado"],
+  failed: ["mensagem-nao-enviada", "message-not-sent", "mensaje-no-enviado"],
+} as const satisfies Record<string, Tr>;
+
+type Section = keyof typeof SECTIONS;
+export type View = "home" | Section | `situation:${string}` | `reading:${string}`;
+
+/** Views that open as panels over the page (D-007). "sent" and "failed" are plain pages (no JavaScript). */
+export const PANEL_SECTIONS: Section[] = ["situations", "readings", "about", "help", "privacy"];
+
+/** Every view, in sitemap order. */
+export function allViews(): View[] {
+  return [
+    "home",
+    "situations",
+    ...situations.map((s) => `situation:${s.id}` as View),
+    "readings",
+    ...readings.map((r) => `reading:${r.id}` as View),
+    "about",
+    "help",
+    "privacy",
+    "sent",
+    "failed",
+  ];
+}
+
+/** Path segments of a view after the language prefix ([] for home). */
+export function segmentsOf(view: View, lang: Locale): string[] {
+  if (view === "home") return [];
+  const [kind, id] = view.split(":");
+  if (kind === "situation") {
+    const s = situations.find((x) => x.id === id);
+    return s ? [pick(SECTIONS.situations, lang), pick(s.slug, lang)] : [];
+  }
+  if (kind === "reading") {
+    const r = readings.find((x) => x.id === id);
+    return r ? [pick(SECTIONS.readings, lang), pick(r.slug, lang)] : [];
+  }
+  return [pick(SECTIONS[kind as Section], lang)];
+}
+
+/** Address of a view in a language: "/quem-sou", "/en/about", "/es". */
+export function pathOf(view: View, lang: Locale): string {
+  const path = [prefix(lang), ...segmentsOf(view, lang)].join("/");
+  return path === "" ? "/" : path.startsWith("/") ? path : `/${path}`;
+}
+
+/** View for the segments after the language prefix, or null if the address does not exist. */
+export function viewOf(lang: Locale, segments: string[]): View | null {
+  if (segments.length === 0) return "home";
+  const [first, second, ...rest] = segments;
+  if (rest.length > 0) return null;
+  const section = (Object.keys(SECTIONS) as Section[]).find((k) => pick(SECTIONS[k], lang) === first);
+  if (!section) return null;
+  if (second === undefined) return section;
+  if (section === "situations") {
+    const s = situations.find((x) => pick(x.slug, lang) === second);
+    return s ? `situation:${s.id}` : null;
+  }
+  if (section === "readings") {
+    const r = readings.find((x) => pick(x.slug, lang) === second);
+    return r ? `reading:${r.id}` : null;
+  }
+  return null;
+}
+
+/** Language and view of a browser address ("/en/about" → en, about). */
+export function resolvePath(pathname: string): { lang: Locale; view: View } | null {
+  const parts = pathname.split("/").filter(Boolean).map(decodeURIComponent);
+  let lang: Locale = DEFAULT_LOCALE;
+  if (parts[0] && isLocale(parts[0]) && parts[0] !== DEFAULT_LOCALE) lang = parts.shift() as Locale;
+  const view = viewOf(lang, parts);
+  return view ? { lang, view } : null;
+}
+
+export function isPanelView(view: View): boolean {
+  const kind = view.split(":")[0];
+  return kind === "situation" || kind === "reading" || (PANEL_SECTIONS as string[]).includes(kind);
+}
+
+export function isPanelPath(pathname: string): boolean {
+  const found = resolvePath(pathname);
+  return !!found && isPanelView(found.view);
+}
+
+/** The same view in every language (hreflang and the language menu). */
+export function alternatesOf(view: View): Record<Locale, string> {
+  return Object.fromEntries(LOCALES.map((l) => [l, pathOf(view, l)])) as Record<Locale, string>;
+}

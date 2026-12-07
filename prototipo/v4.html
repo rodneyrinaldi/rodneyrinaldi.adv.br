@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodney Rinaldi Advogado v4</title>
+<meta name="claude:search" content="Quarta versão do protótipo de página pessoal de advogado, com escolha de tema escuro ou claro e de idioma português, inglês ou espanhol. Home em rolagem com cena em camadas e movimento; situações, leituras, quem sou e contato abrem em painéis sobre a página, sem saltos de rolagem.">
+<script>
+/* tema e idioma antes de desenhar, para não piscar */
+{let m=null,l=null;try{m=localStorage.getItem('rr-mode');l=localStorage.getItem('rr-lang')}catch(e){}
+const q=new URLSearchParams(location.search);m=q.get('mode')||m;l=q.get('lang')||l;
+const r=document.documentElement,vt=r.getAttribute('data-theme');
+r.dataset.mode=m||(vt==='light'||vt==='dark'?vt:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+const n=(navigator.language||'pt').slice(0,2);r.dataset.lang=l||(n==='en'||n==='es'?n:'pt');}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* v4: v2 (escuro) e v3 (claro) num só arquivo, com escolha de tema e de idioma (pt, en, es)
+   VOICE  sóbrio, sereno e seguro; fala com a pessoa, não sobre o advogado
+   IDEA   conversa numa mesa bem iluminada; tudo se abre por cima, sem tirar a pessoa do lugar
+   PICTURE horizonte em camadas com luz quente e um caminho até ela; noite no escuro, amanhecer no claro
+   TYPE   Manrope 300 nos títulos + Nunito Sans no texto
+   LAYOUT home em rolagem contínua; situações, leituras, quem sou e ajuda em painéis com endereço (#) */
+:root{--pet-d:#1F5C6B;--ter:#D4956A;--areia:#E9D8C4;--r-s:12px;--r-l:18px;--disp:"Manrope",system-ui,sans-serif;--text:"Nunito Sans",system-ui,sans-serif}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0A1418;--bgrgb:10,20,24;--bg2:#0E1C21;--panel:#12252C;--line:rgba(233,216,196,.13);--ink:#F2EDE5;--mute:#A9B8BB;--pet:#3A8E9E;--sal:#8FA98F;--hi:#E9D8C4;--hi2:#D4956A;--shc:0,0,0;--sha:.4;--hov:rgba(255,255,255,.07);--sheet:rgba(18,37,44,.95);--ovl:rgba(5,10,12,.55);--foot:#081114;--fr1:#16323A;--fr2:#0B1A1F;--sky1:#071114;--sky2:#123139;--h1a:#1D4A55;--h1b:#143740;--h2a:#16393F;--h2b:#0F272D;--h3a:#0F262C;--h3b:#0A1A1E;--e1:#3A8E9E;--e2:#8FA98F;--star:#E9D8C4;--staro:.55;--ring:#E9D8C4;--way:#D4956A;--halo:.35;--orb:#E9D8C4;--o2a:#E9D8C4;--o2b:#3A8E9E;--ph1:#1F5C6B;--ph2:#0A1418;--icn:var(--hi2);--spot:rgba(233,216,196,.09)}
+:root[data-mode=light]{color-scheme:light;--bg:#FBFAF7;--bgrgb:251,250,247;--bg2:#F3EFE8;--panel:#FFFFFF;--line:rgba(28,42,48,.12);--ink:#1C2A30;--mute:#4E5D63;--pet:#2F7F8F;--sal:#6E8C6E;--hi:#1F5C6B;--hi2:#B0683A;--shc:28,42,48;--sha:.12;--hov:rgba(28,42,48,.06);--sheet:rgba(255,255,255,.96);--ovl:rgba(28,42,48,.28);--foot:#EEF1F1;--fr1:#F3E6D6;--fr2:#DCE8E7;--sky1:#F6E9DA;--sky2:#FBF7F1;--h1a:#9DBFC0;--h1b:#C3D8D6;--h2a:#C9DCD5;--h2b:#E3ECE7;--h3a:#F1F0EA;--h3b:#FBFAF7;--e1:#1F5C6B;--e2:#6E8C6E;--star:#B0683A;--staro:.25;--ring:#B0683A;--way:#B0683A;--halo:.45;--orb:#1C2A30;--o2a:#1F5C6B;--o2b:#D4956A;--ph1:#9DBFC0;--ph2:#FBFAF7;--icn:var(--hi2);--spot:rgba(28,42,48,.2)}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;transition:background .4s,color .4s}
+a{color:inherit}
+svg{max-width:100%}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,52px)}
+h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.lead{font-size:19px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r-s);font:600 16px/1 var(--text);text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s}
+.btn:hover{border-color:var(--hi)}
+.btn.main{background:var(--ter);border-color:var(--ter);color:#1B1410}
+.btn.main:hover{background:#E0A57C}
+.btn svg,.ico{width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid var(--hi2);outline-offset:3px}
+#pt:focus{outline:none}
+.note{font-size:13px;color:var(--mute);margin:0}
+
+/* cabeçalho */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px,calc((100% - 1240px) / 2));background:linear-gradient(180deg,rgba(var(--bgrgb),.9),rgba(var(--bgrgb),0));transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(var(--bgrgb),.92);backdrop-filter:blur(14px);box-shadow:0 8px 26px rgba(var(--shc),var(--sha))}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--pet-d);display:grid;place-items:center;font:700 19px/1 var(--disp);color:#fff;box-shadow:0 4px 14px rgba(var(--shc),.3)}
+.brand b{display:block;font:600 16px/1.15 var(--disp)}
+.brand small{display:block;font-size:13px;color:var(--mute)}
+.nav{display:flex;gap:2px}
+.nav a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-s);text-decoration:none;font-size:15px;font-weight:600;transition:background .2s}
+.nav a:hover,.pref:hover{background:var(--hov)}
+.nav a.cta{border:1px solid var(--line)}
+.nav .ico{width:18px;height:18px;stroke:var(--icn)}
+.nav .s{display:none}
+.prefs{position:relative;display:flex;gap:4px;padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}
+.pref{display:flex;align-items:center;gap:6px;min-width:44px;min-height:44px;justify-content:center;padding:0 10px;border-radius:var(--r-s);border:0;background:transparent;color:var(--ink);font:700 13px/1 var(--text);cursor:pointer}
+.pref .ico{width:18px;height:18px;stroke:var(--icn)}
+.langs{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:170px;padding:6px;border-radius:var(--r-s);background:var(--sheet);border:1px solid var(--line);box-shadow:0 16px 40px rgba(var(--shc),var(--sha))}
+.langs[hidden]{display:none}
+.langs button{display:flex;justify-content:space-between;gap:12px;min-height:42px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 15px/1 var(--text);cursor:pointer;text-align:left}
+.langs button:hover{background:var(--hov)}
+.langs button[aria-checked=true]::after{content:"";width:8px;height:8px;margin-top:auto;margin-bottom:auto;border-radius:50%;background:var(--ter)}
+@media(max-width:1080px){.brand span:last-child{display:none}}
+@media(max-width:860px){.nav a{flex-direction:column;gap:3px;padding:6px 8px;font-size:12px}.nav .l{display:none}.nav .s{display:block}.nav a.cta{border:0}}
+@media(max-width:600px){.prefs{position:fixed;right:12px;bottom:12px;padding:4px;margin:0;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet);box-shadow:0 10px 30px rgba(var(--shc),var(--sha))}.langs{top:auto;bottom:calc(100% + 8px)}.nav a{padding:6px 6px}}
+
+/* abertura */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;z-index:-2}
+.scene svg{width:100%;height:100%;display:block}
+.scene stop,.scene path,.scene circle,.scene rect{transition:fill .5s,stop-color .5s,stroke .5s}
+.ly{transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),var(--spot),transparent 60%)}
+.scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--bgrgb),.93) 0%,rgba(var(--bgrgb),.58) 42%,transparent 70%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero-in{padding:140px max(5vw,16px) clamp(56px,8vw,104px);max-width:calc(1240px + 2 * max(5vw,16px));width:100%;margin:0 auto}
+.hero h1{font-weight:300;font-size:clamp(40px,6vw,78px);max-width:14ch;margin-bottom:24px}
+.hero h1 strong{font-weight:600}
+.hero .lead{margin-bottom:32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:grid;gap:2px;opacity:.7}
+.cue span{width:14px;height:14px;border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);rotate:45deg;animation:cue 1.8s infinite}
+.cue span:nth-child(2){animation-delay:.2s}.cue span:nth-child(3){animation-delay:.4s}
+@keyframes cue{0%,100%{opacity:.15}50%{opacity:1}}
+@media(max-width:700px){.hero{min-height:auto;align-items:start}.scene{position:relative;height:56svh;inset:auto}.scrim{background:linear-gradient(0deg,var(--bg) 0%,transparent 40%);height:56svh}.hero-in{padding-top:0;margin-top:-10svh}.cue{display:none}}
+
+/* cartões */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile,.res li{position:relative;display:flex;flex-direction:column;gap:10px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.tile{min-height:150px;padding:22px 76px 22px 22px;text-decoration:none}
+.tile:hover,.res li:hover{transform:translateY(-3px);border-color:rgba(212,149,106,.55);box-shadow:0 14px 30px rgba(var(--shc),var(--sha))}
+.tile .ico,.res li .ico{stroke:var(--hi);width:24px;height:24px}
+.tile b{font:600 18px/1.3 var(--disp)}
+.tile small{color:var(--mute);font-size:14px;margin-top:auto}
+.motif{position:absolute;right:-20px;top:-20px;width:96px;height:96px}
+.tile.read{min-height:220px}
+.tile.read b{font-weight:400;font-size:22px}
+.tile .tag{margin:0;color:var(--sal);font-weight:700}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.head{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+
+/* método */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:56px}
+.rail{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.rail i{position:absolute;inset:0 auto 0 0;width:calc(var(--prog,0)*100%);background:linear-gradient(90deg,var(--pet),var(--ter))}
+.rail b{position:absolute;top:-6px;left:calc(var(--prog,0)*100%);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ter);box-shadow:0 0 0 6px rgba(212,149,106,.18)}
+.step .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);margin-bottom:24px;position:relative}
+.step .n svg{width:24px;height:24px;stroke:var(--hi)}
+.step h3{margin-bottom:10px}
+.step p{color:var(--mute);font-size:16px}
+@media(max-width:800px){.route{grid-template-columns:minmax(0,1fr);gap:28px;padding-left:76px}.rail{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.rail i{inset:0 0 auto 0;width:auto;height:calc(var(--prog,0)*100%)}.rail b{left:-6px;top:calc(var(--prog,0)*100%)}.step .n{position:absolute;left:0;margin-top:-4px}}
+
+/* rede e quem sou */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.orbit{aspect-ratio:1;max-width:500px;width:100%;justify-self:center}
+.orbit svg{width:100%;height:100%}
+.spin{transform-origin:260px 260px;animation:spin 90s linear infinite}
+.spin.rev{animation-duration:140s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;padding:0;list-style:none}
+.res li{gap:8px;padding:18px 64px 18px 18px;font-size:14px;color:var(--mute);cursor:default}
+.res li .ico{width:22px;height:22px}
+.res li .motif{right:-18px;top:-18px;width:80px;height:80px}
+.res b{display:block;color:var(--ink);font:600 17px/1.3 var(--disp)}
+@media(max-width:420px){.res{grid-template-columns:minmax(0,1fr)}}
+.frame{position:relative;aspect-ratio:4/5;border-radius:var(--r-l);overflow:hidden;background:linear-gradient(160deg,var(--fr1),var(--fr2));box-shadow:0 24px 50px rgba(var(--shc),var(--sha))}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame .tag{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 14px;border-radius:var(--r-s);background:var(--sheet);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.orbit{max-width:340px;order:-1}.frame{max-width:420px;aspect-ratio:1}}
+
+/* contato */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.ways.stack{grid-template-columns:minmax(0,1fr);margin-top:24px}
+.way{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:border-color .25s,box-shadow .25s}
+.way:hover{border-color:rgba(212,149,106,.55);box-shadow:0 14px 30px rgba(var(--shc),var(--sha))}
+.way .ico{width:26px;height:26px;stroke:var(--icn);margin-top:2px}
+.way b{display:block;font:600 17px/1.3 var(--disp);margin-bottom:4px}
+.way span{color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.or{display:flex;align-items:center;gap:16px;margin:28px 0 20px;color:var(--mute);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.place{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;color:var(--mute);font-size:15px}
+.place .ico{vertical-align:-4px;stroke:var(--icn)}
+@media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;color:var(--hi)}
+input,textarea{width:100%;margin-top:6px;padding:13px 14px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 var(--text)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ter)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ter);flex:none}
+.trap{position:absolute;left:-9999px}
+.ok{display:none;padding:14px;border-radius:var(--r-s);background:rgba(143,169,143,.18);font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+
+/* rodapé */
+footer{position:relative;background:var(--foot);box-shadow:0 -12px 36px rgba(var(--shc),var(--sha));padding:56px max(5vw,16px) 28px;color:var(--mute);font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:36px}
+footer h4{margin:0 0 14px;font:600 15px/1.2 var(--disp);color:var(--hi)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .who{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+footer .who b{display:block;color:var(--ink);font:600 17px/1.2 var(--disp)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* painel */
+.ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:var(--ovl);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+.ov.on{opacity:1}
+.ov[hidden]{display:none}
+.sheet{width:min(920px,100%);max-height:calc(100svh - 48px);display:flex;flex-direction:column;border-radius:var(--r-l);background:var(--sheet);border:1px solid var(--line);box-shadow:0 30px 80px rgba(var(--shc),calc(var(--sha) * 1.6));overflow:hidden;transform:translateY(14px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ov.on .sheet{transform:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(var(--shc),calc(var(--sha) * .6));position:relative;z-index:1}
+.trail{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--mute)}
+.trail a{text-decoration:none}
+.trail a:hover{color:var(--ink)}
+.trail i{font-style:normal;opacity:.5}
+.ctl{display:flex;gap:6px;flex:none}
+.ctl button{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:var(--r-s);border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 var(--text);cursor:pointer}
+.ctl button:hover{background:var(--hov)}
+.ctl .ico{width:18px;height:18px}
+.pb{overflow-y:auto;padding:clamp(24px,4vw,48px);overscroll-behavior:contain}
+.pb h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px}
+.pb h3{font-size:18px;margin:30px 0 12px;color:var(--hi)}
+.pb ul,.pb ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)}
+.pb li b{color:var(--ink)}
+.pb p{color:var(--mute)}
+.pb .lead{color:var(--ink);opacity:.9}
+.pb .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 36px}
+.pb .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pb .list{display:grid;gap:10px;margin-top:8px}
+.pb .list .tile{min-height:0}
+.bio{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:8px}
+.bio .frame{aspect-ratio:1;border-radius:50%}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.pn a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r-s);text-decoration:none;font-size:15px;color:var(--mute);max-width:48%}
+.pn a:hover{color:var(--ink);background:var(--hov)}
+.pn a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn a:last-child{margin-left:auto;text-align:right}
+.pn:empty{display:none}
+@media(max-width:640px){.ov{padding:0}.sheet{max-height:100svh;height:100svh;border-radius:0}.bar{padding-left:16px}.ctl .t{display:none}.pb .cols{grid-template-columns:minmax(0,1fr)}.bio{grid-template-columns:96px minmax(0,1fr);gap:16px}}
+
+.proto{position:fixed;left:14px;bottom:14px;z-index:30;padding:8px 12px;border-radius:var(--r-s);background:var(--ter);color:#1B1410;font:700 12px/1 var(--text)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ly{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#" data-home>
+    <span class="mark">R</span>
+    <span><b>Rodney Rinaldi</b><small data-t="role"></small></span>
+  </a>
+  <nav class="nav" data-ta="navLabel">
+    <a href="#situacoes"><svg data-i="compass"></svg><span class="l" data-t="nSit"></span><span class="s" data-t="nSit"></span></a>
+    <a href="#leituras"><svg data-i="book"></svg><span class="l" data-t="nRead"></span><span class="s" data-t="nRead"></span></a>
+    <a href="#quem-sou"><svg data-i="user"></svg><span class="l" data-t="nWho"></span><span class="s" data-t="nWho"></span></a>
+    <a class="cta" href="#como-posso-ajudar"><svg data-i="chat"></svg><span class="l" data-t="nHelp"></span><span class="s" data-t="nHelpS"></span></a>
+  </nav>
+  <div class="prefs">
+    <button class="pref" type="button" id="b-mode"><svg data-i="moon" id="mode-ico"></svg></button>
+    <button class="pref" type="button" id="b-lang" aria-haspopup="true" aria-expanded="false"><svg data-i="globe"></svg><span id="lang-code">PT</span></button>
+    <div class="langs" id="langs" role="menu" hidden>
+      <button type="button" role="menuitemradio" data-l="pt">Português</button>
+      <button type="button" role="menuitemradio" data-l="en">English</button>
+      <button type="button" role="menuitemradio" data-l="es">Español</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2C29A"/><stop offset=".55" stop-color="#D4956A"/><stop offset="1" stop-color="#A9643E"/></radialGradient>
+        <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:#E0A070;stop-opacity:var(--halo)"/><stop offset="1" stop-color="#D4956A" stop-opacity="0"/></radialGradient>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h1a)"/><stop offset="1" style="stop-color:var(--h1b)"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h2a)"/><stop offset="1" style="stop-color:var(--h2b)"/></linearGradient>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h3a)"/><stop offset="1" style="stop-color:var(--h3b)"/></linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#sky)"/>
+      <g class="ly" data-d="6"><g id="stars" style="fill:var(--star);opacity:var(--staro)"></g></g>
+      <g class="ly" data-d="10">
+        <circle cx="1130" cy="390" r="330" fill="url(#halo)"/>
+        <circle cx="1130" cy="390" r="150" fill="url(#sun)"/>
+        <circle cx="1130" cy="390" r="200" fill="none" style="stroke:var(--ring)" stroke-opacity=".17"/>
+        <circle cx="1130" cy="390" r="262" fill="none" style="stroke:var(--ring)" stroke-opacity=".12" stroke-dasharray="2 10"/>
+      </g>
+      <g class="ly" data-d="18"><path d="M0 640 C220 560 420 600 640 560 S1040 470 1260 540 S1520 560 1600 520 V1000 H0Z" fill="url(#h1)"/><path d="M0 640 C220 560 420 600 640 560 S1040 470 1260 540 S1520 560 1600 520" fill="none" style="stroke:var(--e1)" stroke-opacity=".45"/></g>
+      <g class="ly" data-d="28"><path d="M0 740 C260 670 520 720 760 680 S1180 610 1400 690 S1560 700 1600 680 V1000 H0Z" fill="url(#h2)"/><path d="M0 740 C260 670 520 720 760 680 S1180 610 1400 690 S1560 700 1600 680" fill="none" style="stroke:var(--e2)" stroke-opacity=".4"/></g>
+      <g class="ly" data-d="44">
+        <path d="M0 850 C300 790 600 840 880 800 S1380 760 1600 800 V1000 H0Z" fill="url(#h3)"/>
+        <path id="way" d="M640 1000 C700 900 820 860 900 800 S1040 700 1060 640 S1100 560 1130 540" fill="none" style="stroke:var(--way)" stroke-width="2.2" stroke-dasharray="1 9" stroke-linecap="round"/>
+        <circle r="7" style="fill:var(--way)" id="dot"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#way"/></animateMotion></circle>
+      </g>
+    </svg>
+  </div>
+  <div class="scrim"></div>
+  <div class="spot"></div>
+  <div class="hero-in">
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="acts">
+      <a class="btn main" href="#situacoes"><span data-t="cta1"></span><svg data-i="arrow"></svg></a>
+      <a class="btn" href="#como-posso-ajudar" data-t="nHelp"></a>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head"><h2 data-t="sitH"></h2><p class="lead" data-t="sitLead"></p></div>
+    <div class="cards" id="sit-cards"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-t="workH"></h2>
+    <p class="lead" style="margin-top:18px" data-t="workLead"></p>
+    <div class="route" id="route">
+      <div class="rail" aria-hidden="true"><i></i><b></b></div>
+      <div class="step"><div class="n"><svg data-i="talk"></svg></div><h3 data-t="s1h"></h3><p data-t="s1p"></p></div>
+      <div class="step"><div class="n"><svg data-i="search"></svg></div><h3 data-t="s2h"></h3><p data-t="s2p"></p></div>
+      <div class="step"><div class="n"><svg data-i="split"></svg></div><h3 data-t="s3h"></h3><p data-t="s3p"></p></div>
+      <div class="step"><div class="n"><svg data-i="check"></svg></div><h3 data-t="s4h"></h3><p data-t="s4p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <h2 data-t="netH"></h2>
+      <p class="lead" style="margin-top:20px" data-t="netLead"></p>
+      <ul class="res" id="res"></ul>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <circle cx="260" cy="260" r="236" fill="none" style="stroke:var(--orb)" stroke-opacity=".12"/>
+        <circle cx="260" cy="260" r="170" fill="none" style="stroke:var(--orb)" stroke-opacity=".16" stroke-dasharray="3 8"/>
+        <circle cx="260" cy="260" r="104" fill="none" style="stroke:var(--orb)" stroke-opacity=".2"/>
+        <g class="spin" id="o1"></g><g class="spin rev" id="o2"></g>
+        <circle cx="260" cy="260" r="62" fill="#1F5C6B"/>
+        <circle cx="260" cy="260" r="62" fill="none" stroke="#D4956A" stroke-width="2"/>
+        <text x="260" y="254" text-anchor="middle" fill="#F2EDE5" font-family="Manrope" font-weight="600" font-size="17" data-t="you"></text>
+        <text x="260" y="276" text-anchor="middle" fill="#F2EDE5" font-family="Manrope" font-weight="300" font-size="15" data-t="andMe"></text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="frame" id="photo"></div>
+    <div>
+      <h2 data-t="whoH"></h2>
+      <p class="lead" style="margin-top:20px" data-t="whoLead"></p>
+      <p style="color:var(--mute)" data-t="whoPlace"></p>
+      <div class="acts" style="margin-top:28px">
+        <a class="btn" href="#quem-sou" data-t="whoBtn"></a>
+        <a class="btn main" href="#como-posso-ajudar" data-t="nHelp"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head"><h2 data-t="readH"></h2><p class="lead" data-t="readLead"></p></div>
+    <div class="cards" id="read-cards"></div>
+    <p class="note" style="margin-top:18px" data-t="sampleReads"></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-t="nHelp"></h2>
+    <p class="lead" style="margin-top:18px" data-t="helpLead"></p>
+    <div class="ways" id="ways-home"></div>
+    <div class="acts" style="margin-top:22px"><a class="btn" href="#como-posso-ajudar"><svg data-i="pen"></svg><span data-t="leaveMsg"></span></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="who"><span class="mark">R</span><span><b>Rodney Rinaldi</b><span data-t="role"></span></span></div>
+        <p data-t="footAbout"></p>
+      </div>
+      <div><h4 data-t="contact"></h4><ul id="f-contact"></ul></div>
+      <div>
+        <h4 data-t="theSite"></h4>
+        <ul>
+          <li><a href="#situacoes" data-t="nSit"></a></li>
+          <li><a href="#leituras" data-t="nRead"></a></li>
+          <li><a href="#quem-sou" data-t="nWho"></a></li>
+          <li><a href="#como-posso-ajudar" data-t="nHelp"></a></li>
+          <li><a href="#privacidade" data-t="privacy"></a></li>
+          <li><a href="https://herdei.adv.br" target="_blank" rel="noopener" data-t="herdeiFoot"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span data-t="legal"></span><span>© 2026 Rodney Rinaldi</span></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pt">
+    <div class="bar">
+      <nav class="trail" id="trail"></nav>
+      <div class="ctl"><button type="button" id="b-back"><svg data-i="left"></svg><span class="t" data-t="back"></span></button><button type="button" id="b-close"><svg data-i="x"></svg><span class="t" data-t="close"></span></button></div>
+    </div>
+    <div class="pb" id="pb"></div>
+    <div class="pn" id="pn"></div>
+  </div>
+</div>
+<div class="proto">Protótipo v4</div>
+
+<script>
+{
+/* ---------- textos: [pt, en, es] ---------- */
+const T={
+role:['Advogado · OAB/SP 417.198','Attorney at law · OAB/SP 417.198','Abogado · OAB/SP 417.198'],
+navLabel:['Principal','Main','Principal'],
+nSit:['Situações','Situations','Situaciones'],nRead:['Leituras','Readings','Lecturas'],nWho:['Quem sou','About me','Quién soy'],nHelp:['Como posso ajudar?','How can I help?','¿Cómo puedo ayudar?'],nHelpS:['Ajuda','Help','Ayuda'],
+modeDark:['Usar tema escuro','Use dark theme','Usar tema oscuro'],modeLight:['Usar tema claro','Use light theme','Usar tema claro'],langBtn:['Idioma','Language','Idioma'],
+h1:['Por trás de todo processo existe <strong>uma pessoa</strong>. É por ela que eu começo.','Behind every case there is <strong>a person</strong>. That is where I start.','Detrás de cada proceso hay <strong>una persona</strong>. Por ella empiezo.'],
+heroLead:['Herança, família, imóveis, contratos, consumo e mais. Você me conta o que aconteceu, eu explico o que está em jogo e conduzo o caminho com você, do começo ao fim.','Inheritance, family, real estate, contracts, consumer issues and more. You tell me what happened, I explain what is at stake and guide the way with you, from start to finish.','Herencias, familia, inmuebles, contratos, consumo y más. Usted me cuenta lo que pasó, yo le explico lo que está en juego y conduzco el camino con usted, de principio a fin.'],
+cta1:['Me conte o que aconteceu','Tell me what happened','Cuénteme lo que pasó'],
+sitH:['O que está acontecendo com você?','What is happening to you?','¿Qué le está pasando?'],
+sitLead:['Escolha a situação mais próxima da sua. Mostro o que costuma estar em jogo, como eu conduzo e o que é útil trazer para a primeira conversa.','Choose the situation closest to yours. I show what is usually at stake, how I handle it and what is useful to bring to our first conversation.','Elija la situación más parecida a la suya. Le muestro lo que suele estar en juego, cómo lo conduzco y qué conviene traer a la primera conversación.'],
+workH:['Como eu trabalho','How I work','Cómo trabajo'],
+workLead:['Do mesmo jeito em qualquer assunto: primeiro entender a pessoa, depois o problema, e só então o processo.','The same way in every matter: first understand the person, then the problem, and only then the process.','De la misma manera en cualquier asunto: primero entender a la persona, después el problema y solo entonces el proceso.'],
+s1h:['Escuto com calma','I listen calmly','Escucho con calma'],s1p:['Você conta a história do seu jeito, sem pressa e sem precisar saber os termos certos.','You tell the story your own way, without rush and without needing the right legal terms.','Usted cuenta la historia a su manera, sin prisa y sin necesidad de conocer los términos correctos.'],
+s2h:['Mapeio o que está em jogo','I map what is at stake','Identifico lo que está en juego'],s2p:['Direitos, prazos, riscos e caminhos possíveis, explicados em linguagem simples.','Rights, deadlines, risks and possible paths, explained in plain language.','Derechos, plazos, riesgos y caminos posibles, explicados en lenguaje sencillo.'],
+s3h:['Decidimos juntos','We decide together','Decidimos juntos'],s3p:['Você escolhe o caminho sabendo o que cada um envolve. O combinado fica por escrito antes de começar.','You choose the path knowing what each one involves. What we agree is put in writing before we start.','Usted elige el camino sabiendo lo que implica cada uno. Lo acordado queda por escrito antes de empezar.'],
+s4h:['Conduzo até o fim','I see it through','Lo llevo hasta el final'],s4p:['Você sabe sempre em que ponto está e com quem falar: comigo.','You always know where things stand and who to talk to: me.','Siempre sabe en qué punto está y con quién hablar: conmigo.'],
+netH:['Uma pessoa responde por tudo. Com o apoio que o caso pedir.','One person answers for everything. With the support the case requires.','Una sola persona responde por todo. Con el apoyo que el caso requiera.'],
+netLead:['Você fala comigo do começo ao fim. Quando o caso exige perícia, cálculo, avaliação de imóvel ou providência em outra cidade, eu mobilizo os recursos necessários e continuo à frente de tudo.','You talk to me from start to finish. When the case calls for expert reports, calculations, property valuation or steps in another city, I bring in the resources needed and remain in charge of everything.','Usted habla conmigo de principio a fin. Cuando el caso exige peritajes, cálculos, tasación de inmuebles o gestiones en otra ciudad, movilizo los recursos necesarios y sigo al frente de todo.'],
+you:['você','you','usted'],andMe:['e eu','and me','y yo'],
+whoH:['Sou Rodney Rinaldi, advogado.','I am Rodney Rinaldi, a lawyer.','Soy Rodney Rinaldi, abogado.'],
+whoLead:['Explico antes de decidir. Transformo problemas grandes em passos simples, e só sigo adiante quando você entendeu e concordou.','I explain before we decide. I turn big problems into simple steps, and I only move forward once you have understood and agreed.','Explico antes de decidir. Convierto problemas grandes en pasos sencillos, y solo avanzo cuando usted ha entendido y está de acuerdo.'],
+whoPlace:['Atendimento presencial com hora marcada, em Higienópolis, São Paulo, ou 100% digital.','In-person meetings by appointment in Higienópolis, São Paulo, or fully online.','Atención presencial con cita previa en Higienópolis, São Paulo, o 100% digital.'],
+whoBtn:['Conheça minha trajetória','See my background','Conozca mi trayectoria'],
+photoTag:['<b>Espaço para retrato ou vídeo curto.</b> Em ensaio (B-06).','<b>Space for a portrait or short video.</b> Under testing (B-06).','<b>Espacio para retrato o video corto.</b> En pruebas (B-06).'],
+readH:['Leituras para entender antes de decidir','Readings to understand before deciding','Lecturas para entender antes de decidir'],
+readLead:['Textos curtos sobre as dúvidas mais comuns. Abrem aqui mesmo, sem tirar você do lugar.','Short texts on the most common questions. They open right here, without taking you away from the page.','Textos breves sobre las dudas más comunes. Se abren aquí mismo, sin sacarle de la página.'],
+sampleReads:['Títulos e textos de exemplo para o protótipo.','Sample titles and texts for the prototype.','Títulos y textos de ejemplo para el prototipo.'],
+helpLead:['Se quiser conversar sobre o seu caso, escolha o canal mais fácil para você. Quem responde sou eu.','If you would like to talk about your case, choose the easiest channel for you. I answer personally.','Si quiere hablar sobre su caso, elija el canal más cómodo para usted. Respondo yo mismo.'],
+leaveMsg:['Prefiro deixar uma mensagem',"I'd rather leave a message",'Prefiero dejar un mensaje'],
+waT:['Conversar pelo WhatsApp','Chat on WhatsApp','Hablar por WhatsApp'],waSub:['Abre o WhatsApp com uma mensagem pronta','Opens WhatsApp with a ready message','Abre WhatsApp con un mensaje listo'],
+waMsg:['Olá, Rodney. Vim pelo seu site e gostaria de conversar sobre uma situação.','Hello, Rodney. I found your website and would like to talk about a situation.','Hola, Rodney. Llegué por su sitio web y me gustaría hablar sobre una situación.'],
+mailT:['Enviar um e-mail','Send an e-mail','Enviar un correo'],telT:['Ligar','Call','Llamar'],telSub:['Em horário comercial','During business hours','En horario comercial'],
+footAbout:['Atuação cível em sucessões, família, imóveis, contratos e consumo; também nas áreas criminal, trabalhista e previdenciária.','Civil practice in inheritance, family, real estate, contracts and consumer law; also criminal, labor and social security matters.','Actuación civil en sucesiones, familia, inmuebles, contratos y consumo; también en materia penal, laboral y previsional.'],
+contact:['Contato','Contact','Contacto'],theSite:['O site','The site','El sitio'],privacy:['Privacidade','Privacy','Privacidad'],
+herdeiFoot:['herdei.adv.br: inventário e herança','herdei.adv.br: estates and inheritance (in Portuguese)','herdei.adv.br: sucesiones y herencias (en portugués)'],
+legal:['Conteúdo informativo. Não substitui a orientação para o seu caso.','Informational content. It does not replace advice on your specific case. Practice under Brazilian law.','Contenido informativo. No sustituye la orientación para su caso. Actuación según la ley brasileña.'],
+back:['Voltar','Back','Volver'],close:['Fechar','Close','Cerrar'],home:['Início','Home','Inicio'],
+sitPick:['Escolha a situação mais próxima da sua.','Choose the situation closest to yours.','Elija la situación más parecida a la suya.'],
+atStake:['O que costuma estar em jogo','What is usually at stake','Lo que suele estar en juego'],howI:['Como eu conduzo','How I handle it','Cómo lo conduzco'],bring:['Para a primeira conversa','For our first conversation','Para la primera conversación'],
+talkThis:['Conversar sobre isso','Talk about this','Hablar sobre esto'],herdeiBtn:['Guia completo no herdei.adv.br','Full guide at herdei.adv.br (in Portuguese)','Guía completa en herdei.adv.br (en portugués)'],
+readPick:['Textos curtos para entender antes de decidir.','Short texts to understand before deciding.','Textos breves para entender antes de decidir.'],
+askThis:['Tenho uma dúvida sobre isso','I have a question about this','Tengo una duda sobre esto'],sampleRead:['Texto de exemplo para o protótipo.','Sample text for the prototype.','Texto de ejemplo para el prototipo.'],
+bioIntro:['Sou advogado e atuo principalmente na área cível. Acredito que ninguém deveria sair de uma conversa com um advogado sabendo menos do que entrou. Por isso explico antes de decidir e transformo problemas grandes em passos simples.','I am a lawyer and work mainly in civil law. I believe no one should leave a conversation with a lawyer knowing less than when they came in. That is why I explain before we decide and turn big problems into simple steps.','Soy abogado y actúo principalmente en el área civil. Creo que nadie debería salir de una conversación con un abogado sabiendo menos que al entrar. Por eso explico antes de decidir y convierto problemas grandes en pasos sencillos.'],
+bioDraft:['Apresentação em rascunho, a ser escrita por você.','Draft introduction, to be written by you.','Presentación en borrador, a escribir por usted.'],
+areas:['Atuação','Practice areas','Áreas de actuación'],edu:['Formação','Education','Formación'],howWorks:['Como funciona o atendimento','How it works','Cómo funciona la atención'],
+areaA:[['<b>Sucessões</b>: inventários, partilhas e conflitos entre herdeiros','<b>Família</b>: divórcio, guarda e pensão','<b>Imobiliário</b>: compra e venda, obra, locação','<b>Contratos</b>: análise, cobrança e rescisão'],['<b>Inheritance</b>: probate, estate division and disputes between heirs','<b>Family</b>: divorce, custody and support','<b>Real estate</b>: purchase and sale, construction, leases','<b>Contracts</b>: review, collection and termination'],['<b>Sucesiones</b>: inventarios, particiones y conflictos entre herederos','<b>Familia</b>: divorcio, custodia y alimentos','<b>Inmobiliario</b>: compraventa, obras, alquileres','<b>Contratos</b>: análisis, cobro y rescisión']],
+areaB:[['<b>Consumidor</b>: bancos, planos e empresas','<b>Planejamento</b>: testamento e organização do patrimônio','<b>Também atendo</b>: questões criminais, trabalhistas e previdenciárias'],['<b>Consumer</b>: banks, health plans and companies','<b>Planning</b>: wills and organizing your assets','<b>Also</b>: criminal, labor and social security matters'],['<b>Consumo</b>: bancos, seguros de salud y empresas','<b>Planificación</b>: testamento y organización del patrimonio','<b>También atiendo</b>: asuntos penales, laborales y previsionales']],
+eduL:[['Bacharelado em Direito, Anhanguera Educacional, 2007 a 2011','MBA em Gestão Estratégica de Negócios, Anhanguera Educacional, 2013 a 2014','Pós-graduação em Direito Digital, do Consumidor e Civil, Centro Universitário FMU, 2015 a 2016','Pós-graduação em Direito Processual Civil, Escola Paulista de Direito, 2016 a 2017','Pós-graduação em Gestão de Projetos e Portfólios, Universidade Anhembi Morumbi, 2017 a 2018'],['Bachelor of Laws, Anhanguera Educacional, 2007 to 2011','MBA in Strategic Business Management, Anhanguera Educacional, 2013 to 2014','Postgraduate degree in Digital, Consumer and Civil Law, Centro Universitário FMU, 2015 to 2016','Postgraduate degree in Civil Procedure, Escola Paulista de Direito, 2016 to 2017','Postgraduate degree in Project and Portfolio Management, Universidade Anhembi Morumbi, 2017 to 2018'],['Licenciatura en Derecho, Anhanguera Educacional, 2007 a 2011','MBA en Gestión Estratégica de Negocios, Anhanguera Educacional, 2013 a 2014','Posgrado en Derecho Digital, del Consumidor y Civil, Centro Universitário FMU, 2015 a 2016','Posgrado en Derecho Procesal Civil, Escola Paulista de Direito, 2016 a 2017','Posgrado en Gestión de Proyectos y Portafolios, Universidade Anhembi Morumbi, 2017 a 2018']],
+stepsL:[['Você entra em contato pelo WhatsApp, por e-mail ou pelo formulário.','Conversamos para eu entender a sua situação.','Explico os caminhos possíveis, com o que cada um envolve.','Se seguirmos juntos, o combinado fica por escrito antes de começar.'],['You get in touch by WhatsApp, e-mail or the form.','We talk so I can understand your situation.','I explain the possible paths and what each one involves.','If we move forward together, what we agree is put in writing before we start.'],['Usted se pone en contacto por WhatsApp, correo o el formulario.','Conversamos para que yo entienda su situación.','Le explico los caminos posibles y lo que implica cada uno.','Si seguimos juntos, lo acordado queda por escrito antes de empezar.']],
+orMsg:['ou deixe uma mensagem','or leave a message','o deje un mensaje'],
+fName:['Seu nome','Your name','Su nombre'],fMail:['E-mail','E-mail','Correo electrónico'],fTel:['Telefone ou WhatsApp','Phone or WhatsApp','Teléfono o WhatsApp'],fMsg:['Sua mensagem','Your message','Su mensaje'],
+fPh:['Conte do seu jeito, em poucas linhas.','Tell it your way, in a few lines.','Cuéntelo a su manera, en pocas líneas.'],
+fDocs:['Não precisa mandar documentos agora.','No need to send documents now.','No hace falta enviar documentos ahora.'],
+fOk:['Uso estes dados só para responder a esta mensagem, como explica a <a href="#privacidade">política de privacidade</a>.','I use this information only to reply to this message, as explained in the <a href="#privacidade">privacy policy</a>.','Uso estos datos solo para responder a este mensaje, como explica la <a href="#privacidade">política de privacidad</a>.'],
+fTrap:['Não preencha','Do not fill in','No completar'],fSend:['Enviar mensagem','Send message','Enviar mensaje'],
+fDone:['Protótipo: nada foi enviado. No site, a mensagem segue direto para o meu e-mail e não fica guardada.','Prototype: nothing was sent. On the live site, the message goes straight to my e-mail and is not stored.','Prototipo: no se envió nada. En el sitio real, el mensaje va directo a mi correo y no se guarda.'],
+place:['Atendimento presencial com hora marcada, ou 100% digital','In person by appointment, or fully online','Presencial con cita previa, o 100% digital'],
+privLead:['Este site não usa rastreadores nem cookies de terceiros.','This site uses no trackers or third-party cookies.','Este sitio no usa rastreadores ni cookies de terceros.'],
+privP:['O formulário envia sua mensagem só para o meu e-mail; nada fica guardado no site. A contagem de visitas é anônima, sem identificar quem acessa. Sua escolha de tema e idioma fica salva só no seu navegador.','The form sends your message only to my e-mail; nothing is stored on the site. Visit counting is anonymous and does not identify anyone. Your theme and language choice is saved only in your browser.','El formulario envía su mensaje solo a mi correo; nada queda guardado en el sitio. El conteo de visitas es anónimo y no identifica a nadie. Su elección de tema e idioma se guarda solo en su navegador.'],
+privNote:['Texto resumido para o protótipo.','Summary text for the prototype.','Texto resumido para el prototipo.']
+};
+const RES=[['search',['Perícias','técnicas, médicas e contábeis'],['Expert reports','technical, medical and accounting'],['Peritajes','técnicos, médicos y contables']],
+['calc',['Cálculos','trabalhistas, previdenciários e de partilha'],['Calculations','labor, social security and estate division'],['Cálculos','laborales, previsionales y de partición']],
+['home',['Avaliação','de imóveis e empresas'],['Valuation','of properties and companies'],['Tasación','de inmuebles y empresas']],
+['stamp',['Cartórios','escrituras, registros e certidões'],['Notary offices','deeds, registrations and certificates'],['Notarías y registros','escrituras, inscripciones y certificados']],
+['pin',['Outras cidades','diligências e audiências'],['Other cities','filings and hearings'],['Otras ciudades','diligencias y audiencias']],
+['globe',['Tradução','documentos do exterior'],['Translation','documents from abroad'],['Traducción','documentos del exterior']]];
+/* situações: [título, grupo, frase, em jogo[], como conduzo, levar[]] por idioma */
+const S=[
+{id:'heranca',i:'leaf',x:1,L:[
+['Alguém da família faleceu','Sucessões','Quando alguém da família falece, sobram a saudade e uma lista de providências.',['Inventário em cartório ou na Justiça','Prazo de 60 dias e o imposto (ITCMD)','Bens, dívidas, contas e veículos','Acordo entre os herdeiros'],'Explico qual caminho é possível no seu caso, organizo os documentos e cuido de cada etapa até a partilha, para que você não precise resolver tudo sozinho num momento difícil.',['Certidão de óbito','Documentos dos herdeiros','O que se sabe sobre os bens']],
+['A family member has passed away','Inheritance','When someone in the family passes away, what remains is the longing and a list of things to do.',['Probate at a notary office or in court','The 60-day deadline and the inheritance tax (ITCMD)','Assets, debts, accounts and vehicles','Agreement among the heirs'],'I explain which path is possible in your case, organize the documents and take care of each step until the estate is divided, so you do not have to handle everything alone at a difficult time.',['Death certificate','Documents of the heirs','What is known about the assets']],
+['Falleció alguien de la familia','Sucesiones','Cuando fallece alguien de la familia, quedan la nostalgia y una lista de trámites.',['Inventario en notaría o en el juzgado','El plazo de 60 días y el impuesto (ITCMD)','Bienes, deudas, cuentas y vehículos','Acuerdo entre los herederos'],'Le explico qué camino es posible en su caso, organizo los documentos y me ocupo de cada etapa hasta la partición, para que no tenga que resolverlo todo solo en un momento difícil.',['Certificado de defunción','Documentos de los herederos','Lo que se sabe sobre los bienes']]]},
+{id:'familia',i:'heart',L:[
+['Minha relação chegou ao fim','Família','Uma separação mexe com tudo: casa, filhos, dinheiro e rotina.',['Divórcio ou dissolução de união estável','Guarda e convivência com os filhos','Pensão alimentícia','Divisão dos bens'],'Procuro primeiro o caminho com menos desgaste. Quando o acordo é possível, ele costuma ser o melhor para todos, sobretudo para os filhos. Quando não é, conduzo o processo com firmeza.',['Certidão de casamento ou prova da união','Documentos dos filhos','Lista de bens e dívidas do casal']],
+['My relationship has ended','Family','A separation affects everything: home, children, money and routine.',['Divorce or ending a stable union','Custody and time with the children','Child or spousal support','Division of assets'],'I first look for the path with the least strain. When an agreement is possible, it is usually best for everyone, especially the children. When it is not, I conduct the case firmly.',['Marriage certificate or proof of the union',"Children's documents","List of the couple's assets and debts"]],
+['Mi relación terminó','Familia','Una separación lo afecta todo: casa, hijos, dinero y rutina.',['Divorcio o disolución de unión estable','Custodia y convivencia con los hijos','Pensión alimenticia','División de bienes'],'Busco primero el camino con menos desgaste. Cuando el acuerdo es posible, suele ser lo mejor para todos, sobre todo para los hijos. Cuando no lo es, conduzco el proceso con firmeza.',['Certificado de matrimonio o prueba de la unión','Documentos de los hijos','Lista de bienes y deudas de la pareja']]]},
+{id:'imovel',i:'home',L:[
+['Tenho um problema com um imóvel','Imobiliário','Imóvel costuma ser o maior patrimônio da família. Um problema nele pesa muito.',['Compra e venda, financiamento e distrato','Atraso na entrega da obra','Regularização e usucapião','Locação, despejo e condomínio'],'Leio cada contrato e cada matrícula com atenção, explico os riscos reais e busco a solução mais segura, seja negociando, seja indo à Justiça.',['Contrato e comprovantes de pagamento','Matrícula do imóvel','Mensagens e notificações trocadas']],
+['I have a problem with a property','Real estate',"A home is often a family's biggest asset. A problem with it weighs heavily.",['Purchase, sale, financing and cancellation','Delays in construction delivery','Regularization and adverse possession','Leases, eviction and condominiums'],'I read every contract and property record carefully, explain the real risks and seek the safest solution, whether by negotiating or going to court.',['Contract and proof of payment','Property registration record','Messages and notices exchanged']],
+['Tengo un problema con un inmueble','Inmobiliario','El inmueble suele ser el mayor patrimonio de la familia. Un problema con él pesa mucho.',['Compraventa, financiación y rescisión','Retraso en la entrega de la obra','Regularización y usucapión','Alquiler, desalojo y condominio'],'Leo cada contrato y cada registro con atención, explico los riesgos reales y busco la solución más segura, negociando o acudiendo a la justicia.',['Contrato y comprobantes de pago','Registro del inmueble','Mensajes y notificaciones intercambiados']]]},
+{id:'contrato',i:'doc',L:[
+['Um contrato não está sendo cumprido','Contratos','Quem assina um contrato espera que ele seja cumprido. Quando não é, é preciso agir com método.',['O que o contrato realmente garante','Multas, prazos e rescisão','Notificação e tentativa de acordo','Cobrança ou ação judicial'],'Analiso o contrato, mostro onde você está protegido e onde há risco, e escolhemos juntos entre negociar, notificar ou ir à Justiça.',['O contrato e seus aditivos','Comprovantes de pagamento','Conversas e e-mails sobre o problema']],
+['A contract is not being honored','Contracts','When you sign a contract, you expect it to be honored. When it is not, you need to act methodically.',['What the contract really guarantees','Penalties, deadlines and termination','Formal notice and attempts to settle','Collection or a lawsuit'],'I review the contract, show you where you are protected and where there is risk, and together we choose between negotiating, sending notice or going to court.',['The contract and its amendments','Proof of payment','Conversations and e-mails about the problem']],
+['Un contrato no se está cumpliendo','Contratos','Quien firma un contrato espera que se cumpla. Cuando no es así, hay que actuar con método.',['Lo que el contrato realmente garantiza','Multas, plazos y rescisión','Notificación e intento de acuerdo','Cobro o acción judicial'],'Analizo el contrato, le muestro dónde está protegido y dónde hay riesgo, y elegimos juntos entre negociar, notificar o ir a la justicia.',['El contrato y sus anexos','Comprobantes de pago','Conversaciones y correos sobre el problema']]]},
+{id:'consumo',i:'bag',L:[
+['Uma empresa me prejudicou','Consumidor','Cobrança indevida, produto com defeito, serviço que não veio. Você não precisa aceitar.',['Cobranças e negativação indevidas','Produtos e serviços com defeito','Planos de saúde, bancos e companhias aéreas','Reparação de danos'],'Avalio se vale a pena seguir, explico o que é razoável esperar e conduzo a reclamação pelo caminho mais eficiente.',['Notas, contratos e faturas','Protocolos de atendimento','Prints e mensagens']],
+['A company has wronged me','Consumer','Improper charges, a defective product, a service that never came. You do not have to accept it.',['Improper charges and credit blacklisting','Defective products and services','Health plans, banks and airlines','Compensation for damages'],'I assess whether it is worth pursuing, explain what is reasonable to expect and handle the claim in the most efficient way.',['Invoices, contracts and bills','Customer service protocol numbers','Screenshots and messages']],
+['Una empresa me perjudicó','Consumo','Cobros indebidos, un producto defectuoso, un servicio que nunca llegó. No tiene por qué aceptarlo.',['Cobros e inclusión indebida en listas de morosos','Productos y servicios defectuosos','Seguros de salud, bancos y aerolíneas','Reparación de daños'],'Evalúo si vale la pena seguir, explico qué es razonable esperar y conduzco el reclamo por el camino más eficiente.',['Facturas, contratos y recibos','Números de atención','Capturas de pantalla y mensajes']]]},
+{id:'futuro',i:'tree',L:[
+['Quero organizar meu patrimônio','Planejamento','Pensar no futuro da família agora evita conflitos e custos depois.',['Testamento','Doação em vida, com ou sem reserva','Planejamento sucessório','Pacto antenupcial e regime de bens'],'Entendo a sua família e os seus objetivos antes de qualquer documento, e desenho uma solução simples, segura e dentro da lei.',['Lista de bens','Composição da família','O que você deseja garantir']],
+['I want to organize my assets','Planning',"Thinking about your family's future now avoids conflicts and costs later.",['Wills','Lifetime gifts, with or without reserved rights','Estate planning','Prenuptial agreement and property regime'],'I get to know your family and your goals before drafting any document, and design a solution that is simple, secure and within the law.',['List of assets','Family composition','What you want to secure']],
+['Quiero organizar mi patrimonio','Planificación','Pensar ahora en el futuro de la familia evita conflictos y costos después.',['Testamento','Donación en vida, con o sin reserva de usufructo','Planificación sucesoria','Capitulaciones matrimoniales y régimen de bienes'],'Entiendo a su familia y sus objetivos antes de cualquier documento, y diseño una solución sencilla, segura y dentro de la ley.',['Lista de bienes','Composición de la familia','Lo que desea garantizar']]]},
+{id:'penal',i:'shield',L:[
+['Estou envolvido em uma questão criminal','Criminal','Uma acusação ou uma intimação assusta. O primeiro passo é não agir sozinho.',['Intimações e depoimentos','Inquérito e processo criminal','Defesa em todas as fases','Vítima que precisa ser ouvida'],'Oriento desde o primeiro contato com a polícia ou a Justiça, explico seus direitos e preparo cada passo com cuidado.',['Intimação ou documento recebido','Boletim de ocorrência, se houver','Sua versão dos fatos, por escrito']],
+['I am involved in a criminal matter','Criminal','An accusation or a summons is frightening. The first step is not to act alone.',['Summons and statements','Police investigation and criminal proceedings','Defense at every stage','Victims who need to be heard'],'I advise you from the first contact with the police or the courts, explain your rights and prepare each step carefully.',['Summons or document received','Police report, if any','Your account of the facts, in writing']],
+['Estoy involucrado en un asunto penal','Penal','Una acusación o una citación asusta. El primer paso es no actuar solo.',['Citaciones y declaraciones','Investigación y proceso penal','Defensa en todas las etapas','Víctimas que necesitan ser escuchadas'],'Le oriento desde el primer contacto con la policía o la justicia, le explico sus derechos y preparo cada paso con cuidado.',['Citación o documento recibido','Denuncia policial, si la hay','Su versión de los hechos, por escrito']]]},
+{id:'trabalho',i:'work',L:[
+['Tenho uma questão no trabalho','Trabalhista','Demissão, verbas não pagas ou uma situação difícil no ambiente de trabalho.',['Verbas rescisórias e horas extras','Demissão e acordos','Assédio e condições de trabalho','Acidente e afastamento'],'Calculo o que está em jogo de forma realista e explico as chances e os custos de cada caminho antes de qualquer decisão.',['Carteira de trabalho e contracheques','Termo de rescisão','Mensagens e registros de jornada']],
+['I have an issue at work','Labor','Dismissal, unpaid amounts or a difficult situation in the workplace.',['Severance pay and overtime','Dismissal and settlements','Harassment and working conditions','Accidents and leave'],'I calculate what is at stake realistically and explain the chances and costs of each path before any decision.',['Work booklet and pay slips','Termination statement','Messages and records of working hours']],
+['Tengo un problema en el trabajo','Laboral','Despido, pagos pendientes o una situación difícil en el ambiente laboral.',['Liquidación y horas extras','Despido y acuerdos','Acoso y condiciones de trabajo','Accidente y licencia médica'],'Calculo lo que está en juego de forma realista y le explico las posibilidades y los costos de cada camino antes de cualquier decisión.',['Libreta de trabajo y recibos de sueldo','Documento de rescisión','Mensajes y registros de jornada']]]},
+{id:'previdencia',i:'sun',L:[
+['Preciso de aposentadoria ou benefício','Previdenciário','Anos de contribuição merecem ser contados do jeito certo.',['Aposentadoria e revisão','Auxílios por doença e acidente','Pensão por morte','Benefício negado pelo INSS'],'Reviso o seu histórico, procuro o melhor benefício possível pelas regras atuais e acompanho o pedido até a resposta final.',['CNIS e carteiras de trabalho','Laudos médicos, se for o caso','Carta de indeferimento, se houver']],
+['I need a pension or benefit','Social security','Years of contributions deserve to be counted the right way.',['Retirement and benefit review','Sickness and accident benefits',"Survivor's pension",'Benefit denied by the INSS'],'I review your record, look for the best benefit available under current rules and follow the request through to the final answer.',['CNIS statement and work booklets','Medical reports, if applicable','Denial letter, if any']],
+['Necesito jubilación o un beneficio','Previsional','Años de aportes merecen ser contados de la forma correcta.',['Jubilación y revisión','Subsidios por enfermedad y accidente','Pensión por fallecimiento','Beneficio denegado por el INSS'],'Reviso su historial, busco el mejor beneficio posible según las reglas actuales y acompaño el pedido hasta la respuesta final.',['Extracto CNIS y libretas de trabajo','Informes médicos, si corresponde','Carta de denegación, si la hay']]]}
+];
+/* leituras: [título, resumo, parágrafos[]] por idioma; grupo vem da situação ligada */
+const R=[
+{id:'guarda',s:1,L:[
+['Guarda compartilhada não é dividir a semana ao meio','O que a lei pede de verdade e como isso funciona na rotina dos filhos.',['Desde 2014, a guarda compartilhada é a regra quando pai e mãe têm condições de cuidar dos filhos. Muita gente entende que isso significa metade do tempo com cada um. Não é bem assim.','Compartilhar a guarda é dividir as decisões importantes: escola, saúde, viagens, religião. Os dois continuam responsáveis por tudo, mesmo que a criança more mais tempo com um deles.','O tempo de convivência é combinado de acordo com a rotina da criança, a distância entre as casas e a vida de cada um. Pode ser equilibrado, mas não precisa ser matemático.','A pensão alimentícia também continua existindo na guarda compartilhada. Ela leva em conta as necessidades dos filhos e as possibilidades de quem paga.']],
+['Shared custody does not mean splitting the week in half',"What the law really requires and how it works in the children's routine.",['Since 2014, shared custody has been the rule in Brazil when both parents are able to care for the children. Many people think this means half the time with each parent. That is not quite it.','Sharing custody means sharing the important decisions: school, health, travel, religion. Both parents remain responsible for everything, even if the child lives more with one of them.',"Time with each parent is arranged according to the child's routine, the distance between homes and each parent's life. It can be balanced, but it does not have to be mathematical.","Child support also continues under shared custody. It takes into account the children's needs and the means of the parent who pays."]],
+['Custodia compartida no es dividir la semana por la mitad','Lo que la ley pide de verdad y cómo funciona en la rutina de los hijos.',['Desde 2014, en Brasil la custodia compartida es la regla cuando el padre y la madre pueden cuidar de los hijos. Mucha gente entiende que eso significa la mitad del tiempo con cada uno. No es exactamente así.','Compartir la custodia es dividir las decisiones importantes: escuela, salud, viajes, religión. Ambos siguen siendo responsables de todo, aunque el niño viva más tiempo con uno de ellos.','El tiempo de convivencia se acuerda según la rutina del niño, la distancia entre las casas y la vida de cada uno. Puede ser equilibrado, pero no tiene que ser matemático.','La pensión alimenticia también sigue existiendo en la custodia compartida. Tiene en cuenta las necesidades de los hijos y las posibilidades de quien paga.']]]},
+{id:'obra',s:2,L:[
+['A obra atrasou. O que dá para exigir da construtora?','Prazo de tolerância, multas e quando vale desistir da compra.',['Contratos de imóvel na planta costumam ter um prazo de tolerância de até 180 dias depois da data prometida. Dentro dele, o atraso é permitido pela lei, desde que esteja escrito no contrato.','Passado esse prazo, você pode escolher. Se quiser desistir, tem direito à devolução de tudo o que pagou, corrigido, além da multa prevista no contrato.','Se preferir esperar o imóvel, pode receber uma indenização por mês de atraso, que a lei fixa em 1% do valor já pago.','Antes de decidir, vale ler o contrato com atenção e guardar todas as comunicações da construtora. Cada caso tem detalhes que mudam a melhor escolha.']],
+['The construction is late. What can you demand from the developer?','Grace period, penalties and when it is worth canceling the purchase.',['Off-plan property contracts in Brazil usually include a grace period of up to 180 days after the promised date. Within it, the delay is allowed by law, as long as it is written in the contract.','After that period, you can choose. If you want to cancel, you are entitled to a refund of everything you paid, adjusted for inflation, plus the penalty set in the contract.','If you prefer to wait for the property, you can receive compensation for each month of delay, which the law sets at 1% of the amount already paid.','Before deciding, read the contract carefully and keep all communications from the developer. Each case has details that change the best choice.']],
+['La obra se retrasó. ¿Qué se le puede exigir a la constructora?','Plazo de tolerancia, multas y cuándo conviene desistir de la compra.',['En Brasil, los contratos de inmuebles en construcción suelen tener un plazo de tolerancia de hasta 180 días después de la fecha prometida. Dentro de ese plazo, el retraso está permitido por la ley, siempre que figure en el contrato.','Pasado ese plazo, usted puede elegir. Si quiere desistir, tiene derecho a la devolución de todo lo pagado, actualizado, más la multa prevista en el contrato.','Si prefiere esperar el inmueble, puede recibir una indemnización por cada mes de retraso, que la ley fija en el 1% del valor ya pagado.','Antes de decidir, conviene leer el contrato con atención y guardar todas las comunicaciones de la constructora. Cada caso tiene detalles que cambian la mejor elección.']]]},
+{id:'testamento',s:5,L:[
+['Testamento não é coisa de rico','Quando ele ajuda, quanto da herança pode ser decidido e como fazer.',['Muita gente acha que testamento é para grandes fortunas. Na prática, ele ajuda qualquer família que queira evitar dúvidas e conflitos depois.','Quem tem filhos, pais ou cônjuge precisa reservar metade dos bens para esses herdeiros. A outra metade pode ser deixada para quem você quiser, inclusive para um deles em especial.','O testamento também serve para outras coisas: reconhecer um filho, nomear um tutor, deixar orientações sobre bens específicos.','A forma mais segura é o testamento público, feito em cartório, com duas testemunhas. Ele pode ser mudado a qualquer momento enquanto a pessoa viver.']],
+['A will is not just for the wealthy','When it helps, how much of the estate you can decide on and how to make one.',['Many people think wills are for large fortunes. In practice, a will helps any family that wants to avoid doubts and conflicts later.','Under Brazilian law, anyone with children, parents or a spouse must reserve half of their assets for these heirs. The other half can be left to whomever you wish, including one of them in particular.','A will also serves other purposes: acknowledging a child, naming a guardian, leaving instructions about specific assets.',"The safest form is the public will, made at a notary office with two witnesses. It can be changed at any time during the person's life."]],
+['El testamento no es cosa de ricos','Cuándo ayuda, qué parte de la herencia se puede decidir y cómo hacerlo.',['Mucha gente cree que el testamento es para grandes fortunas. En la práctica, ayuda a cualquier familia que quiera evitar dudas y conflictos después.','Según la ley brasileña, quien tiene hijos, padres o cónyuge debe reservar la mitad de sus bienes para esos herederos. La otra mitad puede dejarse a quien usted quiera, incluso a uno de ellos en especial.','El testamento también sirve para otras cosas: reconocer a un hijo, nombrar un tutor, dejar indicaciones sobre bienes específicos.','La forma más segura es el testamento público, hecho ante notario con dos testigos. Puede modificarse en cualquier momento mientras la persona viva.']]]}
+];
+
+/* ---------- ícones ---------- */
+const I={arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',book:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sunny:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+talk:'<path d="M4 5h16v11H9l-5 4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',split:'<path d="M12 21v-8M12 13L6 4M12 13l6-9"/>',check:'<path d="M4 12l5 5L20 6"/>',
+wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',stamp:'<path d="M9 3h6v6l3 4H6l3-4z"/><path d="M4 17h16v4H4z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+leaf:'<path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11z"/><path d="M12 21V10"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',tree:'<circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+const ico=(n,c)=>'<svg class="'+(c||'ico')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';
+const fill=root=>root.querySelectorAll('svg[data-i]').forEach(s=>{const id=s.id?' id="'+s.id+'"':'';s.outerHTML=ico(s.dataset.i,s.getAttribute('class')).replace('<svg','<svg'+id)});
+
+/* ---------- estado ---------- */
+const root=document.documentElement,LANGS=['pt','en','es'],HTMLLANG={pt:'pt-BR',en:'en',es:'es'};
+let li=Math.max(0,LANGS.indexOf(root.dataset.lang));
+const t=k=>T[k][li];
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const C={wa:'(11) 91222-7040',waIntl:'+55 11 91222-7040',mail:'contato@rodneyrinaldi.com.br',tel:'+5511912227040',addr:'Tv. Dona Paula, 13 · Higienópolis',city:'São Paulo, SP'};
+const phone=()=>li?C.waIntl:C.wa;
+const waUrl=()=>'https://wa.me/5511912227040?text='+encodeURIComponent(t('waMsg'));
+
+const mot=[['#D4956A','c'],['#3A8E9E','s'],['#8FA98F','t'],['#3A8E9E','c'],['#8FA98F','s'],['#D4956A','t'],['#8FA98F','c'],['#D4956A','s'],['#3A8E9E','t']];
+const motif=k=>{const[m,f]=mot[k%9];const sh=f=='c'?'<circle cx="48" cy="48" r="34" fill="'+m+'" opacity=".45"/>':f=='s'?'<rect x="16" y="16" width="64" height="64" rx="16" fill="'+m+'" opacity=".45"/>':'<path d="M48 10l38 68H10z" fill="'+m+'" opacity=".45"/>';return '<svg class="motif" viewBox="0 0 96 96" aria-hidden="true">'+sh+'</svg>'};
+const sitTile=(s,k)=>{const d=s.L[li];return '<a class="tile" href="#situacao-'+s.id+'">'+motif(k)+ico(s.i)+'<b>'+d[0]+'</b><small>'+d[1]+'</small></a>'};
+const readTile=(r,k)=>{const d=r.L[li];return '<a class="tile read" href="#leitura-'+r.id+'">'+motif(k+3)+'<small class="tag">'+S[r.s].L[li][1]+'</small><b>'+d[0]+'</b><small>'+d[1]+'</small></a>'};
+const ways=()=>'<a class="way" href="'+waUrl()+'" target="_blank" rel="noopener">'+ico('wa')+'<span><b>'+t('waT')+'</b>'+phone()+'<br>'+t('waSub')+'</span></a>'
+ +'<a class="way" href="mailto:'+C.mail+'">'+ico('mail')+'<span><b>'+t('mailT')+'</b>'+C.mail+'</span></a>'
+ +'<a class="way" href="tel:'+C.tel+'">'+ico('phone')+'<span><b>'+t('telT')+'</b>'+phone()+'<br>'+t('telSub')+'</span></a>';
+const photo='<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="290" cy="150" r="120" fill="#D4956A" opacity=".2"/><circle cx="200" cy="250" r="160" fill="none" style="stroke:var(--orb)" stroke-opacity=".12"/><path d="M0 380 C120 330 260 400 400 340 V500 H0Z" style="fill:var(--ph1)" opacity=".75"/><path d="M0 430 C140 400 260 450 400 410 V500 H0Z" style="fill:var(--ph2)" opacity=".85"/></svg>';
+const list=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+
+/* ---------- painéis ---------- */
+const V={
+ 'situacoes':{t:()=>t('nSit'),r:()=>'<h2 id="pt">'+t('sitH')+'</h2><p class="lead">'+t('sitPick')+'</p><div class="list">'+S.map(sitTile).join('')+'</div>'},
+ 'leituras':{t:()=>t('nRead'),r:()=>'<h2 id="pt">'+t('nRead')+'</h2><p class="lead">'+t('readPick')+'</p><div class="list">'+R.map(readTile).join('')+'</div><p class="note" style="margin-top:16px">'+t('sampleReads')+'</p>'},
+ 'quem-sou':{t:()=>t('nWho'),r:()=>'<div class="bio"><div class="frame">'+photo+'</div><div><h2 id="pt" style="margin-bottom:6px">Rodney Rinaldi</h2><p style="margin:0">'+t('role')+'</p></div></div>'
+  +'<p class="lead" style="margin-top:24px">'+t('bioIntro')+'</p><p class="note">'+t('bioDraft')+'</p>'
+  +'<h3>'+t('areas')+'</h3><div class="cols">'+list(t('areaA'))+list(t('areaB'))+'</div>'
+  +'<h3>'+t('edu')+'</h3>'+list(t('eduL'))
+  +'<h3>'+t('howWorks')+'</h3><ol>'+t('stepsL').map(x=>'<li>'+x+'</li>').join('')+'</ol>'
+  +'<div class="more"><a class="btn main" href="#como-posso-ajudar">'+t('nHelp')+'</a></div>'},
+ 'como-posso-ajudar':{t:()=>t('nHelp'),r:()=>'<h2 id="pt">'+t('nHelp')+'</h2><p class="lead">'+t('helpLead')+'</p><div class="ways stack">'+ways()+'</div><div class="or">'+t('orMsg')+'</div>'
+  +'<form id="form" novalidate><div class="duo"><label for="f-nome">'+t('fName')+'<input id="f-nome" autocomplete="name"></label><label for="f-mail">'+t('fMail')+'<input id="f-mail" type="email" autocomplete="email"></label></div><label for="f-tel">'+t('fTel')+'<input id="f-tel" type="tel" autocomplete="tel"></label><label for="f-msg">'+t('fMsg')+'<textarea id="f-msg" placeholder="'+t('fPh')+'"></textarea></label><label class="trap" aria-hidden="true">'+t('fTrap')+'<input tabindex="-1" autocomplete="off"></label><p class="note">'+t('fDocs')+'</p><label class="check" for="f-ok"><input id="f-ok" type="checkbox"><span>'+t('fOk')+'</span></label><button class="btn main" type="submit">'+t('fSend')+'</button><div class="ok" id="ok">'+t('fDone')+'</div></form>'
+  +'<div class="place"><span>'+ico('pin')+' '+C.addr+' · '+C.city+'</span><span>'+t('place')+'</span></div>'},
+ 'privacidade':{t:()=>t('privacy'),r:()=>'<h2 id="pt">'+t('privacy')+'</h2><p class="lead">'+t('privLead')+'</p><p>'+t('privP')+'</p><p class="note">'+t('privNote')+'</p>'}
+};
+S.forEach(s=>{V['situacao-'+s.id]={t:()=>s.L[li][0],p:'situacoes',seq:S.map(x=>'situacao-'+x.id),r:()=>{const d=s.L[li];return '<h2 id="pt">'+d[2]+'</h2><div class="cols"><div><h3>'+t('atStake')+'</h3>'+list(d[3])+'</div><div><h3>'+t('howI')+'</h3><p class="lead">'+d[4]+'</p><h3>'+t('bring')+'</h3>'+list(d[5])+'</div></div><div class="more"><a class="btn main" href="#como-posso-ajudar">'+t('talkThis')+'</a>'+(s.x?'<a class="btn" href="https://herdei.adv.br" target="_blank" rel="noopener">'+t('herdeiBtn')+'</a>':'')+'</div>'}}});
+R.forEach(r=>{V['leitura-'+r.id]={t:()=>r.L[li][0],p:'leituras',seq:R.map(x=>'leitura-'+x.id),r:()=>{const d=r.L[li];return '<p class="note" style="color:var(--sal);font-weight:700;font-size:14px;margin-bottom:10px">'+S[r.s].L[li][1]+'</p><h2 id="pt">'+d[0]+'</h2>'+d[2].map(x=>'<p>'+x+'</p>').join('')+'<div class="more"><a class="btn" href="#como-posso-ajudar">'+t('askThis')+'</a></div><p class="note" style="margin-top:18px">'+t('sampleRead')+'</p>'}}});
+
+const ov=document.getElementById('ov'),pb=document.getElementById('pb'),pn=document.getElementById('pn'),trail=document.getElementById('trail');
+let depth=0,lastFocus=null;
+const cur=()=>location.hash.slice(1);
+const render=(v,keepScroll)=>{
+  const d=V[v];
+  if(!d){ov.classList.remove('on');setTimeout(()=>{if(!ov.classList.contains('on'))ov.hidden=true},300);root.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true});return}
+  if(ov.hidden){lastFocus=document.activeElement;ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'))}
+  root.classList.add('lock');
+  const top=pb.scrollTop;
+  trail.setAttribute('aria-label',t('home'));
+  trail.innerHTML='<a href="#" data-home>'+t('home')+'</a>'+(d.p?'<i>/</i><a href="#'+d.p+'">'+V[d.p].t()+'</a>':'')+'<i>/</i><span>'+d.t()+'</span>';
+  pb.innerHTML=d.r();pb.scrollTop=keepScroll?top:0;
+  if(d.seq){const i=d.seq.indexOf(v),a=d.seq[i-1],b=d.seq[i+1];pn.innerHTML=(a?'<a href="#'+a+'">'+ico('left')+'<span>'+V[a].t()+'</span></a>':'')+(b?'<a href="#'+b+'"><span>'+V[b].t()+'</span>'+ico('right')+'</a>':'')}else pn.innerHTML='';
+  const f=document.getElementById('form');if(f)f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+  if(!keepScroll){const h=document.getElementById('pt');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+};
+const go=v=>{if(cur()===v)return;depth++;history.pushState({d:depth},'','#'+v);render(v)};
+const close=()=>{if(depth>0)history.go(-depth);else{history.replaceState(null,'',location.pathname+location.search);render('')}};
+addEventListener('popstate',e=>{depth=e.state&&e.state.d||0;render(cur())});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-home')){e.preventDefault();if(!ov.hidden)close();else scrollTo({top:0,behavior:'smooth'});return}
+  const h=a.getAttribute('href');if(!h||h[0]!=='#')return;
+  const v=h.slice(1);if(V[v]){e.preventDefault();go(v)}
+});
+document.getElementById('b-close').onclick=close;
+document.getElementById('b-back').onclick=()=>{if(depth>0)history.back();else{const d=V[cur()];if(d&&d.p){history.replaceState(null,'','#'+d.p);render(d.p)}else close()}};
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+
+/* ---------- aplicar idioma e tema ---------- */
+const bMode=document.getElementById('b-mode'),bLang=document.getElementById('b-lang'),langs=document.getElementById('langs');
+const applyMode=()=>{const dark=root.dataset.mode==='dark';document.getElementById('mode-ico').outerHTML=ico(dark?'sunny':'moon').replace('<svg','<svg id="mode-ico"');bMode.setAttribute('aria-label',dark?t('modeLight'):t('modeDark'));bMode.title=bMode.getAttribute('aria-label')};
+const applyLang=()=>{
+  root.lang=HTMLLANG[LANGS[li]];
+  document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=t(el.dataset.t)});
+  document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
+  document.getElementById('lang-code').textContent=LANGS[li].toUpperCase();
+  bLang.setAttribute('aria-label',t('langBtn'));bLang.title=t('langBtn');
+  langs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===LANGS[li]));
+  document.getElementById('sit-cards').innerHTML=S.map(sitTile).join('');
+  document.getElementById('read-cards').innerHTML=R.map(readTile).join('');
+  document.getElementById('res').innerHTML=RES.map((r,k)=>'<li>'+motif(k+2)+ico(r[0])+'<b>'+r[li+1][0]+'</b>'+r[li+1][1]+'</li>').join('');
+  document.getElementById('ways-home').innerHTML=ways();
+  document.getElementById('f-contact').innerHTML='<li><a href="'+waUrl()+'" target="_blank" rel="noopener">'+phone()+' · WhatsApp</a></li><li><a href="mailto:'+C.mail+'">'+C.mail+'</a></li><li>'+C.addr+'<br>'+C.city+'</li>';
+  document.getElementById('photo').innerHTML=photo+'<div class="tag">'+t('photoTag')+'</div>';
+  applyMode();
+  if(!ov.hidden&&V[cur()])render(cur(),true);
+};
+bMode.onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';save('rr-mode',root.dataset.mode);applyMode()};
+bLang.onclick=e=>{e.stopPropagation();const open=langs.hidden;langs.hidden=!open;bLang.setAttribute('aria-expanded',open);if(open)langs.querySelector('[aria-checked=true]').focus()};
+langs.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;li=LANGS.indexOf(b.dataset.l);save('rr-lang',b.dataset.l);langs.hidden=true;bLang.setAttribute('aria-expanded','false');applyLang();bLang.focus()});
+document.addEventListener('click',e=>{if(!langs.hidden&&!e.target.closest('.prefs')){langs.hidden=true;bLang.setAttribute('aria-expanded','false')}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!langs.hidden){langs.hidden=true;bLang.setAttribute('aria-expanded','false');bLang.focus()}else if(!ov.hidden)close()});
+
+/* ---------- cena e movimento ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+document.getElementById('stars').innerHTML=Array.from({length:70},()=>'<circle cx="'+(rnd()*1600).toFixed(0)+'" cy="'+(rnd()*480).toFixed(0)+'" r="'+(rnd()*1.6+.4).toFixed(1)+'" opacity="'+(rnd()*.8+.2).toFixed(2)+'"/>').join('');
+const ring=(id,r,n,col,size)=>{document.getElementById(id).innerHTML=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return '<circle cx="'+(260+r*Math.cos(a)).toFixed(1)+'" cy="'+(260+r*Math.sin(a)).toFixed(1)+'" r="'+size+'" style="fill:'+col[i%col.length]+'"/>'}).join('')};
+ring('o1',170,6,['#D4956A','#3A8E9E','#8FA98F'],11);ring('o2',236,9,['var(--o2a)','var(--o2b)'],5);
+fill(document);
+applyLang();
+if(V[cur()])render(cur());
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){const d=document.getElementById('dot');d.querySelector('animateMotion').remove();d.setAttribute('cx',1130);d.setAttribute('cy',540)}
+const hero=document.querySelector('.hero'),layers=[...document.querySelectorAll('.ly')];
+let px=0,py=0,sy=0;
+const paint=()=>layers.forEach(l=>{const d=+l.dataset.d;l.style.transform='translate('+(-px*d).toFixed(1)+'px,'+(-py*d*.6+sy*d*.012).toFixed(1)+'px)'});
+if(!still)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');paint()});
+const topbar=document.getElementById('top'),route=document.getElementById('route');
+const onScroll=()=>{
+  topbar.classList.toggle('solid',scrollY>40);
+  if(!still&&scrollY<innerHeight){sy=scrollY;paint()}
+  const r=route.getBoundingClientRect(),v=innerHeight;
+  route.style.setProperty('--prog',still?1:Math.min(1,Math.max(0,(v*.85-r.top)/(r.height+v*.3))).toFixed(3));
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

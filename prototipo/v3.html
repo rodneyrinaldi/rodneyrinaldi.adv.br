@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodney Rinaldi Advogado v3</title>
+<meta name="claude:search" content="Terceira versão do protótipo de página pessoal de advogado, em tema claro. A home conta uma história em rolagem com cena em camadas e movimento; situações, leituras, quem sou e contato abrem em painéis sobre a página, com trilha, voltar, fechar e anterior e próxima, sem saltos de rolagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* v3: mesma estrutura da v2 em tema claro (amanhecer)
+   VOICE  sóbrio, sereno e seguro; fala com a pessoa, não sobre o advogado
+   IDEA   conversa à noite numa mesa bem iluminada; tudo se abre por cima, sem tirar a pessoa do lugar
+   PICTURE horizonte em camadas com luz quente e um caminho até ela, ponto que percorre o caminho
+   COLOUR fundo claro quente, texto petróleo escuro, petróleo de apoio, terracota como acento
+   TYPE   Manrope 300 nos títulos + Nunito Sans no texto
+   LAYOUT home em rolagem contínua; situações, leituras, quem sou e ajuda em painéis com endereço (#) */
+:root{color-scheme:light;--bg:#FBFAF7;--bg2:#F3EFE8;--panel:#FFFFFF;--panel2:#FFFFFF;--line:rgba(28,42,48,.12);--ink:#1C2A30;--mute:#4E5D63;--pet:#2F7F8F;--pet-d:#1F5C6B;--sal:#6E8C6E;--ter:#D4956A;--ter-d:#B0683A;--areia:#E9D8C4;--r-s:12px;--r-l:18px;--sh-top:0 8px 24px rgba(28,42,48,.10);--sh-bot:0 -10px 30px rgba(28,42,48,.08);--disp:"Manrope",system-ui,sans-serif;--text:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+a{color:inherit}
+svg{max-width:100%}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,52px)}
+h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:19px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r-s);font:600 16px/1 var(--text);text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s}
+.btn:hover{border-color:var(--pet-d)}
+.btn.main{background:var(--ter);border-color:var(--ter);color:#1B1410}
+.btn.main:hover{background:#E0A57C}
+.btn svg,.ico{width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid var(--ter-d);outline-offset:3px}
+#pt:focus{outline:none}
+.note{font-size:13px;color:var(--mute);margin:0}
+
+/* cabeçalho */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px,calc((100% - 1240px) / 2));background:linear-gradient(180deg,rgba(251,250,247,.92),rgba(251,250,247,0));transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(251,250,247,.92);backdrop-filter:blur(14px);box-shadow:var(--sh-top)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--pet-d);display:grid;place-items:center;font:700 19px/1 var(--disp);color:#fff;box-shadow:0 4px 12px rgba(31,92,107,.25)}
+.brand b{display:block;font:600 16px/1.15 var(--disp);color:var(--ink)}
+.brand small{display:block;font-size:13px;color:var(--mute)}
+.nav{display:flex;gap:2px}
+.nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--r-s);text-decoration:none;font-size:15px;font-weight:600;color:var(--ink);transition:background .2s}
+.nav a:hover{background:rgba(28,42,48,.06)}
+.nav a.cta{border:1px solid rgba(28,42,48,.2)}
+.nav .ico{width:18px;height:18px;stroke:var(--ter-d)}
+.nav .s{display:none}
+@media(max-width:860px){.brand span:last-child{display:none}.nav a{flex-direction:column;gap:3px;padding:6px 10px;font-size:12px}.nav .l{display:none}.nav .s{display:block}.nav a.cta{border:0}}
+
+/* abertura */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;z-index:-2}
+.scene svg{width:100%;height:100%;display:block}
+.ly{transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(212,149,106,.14),transparent 60%)}
+.scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.6) 42%,transparent 70%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero-in{padding:140px max(5vw,16px) clamp(56px,8vw,104px);max-width:calc(1240px + 2 * max(5vw,16px));width:100%;margin:0 auto}
+.hero h1{font-weight:300;font-size:clamp(40px,6vw,78px);max-width:13ch;margin-bottom:24px}
+.hero h1 strong{font-weight:600}
+.hero .lead{margin-bottom:32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:grid;gap:2px;opacity:.7}
+.cue span{width:14px;height:14px;border-right:2px solid var(--pet-d);border-bottom:2px solid var(--pet-d);rotate:45deg;animation:cue 1.8s infinite}
+.cue span:nth-child(2){animation-delay:.2s}.cue span:nth-child(3){animation-delay:.4s}
+@keyframes cue{0%,100%{opacity:.15}50%{opacity:1}}
+@media(max-width:700px){.hero{min-height:auto;align-items:start}.scene{position:relative;height:56svh;inset:auto}.scrim{background:linear-gradient(0deg,var(--bg) 0%,transparent 40%);height:56svh}.hero-in{padding-top:0;margin-top:-10svh}.cue{display:none}}
+
+/* cartões que abrem painéis */
+.alt{background:var(--bg2)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;min-height:150px;padding:22px 76px 22px 22px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--panel);text-decoration:none;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(212,149,106,.5);box-shadow:0 14px 30px rgba(28,42,48,.12)}
+.tile .ico{stroke:var(--pet-d);width:24px;height:24px}
+.tile b{font:600 18px/1.3 var(--disp)}
+.tile small{color:var(--mute);font-size:14px;margin-top:auto}
+.tile .motif{position:absolute;right:-20px;top:-20px;width:96px;height:96px}
+.tile.read{min-height:220px}
+.tile.read b{font-weight:400;font-size:22px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.head{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+
+/* método */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:56px}
+.rail{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.rail i{position:absolute;inset:0 auto 0 0;width:calc(var(--prog,0)*100%);background:linear-gradient(90deg,var(--pet),var(--ter))}
+.rail b{position:absolute;top:-6px;left:calc(var(--prog,0)*100%);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ter);box-shadow:0 0 0 6px rgba(212,149,106,.18)}
+.step .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);margin-bottom:24px;position:relative}
+.step .n svg{width:24px;height:24px;stroke:var(--pet-d)}
+.step h3{margin-bottom:10px}
+.step p{color:var(--mute);font-size:16px}
+@media(max-width:800px){.route{grid-template-columns:minmax(0,1fr);gap:28px;padding-left:76px}.rail{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.rail i{inset:0 0 auto 0;width:auto;height:calc(var(--prog,0)*100%)}.rail b{left:-6px;top:calc(var(--prog,0)*100%)}.step .n{position:absolute;left:0;margin-top:-4px}}
+
+/* rede */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.orbit{aspect-ratio:1;max-width:500px;width:100%;justify-self:center}
+.orbit svg{width:100%;height:100%}
+.spin{transform-origin:260px 260px;animation:spin 90s linear infinite}
+.spin.rev{animation-duration:140s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;padding:0;list-style:none}
+.res li{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 64px 18px 18px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--mute);overflow:hidden;cursor:default;transition:transform .3s,border-color .3s,box-shadow .3s}
+.res li:hover{transform:translateY(-3px);border-color:rgba(212,149,106,.5);box-shadow:0 14px 30px rgba(28,42,48,.12)}
+.res li .ico{stroke:var(--pet-d);width:22px;height:22px}
+.res li .motif{position:absolute;right:-18px;top:-18px;width:80px;height:80px}
+.res b{display:block;color:var(--ink);font:600 17px/1.3 var(--disp)}
+@media(max-width:420px){.res{grid-template-columns:minmax(0,1fr)}}
+.frame{position:relative;aspect-ratio:4/5;border-radius:var(--r-l);overflow:hidden;background:linear-gradient(160deg,#F3E6D6,#DCE8E7);box-shadow:0 24px 50px rgba(28,42,48,.14)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame .tag{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 14px;border-radius:var(--r-s);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.orbit{max-width:340px;order:-1}.frame{max-width:420px;aspect-ratio:1}}
+
+/* contato */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.way{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:border-color .25s,box-shadow .25s}
+.way:hover{border-color:rgba(212,149,106,.5);box-shadow:0 14px 30px rgba(28,42,48,.12)}
+.way .ico{width:26px;height:26px;stroke:var(--ter-d);margin-top:2px}
+.way b{display:block;font:600 17px/1.3 var(--disp);margin-bottom:4px}
+.way span{color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.or{display:flex;align-items:center;gap:16px;margin:28px 0 20px;color:var(--mute);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.place{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}}
+.ways.stack{grid-template-columns:minmax(0,1fr);margin-top:24px}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;color:var(--pet-d)}
+input,textarea{width:100%;margin-top:6px;padding:13px 14px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 var(--text)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ter)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ter);flex:none}
+.trap{position:absolute;left:-9999px}
+.ok{display:none;padding:14px;border-radius:var(--r-s);background:rgba(143,169,143,.15);font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+
+/* rodapé */
+footer{position:relative;background:#EEF1F1;box-shadow:var(--sh-bot);padding:56px max(5vw,16px) 28px;color:var(--mute);font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:36px}
+footer h4{margin:0 0 14px;font:600 15px/1.2 var(--disp);color:var(--pet-d)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .who{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+footer .who b{display:block;color:var(--ink);font:600 17px/1.2 var(--disp)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* painel */
+.ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:rgba(28,42,48,.28);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+.ov.on{opacity:1}
+.ov[hidden]{display:none}
+.sheet{position:relative;width:min(920px,100%);max-height:calc(100svh - 48px);display:flex;flex-direction:column;border-radius:var(--r-l);background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 30px 80px rgba(28,42,48,.25);overflow:hidden;transform:translateY(14px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ov.on .sheet{transform:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid var(--line);box-shadow:var(--sh-top);position:relative;z-index:1}
+.trail{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--mute)}
+.trail a{text-decoration:none}
+.trail a:hover{color:var(--ink)}
+.trail i{font-style:normal;opacity:.5}
+.ctl{display:flex;gap:6px;flex:none}
+.ctl button{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:var(--r-s);border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 var(--text);cursor:pointer}
+.ctl button:hover{background:rgba(28,42,48,.06)}
+.ctl .ico{width:18px;height:18px}
+.pb{overflow-y:auto;padding:clamp(24px,4vw,48px);overscroll-behavior:contain}
+.pb h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px}
+.pb h3{font-size:18px;margin:30px 0 12px;color:var(--pet-d)}
+.pb ul,.pb ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)}
+.pb li b{color:var(--ink)}
+.pb p{color:var(--mute)}
+.pb .lead{color:var(--ink);opacity:.9}
+.pb .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 36px}
+.pb .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pb .list{display:grid;gap:10px;margin-top:8px}
+.pb .list .tile{min-height:0}
+.bio{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:8px}
+.bio .frame{aspect-ratio:1;border-radius:50%}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);box-shadow:0 -10px 24px rgba(28,42,48,.06)}
+.pn a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r-s);text-decoration:none;font-size:15px;color:var(--mute);max-width:48%}
+.pn a:hover{color:var(--ink);background:rgba(28,42,48,.05)}
+.pn a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn a:last-child{margin-left:auto;text-align:right}
+.pn:empty{display:none}
+@media(max-width:640px){.ov{padding:0}.sheet{max-height:100svh;height:100svh;border-radius:0}.bar{padding-left:16px}.ctl .t{display:none}.pb .cols{grid-template-columns:minmax(0,1fr)}.bio{grid-template-columns:96px minmax(0,1fr);gap:16px}}
+
+.proto{position:fixed;left:14px;bottom:14px;z-index:30;padding:8px 12px;border-radius:var(--r-s);background:var(--ter);color:#1B1410;font:700 12px/1 var(--text)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ly{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#" data-home aria-label="Rodney Rinaldi, advogado, início">
+    <span class="mark">R</span>
+    <span><b>Rodney Rinaldi</b><small>Advogado · OAB/SP 417.198</small></span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#situacoes" aria-label="Situações"><svg class="ico" data-i="compass"></svg><span class="l">Situações</span><span class="s">Situações</span></a>
+    <a href="#leituras" aria-label="Leituras"><svg class="ico" data-i="book"></svg><span class="l">Leituras</span><span class="s">Leituras</span></a>
+    <a href="#quem-sou" aria-label="Quem sou"><svg class="ico" data-i="user"></svg><span class="l">Quem sou</span><span class="s">Quem sou</span></a>
+    <a class="cta" href="#como-posso-ajudar" aria-label="Como posso ajudar?"><svg class="ico" data-i="chat"></svg><span class="l">Como posso ajudar?</span><span class="s">Ajuda</span></a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E9DA"/><stop offset="1" stop-color="#FBF7F1"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2C29A"/><stop offset=".55" stop-color="#D4956A"/><stop offset="1" stop-color="#A9643E"/></radialGradient>
+        <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E8A878" stop-opacity=".45"/><stop offset="1" stop-color="#D4956A" stop-opacity="0"/></radialGradient>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBFC0"/><stop offset="1" stop-color="#C3D8D6"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DCD5"/><stop offset="1" stop-color="#E3ECE7"/></linearGradient>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F0EA"/><stop offset="1" stop-color="#FBFAF7"/></linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#sky)"/>
+      <g class="ly" data-d="6"><g fill="#B0683A" opacity=".25" id="stars"></g></g>
+      <g class="ly" data-d="10">
+        <circle cx="1130" cy="390" r="330" fill="url(#halo)"/>
+        <circle cx="1130" cy="390" r="150" fill="url(#sun)"/>
+        <circle cx="1130" cy="390" r="200" fill="none" stroke="#B0683A" stroke-opacity=".2"/>
+        <circle cx="1130" cy="390" r="262" fill="none" stroke="#B0683A" stroke-opacity=".18" stroke-dasharray="2 10"/>
+      </g>
+      <g class="ly" data-d="18"><path d="M0 640 C220 560 420 600 640 560 S1040 470 1260 540 S1520 560 1600 520 V1000 H0Z" fill="url(#h1)"/><path d="M0 640 C220 560 420 600 640 560 S1040 470 1260 540 S1520 560 1600 520" fill="none" stroke="#1F5C6B" stroke-opacity=".35"/></g>
+      <g class="ly" data-d="28"><path d="M0 740 C260 670 520 720 760 680 S1180 610 1400 690 S1560 700 1600 680 V1000 H0Z" fill="url(#h2)"/><path d="M0 740 C260 670 520 720 760 680 S1180 610 1400 690 S1560 700 1600 680" fill="none" stroke="#6E8C6E" stroke-opacity=".4"/></g>
+      <g class="ly" data-d="44">
+        <path d="M0 850 C300 790 600 840 880 800 S1380 760 1600 800 V1000 H0Z" fill="url(#h3)"/>
+        <path id="way" d="M640 1000 C700 900 820 860 900 800 S1040 700 1060 640 S1100 560 1130 540" fill="none" stroke="#B0683A" stroke-width="2.4" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9"/>
+        <circle r="7" fill="#B0683A" id="dot"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#way"/></animateMotion></circle>
+      </g>
+    </svg>
+  </div>
+  <div class="spot"></div>
+  <div class="scrim"></div>
+  <div class="hero-in">
+    <h1>Por trás de todo processo existe <strong>uma pessoa</strong>. É por ela que eu começo.</h1>
+    <p class="lead">Herança, família, imóveis, contratos, consumo e mais. Você me conta o que aconteceu, eu explico o que está em jogo e conduzo o caminho com você, do começo ao fim.</p>
+    <div class="acts">
+      <a class="btn main" href="#situacoes">Me conte o que aconteceu <svg class="ico" data-i="arrow"></svg></a>
+      <a class="btn" href="#como-posso-ajudar">Como posso ajudar?</a>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>O que está acontecendo com você?</h2>
+      <p class="lead">Escolha a situação mais próxima da sua. Mostro o que costuma estar em jogo, como eu conduzo e o que é útil trazer para a primeira conversa.</p>
+    </div>
+    <div class="cards" id="sit-cards"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Como eu trabalho</h2>
+    <p class="lead" style="margin-top:18px">Do mesmo jeito em qualquer assunto: primeiro entender a pessoa, depois o problema, e só então o processo.</p>
+    <div class="route" id="route">
+      <div class="rail" aria-hidden="true"><i></i><b></b></div>
+      <div class="step"><div class="n"><svg data-i="talk"></svg></div><h3>Escuto com calma</h3><p>Você conta a história do seu jeito, sem pressa e sem precisar saber os termos certos.</p></div>
+      <div class="step"><div class="n"><svg data-i="search"></svg></div><h3>Mapeio o que está em jogo</h3><p>Direitos, prazos, riscos e caminhos possíveis, explicados em linguagem simples.</p></div>
+      <div class="step"><div class="n"><svg data-i="split"></svg></div><h3>Decidimos juntos</h3><p>Você escolhe o caminho sabendo o que cada um envolve. O combinado fica por escrito antes de começar.</p></div>
+      <div class="step"><div class="n"><svg data-i="check"></svg></div><h3>Conduzo até o fim</h3><p>Você sabe sempre em que ponto está e com quem falar: comigo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <h2>Uma pessoa responde por tudo. Com o apoio que o caso pedir.</h2>
+      <p class="lead" style="margin-top:20px">Você fala comigo do começo ao fim. Quando o caso exige perícia, cálculo, avaliação de imóvel ou providência em outra cidade, eu mobilizo os recursos necessários e continuo à frente de tudo.</p>
+      <ul class="res">
+        <li><svg data-i="search"></svg><b>Perícias</b>técnicas, médicas e contábeis</li>
+        <li><svg data-i="calc"></svg><b>Cálculos</b>trabalhistas, previdenciários e de partilha</li>
+        <li><svg data-i="home"></svg><b>Avaliação</b>de imóveis e empresas</li>
+        <li><svg data-i="stamp"></svg><b>Cartórios</b>escrituras, registros e certidões</li>
+        <li><svg data-i="pin"></svg><b>Outras cidades</b>diligências e audiências</li>
+        <li><svg data-i="globe"></svg><b>Tradução</b>documentos do exterior</li>
+      </ul>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <circle cx="260" cy="260" r="236" fill="none" stroke="#1C2A30" stroke-opacity=".12"/>
+        <circle cx="260" cy="260" r="170" fill="none" stroke="#1C2A30" stroke-opacity=".18" stroke-dasharray="3 8"/>
+        <circle cx="260" cy="260" r="104" fill="none" stroke="#1C2A30" stroke-opacity=".2"/>
+        <g class="spin" id="o1"></g><g class="spin rev" id="o2"></g>
+        <circle cx="260" cy="260" r="62" fill="#1F5C6B"/>
+        <circle cx="260" cy="260" r="62" fill="none" stroke="#D4956A" stroke-width="2"/>
+        <text x="260" y="254" text-anchor="middle" fill="#F2EDE5" font-family="Manrope" font-weight="600" font-size="17">você</text>
+        <text x="260" y="276" text-anchor="middle" fill="#F2EDE5" font-family="Manrope" font-weight="300" font-size="15">e eu</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="frame" id="photo"></div>
+    <div>
+      <h2>Sou Rodney Rinaldi, advogado.</h2>
+      <p class="lead" style="margin-top:20px">Explico antes de decidir. Transformo problemas grandes em passos simples, e só sigo adiante quando você entendeu e concordou.</p>
+      <p style="color:var(--mute)">Atendimento presencial com hora marcada, em Higienópolis, São Paulo, ou 100% digital.</p>
+      <div class="acts" style="margin-top:28px">
+        <a class="btn" href="#quem-sou">Conheça minha trajetória</a>
+        <a class="btn main" href="#como-posso-ajudar">Como posso ajudar?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Leituras para entender antes de decidir</h2>
+      <p class="lead">Textos curtos sobre as dúvidas mais comuns. Abrem aqui mesmo, sem tirar você do lugar.</p>
+    </div>
+    <div class="cards" id="read-cards"></div>
+    <p class="note" style="margin-top:18px">Títulos e textos de exemplo para o protótipo.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Como posso ajudar?</h2>
+    <p class="lead" style="margin-top:18px">Se quiser conversar sobre o seu caso, escolha o canal mais fácil para você. Quem responde sou eu.</p>
+    <div class="ways" id="ways-home"></div>
+    <div class="acts" style="margin-top:22px"><a class="btn" href="#como-posso-ajudar"><svg class="ico" data-i="pen"></svg>Prefiro deixar uma mensagem</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="who"><span class="mark">R</span><span><b>Rodney Rinaldi</b>Advogado · OAB/SP 417.198</span></div>
+        <p>Atuação cível em sucessões, família, imóveis, contratos e consumo; também nas áreas criminal, trabalhista e previdenciária.</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul id="f-contact"></ul>
+      </div>
+      <div>
+        <h4>O site</h4>
+        <ul>
+          <li><a href="#situacoes">Situações</a></li>
+          <li><a href="#leituras">Leituras</a></li>
+          <li><a href="#quem-sou">Quem sou</a></li>
+          <li><a href="#como-posso-ajudar">Como posso ajudar?</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="https://herdei.adv.br" target="_blank" rel="noopener">herdei.adv.br: inventário e herança</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>Conteúdo informativo. Não substitui a orientação para o seu caso.</span><span>© 2026 Rodney Rinaldi</span></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pt">
+    <div class="bar">
+      <nav class="trail" id="trail" aria-label="Trilha"></nav>
+      <div class="ctl"><button type="button" id="b-back"><svg class="ico" data-i="left"></svg><span class="t">Voltar</span></button><button type="button" id="b-close"><svg class="ico" data-i="x"></svg><span class="t">Fechar</span></button></div>
+    </div>
+    <div class="pb" id="pb"></div>
+    <div class="pn" id="pn"></div>
+  </div>
+</div>
+<div class="proto">Protótipo v3</div>
+
+<script>
+{
+const I={arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',book:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>',
+talk:'<path d="M4 5h16v11H9l-5 4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',split:'<path d="M12 21v-8M12 13L6 4M12 13l6-9"/>',check:'<path d="M4 12l5 5L20 6"/>',
+wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',stamp:'<path d="M9 3h6v6l3 4H6l3-4z"/><path d="M4 17h16v4H4z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+leaf:'<path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11z"/><path d="M12 21V10"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',tree:'<circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+const ico=(n,c)=>'<svg class="'+(c||'ico')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>';
+const fill=root=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.outerHTML=ico(s.dataset.i,s.getAttribute('class')||'ico')});
+
+const C={wa:'(11) 91222-7040',waUrl:'https://wa.me/5511912227040?text='+encodeURIComponent('Olá, Rodney. Vim pelo seu site e gostaria de conversar sobre uma situação.'),mail:'contato@rodneyrinaldi.com.br',tel:'+5511912227040',addr:'Tv. Dona Paula, 13 · Higienópolis',city:'São Paulo, SP'};
+
+const S=[
+ {id:'heranca',i:'leaf',t:'Alguém da família faleceu',g:'Sucessões',h:'Quando alguém da família falece, sobram a saudade e uma lista de providências.',j:['Inventário em cartório ou na Justiça','Prazo de 60 dias e o imposto (ITCMD)','Bens, dívidas, contas e veículos','Acordo entre os herdeiros'],c:'Explico qual caminho é possível no seu caso, organizo os documentos e cuido de cada etapa até a partilha, para que você não precise resolver tudo sozinho num momento difícil.',b:['Certidão de óbito','Documentos dos herdeiros','O que se sabe sobre os bens'],x:1},
+ {id:'familia',i:'heart',t:'Minha relação chegou ao fim',g:'Família',h:'Uma separação mexe com tudo: casa, filhos, dinheiro e rotina.',j:['Divórcio ou dissolução de união estável','Guarda e convivência com os filhos','Pensão alimentícia','Divisão dos bens'],c:'Procuro primeiro o caminho com menos desgaste. Quando o acordo é possível, ele costuma ser o melhor para todos, sobretudo para os filhos. Quando não é, conduzo o processo com firmeza.',b:['Certidão de casamento ou prova da união','Documentos dos filhos','Lista de bens e dívidas do casal']},
+ {id:'imovel',i:'home',t:'Tenho um problema com um imóvel',g:'Imobiliário',h:'Imóvel costuma ser o maior patrimônio da família. Um problema nele pesa muito.',j:['Compra e venda, financiamento e distrato','Atraso na entrega da obra','Regularização e usucapião','Locação, despejo e condomínio'],c:'Leio cada contrato e cada matrícula com atenção, explico os riscos reais e busco a solução mais segura, seja negociando, seja indo à Justiça.',b:['Contrato e comprovantes de pagamento','Matrícula do imóvel','Mensagens e notificações trocadas']},
+ {id:'contrato',i:'doc',t:'Um contrato não está sendo cumprido',g:'Contratos',h:'Quem assina um contrato espera que ele seja cumprido. Quando não é, é preciso agir com método.',j:['O que o contrato realmente garante','Multas, prazos e rescisão','Notificação e tentativa de acordo','Cobrança ou ação judicial'],c:'Analiso o contrato, mostro onde você está protegido e onde há risco, e escolhemos juntos entre negociar, notificar ou ir à Justiça.',b:['O contrato e seus aditivos','Comprovantes de pagamento','Conversas e e-mails sobre o problema']},
+ {id:'consumo',i:'bag',t:'Uma empresa me prejudicou',g:'Consumidor',h:'Cobrança indevida, produto com defeito, serviço que não veio. Você não precisa aceitar.',j:['Cobranças e negativação indevidas','Produtos e serviços com defeito','Planos de saúde, bancos e companhias aéreas','Reparação de danos'],c:'Avalio se vale a pena seguir, explico o que é razoável esperar e conduzo a reclamação pelo caminho mais eficiente.',b:['Notas, contratos e faturas','Protocolos de atendimento','Prints e mensagens']},
+ {id:'futuro',i:'tree',t:'Quero organizar meu patrimônio',g:'Planejamento',h:'Pensar no futuro da família agora evita conflitos e custos depois.',j:['Testamento','Doação em vida, com ou sem reserva','Planejamento sucessório','Pacto antenupcial e regime de bens'],c:'Entendo a sua família e os seus objetivos antes de qualquer documento, e desenho uma solução simples, segura e dentro da lei.',b:['Lista de bens','Composição da família','O que você deseja garantir']},
+ {id:'penal',i:'shield',t:'Estou envolvido em uma questão criminal',g:'Criminal',h:'Uma acusação ou uma intimação assusta. O primeiro passo é não agir sozinho.',j:['Intimações e depoimentos','Inquérito e processo criminal','Defesa em todas as fases','Vítima que precisa ser ouvida'],c:'Oriento desde o primeiro contato com a polícia ou a Justiça, explico seus direitos e preparo cada passo com cuidado.',b:['Intimação ou documento recebido','Boletim de ocorrência, se houver','Sua versão dos fatos, por escrito']},
+ {id:'trabalho',i:'work',t:'Tenho uma questão no trabalho',g:'Trabalhista',h:'Demissão, verbas não pagas ou uma situação difícil no ambiente de trabalho.',j:['Verbas rescisórias e horas extras','Demissão e acordos','Assédio e condições de trabalho','Acidente e afastamento'],c:'Calculo o que está em jogo de forma realista e explico as chances e os custos de cada caminho antes de qualquer decisão.',b:['Carteira de trabalho e contracheques','Termo de rescisão','Mensagens e registros de jornada']},
+ {id:'previdencia',i:'sun',t:'Preciso de aposentadoria ou benefício',g:'Previdenciário',h:'Anos de contribuição merecem ser contados do jeito certo.',j:['Aposentadoria e revisão','Auxílios por doença e acidente','Pensão por morte','Benefício negado pelo INSS'],c:'Reviso o seu histórico, procuro o melhor benefício possível pelas regras atuais e acompanho o pedido até a resposta final.',b:['CNIS e carteiras de trabalho','Laudos médicos, se for o caso','Carta de indeferimento, se houver']}
+];
+const R=[
+ {id:'guarda',g:'Família',t:'Guarda compartilhada não é dividir a semana ao meio',d:'O que a lei pede de verdade e como isso funciona na rotina dos filhos.',p:['Desde 2014, a guarda compartilhada é a regra quando pai e mãe têm condições de cuidar dos filhos. Muita gente entende que isso significa metade do tempo com cada um. Não é bem assim.','Compartilhar a guarda é dividir as decisões importantes: escola, saúde, viagens, religião. Os dois continuam responsáveis por tudo, mesmo que a criança more mais tempo com um deles.','O tempo de convivência é combinado de acordo com a rotina da criança, a distância entre as casas e a vida de cada um. Pode ser equilibrado, mas não precisa ser matemático.','A pensão alimentícia também continua existindo na guarda compartilhada. Ela leva em conta as necessidades dos filhos e as possibilidades de quem paga.']},
+ {id:'obra',g:'Imobiliário',t:'A obra atrasou. O que dá para exigir da construtora?',d:'Prazo de tolerância, multas e quando vale desistir da compra.',p:['Contratos de imóvel na planta costumam ter um prazo de tolerância de até 180 dias depois da data prometida. Dentro dele, o atraso é permitido pela lei, desde que esteja escrito no contrato.','Passado esse prazo, você pode escolher. Se quiser desistir, tem direito à devolução de tudo o que pagou, corrigido, além da multa prevista no contrato.','Se preferir esperar o imóvel, pode receber uma indenização por mês de atraso, que a lei fixa em 1% do valor já pago.','Antes de decidir, vale ler o contrato com atenção e guardar todas as comunicações da construtora. Cada caso tem detalhes que mudam a melhor escolha.']},
+ {id:'testamento',g:'Planejamento',t:'Testamento não é coisa de rico',d:'Quando ele ajuda, quanto da herança pode ser decidido e como fazer.',p:['Muita gente acha que testamento é para grandes fortunas. Na prática, ele ajuda qualquer família que queira evitar dúvidas e conflitos depois.','Quem tem filhos, pais ou cônjuge precisa reservar metade dos bens para esses herdeiros. A outra metade pode ser deixada para quem você quiser, inclusive para um deles em especial.','O testamento também serve para outras coisas: reconhecer um filho, nomear um tutor, deixar orientações sobre bens específicos.','A forma mais segura é o testamento público, feito em cartório, com duas testemunhas. Ele pode ser mudado a qualquer momento enquanto a pessoa viver.']}
+];
+const mot=[['#D4956A','c'],['#3A8E9E','s'],['#8FA98F','t'],['#3A8E9E','c'],['#8FA98F','s'],['#D4956A','t'],['#8FA98F','c'],['#D4956A','s'],['#3A8E9E','t']];
+const motif=k=>{const[m,f]=mot[k%9];const sh=f=='c'?'<circle cx="48" cy="48" r="34" fill="'+m+'" opacity=".45"/>':f=='s'?'<rect x="16" y="16" width="64" height="64" rx="16" fill="'+m+'" opacity=".45"/>':'<path d="M48 10l38 68H10z" fill="'+m+'" opacity=".45"/>';return '<svg class="motif" viewBox="0 0 96 96" aria-hidden="true">'+sh+'</svg>'};
+const sitTile=(s,k)=>'<a class="tile" href="#situacao-'+s.id+'">'+motif(k)+ico(s.i)+'<b>'+s.t+'</b><small>'+s.g+'</small></a>';
+const readTile=(r,k)=>'<a class="tile read" href="#leitura-'+r.id+'">'+motif(k+3)+'<small style="margin:0;color:var(--sal);font-weight:700">'+r.g+'</small><b>'+r.t+'</b><small>'+r.d+'</small></a>';
+const ways=()=>'<a class="way" href="'+C.waUrl+'" target="_blank" rel="noopener">'+ico('wa')+'<span><b>Conversar pelo WhatsApp</b>'+C.wa+'<br>Abre o WhatsApp com uma mensagem pronta</span></a>'
+ +'<a class="way" href="mailto:'+C.mail+'">'+ico('mail')+'<span><b>Enviar um e-mail</b>'+C.mail+'</span></a>'
+ +'<a class="way" href="tel:'+C.tel+'">'+ico('phone')+'<span><b>Ligar</b>'+C.wa+'<br>Em horário comercial</span></a>';
+document.querySelectorAll('.res li').forEach((li,k)=>li.insertAdjacentHTML('afterbegin',motif(k+2)));
+document.getElementById('sit-cards').innerHTML=S.map(sitTile).join('');
+document.getElementById('read-cards').innerHTML=R.map(readTile).join('');
+document.getElementById('ways-home').innerHTML=ways();
+document.getElementById('f-contact').innerHTML='<li><a href="'+C.waUrl+'" target="_blank" rel="noopener">'+C.wa+' · WhatsApp</a></li><li><a href="mailto:'+C.mail+'">'+C.mail+'</a></li><li>'+C.addr+'<br>'+C.city+'</li>';
+const photo='<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="290" cy="150" r="120" fill="#D4956A" opacity=".18"/><circle cx="200" cy="250" r="160" fill="none" stroke="#1C2A30" stroke-opacity=".12"/><path d="M0 380 C120 330 260 400 400 340 V500 H0Z" fill="#9DBFC0" opacity=".8"/><path d="M0 430 C140 400 260 450 400 410 V500 H0Z" fill="#FBFAF7" opacity=".9"/></svg>';
+document.getElementById('photo').innerHTML=photo+'<div class="tag"><b style="color:var(--ink)">Espaço para retrato ou vídeo curto.</b> Em ensaio (B-06).</div>';
+
+/* conteúdo dos painéis */
+const list=(a)=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const V={
+ 'situacoes':{t:'Situações',r:()=>'<h2 id="pt">O que está acontecendo com você?</h2><p class="lead">Escolha a situação mais próxima da sua.</p><div class="list">'+S.map(sitTile).join('')+'</div>'},
+ 'leituras':{t:'Leituras',r:()=>'<h2 id="pt">Leituras</h2><p class="lead">Textos curtos para entender antes de decidir.</p><div class="list">'+R.map(readTile).join('')+'</div><p class="note" style="margin-top:16px">Textos de exemplo para o protótipo.</p>'},
+ 'quem-sou':{t:'Quem sou',r:()=>'<div class="bio"><div class="frame">'+photo+'</div><div><h2 id="pt" style="margin-bottom:6px">Rodney Rinaldi</h2><p style="margin:0">Advogado · OAB/SP 417.198</p></div></div>'
+  +'<p class="lead" style="margin-top:24px">Sou advogado e atuo principalmente na área cível. Acredito que ninguém deveria sair de uma conversa com um advogado sabendo menos do que entrou. Por isso explico antes de decidir e transformo problemas grandes em passos simples.</p><p class="note">Apresentação em rascunho, a ser escrita por você.</p>'
+  +'<h3>Atuação</h3><div class="cols">'+list(['<b>Sucessões</b>: inventários, partilhas e conflitos entre herdeiros','<b>Família</b>: divórcio, guarda e pensão','<b>Imobiliário</b>: compra e venda, obra, locação','<b>Contratos</b>: análise, cobrança e rescisão'])+list(['<b>Consumidor</b>: bancos, planos e empresas','<b>Planejamento</b>: testamento e organização do patrimônio','<b>Também atendo</b>: questões criminais, trabalhistas e previdenciárias'])+'</div>'
+  +'<h3>Formação</h3>'+list(['Bacharelado em Direito, Anhanguera Educacional, 2007 a 2011','MBA em Gestão Estratégica de Negócios, Anhanguera Educacional, 2013 a 2014','Pós-graduação em Direito Digital, do Consumidor e Civil, Centro Universitário FMU, 2015 a 2016','Pós-graduação em Direito Processual Civil, Escola Paulista de Direito, 2016 a 2017','Pós-graduação em Gestão de Projetos e Portfólios, Universidade Anhembi Morumbi, 2017 a 2018'])
+  +'<h3>Como funciona o atendimento</h3><ol><li>Você entra em contato pelo WhatsApp, por e-mail ou pelo formulário.</li><li>Conversamos para eu entender a sua situação.</li><li>Explico os caminhos possíveis, com o que cada um envolve.</li><li>Se seguirmos juntos, o combinado fica por escrito antes de começar.</li></ol>'
+  +'<div class="more"><a class="btn main" href="#como-posso-ajudar">Como posso ajudar?</a></div>'},
+ 'como-posso-ajudar':{t:'Como posso ajudar?',r:()=>'<h2 id="pt">Como posso ajudar?</h2><p class="lead">Se quiser conversar sobre o seu caso, escolha o canal mais fácil para você. Quem responde sou eu.</p><div class="ways stack">'+ways()+'</div><div class="or">ou deixe uma mensagem</div>'
+  +'<form id="form" novalidate><div class="duo"><label for="f-nome">Seu nome<input id="f-nome" autocomplete="name"></label><label for="f-mail">E-mail<input id="f-mail" type="email" autocomplete="email"></label></div><label for="f-tel">Telefone ou WhatsApp<input id="f-tel" type="tel" autocomplete="tel"></label><label for="f-msg">Sua mensagem<textarea id="f-msg" placeholder="Conte do seu jeito, em poucas linhas."></textarea></label><label class="trap" aria-hidden="true">Não preencha<input tabindex="-1" autocomplete="off"></label><p class="note">Não precisa mandar documentos agora.</p><label class="check" for="f-ok"><input id="f-ok" type="checkbox"><span>Uso estes dados só para responder a esta mensagem, como explica a <a href="#privacidade">política de privacidade</a>.</span></label><button class="btn main" type="submit">Enviar mensagem</button><div class="ok" id="ok">Protótipo: nada foi enviado. No site, a mensagem segue direto para o meu e-mail e não fica guardada.</div></form>'
+  +'<div class="place"><span>'+ico('pin')+' '+C.addr+' · '+C.city+'</span><span>Atendimento presencial com hora marcada, ou 100% digital</span></div>'},
+ 'privacidade':{t:'Privacidade',r:()=>'<h2 id="pt">Privacidade</h2><p class="lead">Este site não usa rastreadores nem cookies de terceiros.</p><p>O formulário envia sua mensagem só para o meu e-mail; nada fica guardado no site. A contagem de visitas é anônima, sem identificar quem acessa.</p><p class="note">Texto resumido para o protótipo.</p>'}
+};
+S.forEach((s,k)=>{V['situacao-'+s.id]={t:s.t,p:'situacoes',seq:S.map(x=>'situacao-'+x.id),r:()=>'<h2 id="pt">'+s.h+'</h2><div class="cols"><div><h3>O que costuma estar em jogo</h3>'+list(s.j)+'</div><div><h3>Como eu conduzo</h3><p class="lead">'+s.c+'</p><h3>Para a primeira conversa</h3>'+list(s.b)+'</div></div><div class="more"><a class="btn main" href="#como-posso-ajudar">Conversar sobre isso</a>'+(s.x?'<a class="btn" href="https://herdei.adv.br" target="_blank" rel="noopener">Guia completo no herdei.adv.br</a>':'')+'</div>'}});
+R.forEach(r=>{V['leitura-'+r.id]={t:r.t,p:'leituras',seq:R.map(x=>'leitura-'+x.id),r:()=>'<p class="note" style="color:var(--sal);font-weight:700;font-size:14px;margin-bottom:10px">'+r.g+'</p><h2 id="pt">'+r.t+'</h2>'+r.p.map(x=>'<p>'+x+'</p>').join('')+'<div class="more"><a class="btn" href="#como-posso-ajudar">Tenho uma dúvida sobre isso</a></div><p class="note" style="margin-top:18px">Texto de exemplo para o protótipo.</p>'}});
+
+/* painel com endereço (#) e profundidade no histórico */
+const ov=document.getElementById('ov'),pb=document.getElementById('pb'),pn=document.getElementById('pn'),trail=document.getElementById('trail');
+let depth=0,lastFocus=null;
+const render=v=>{
+  const d=V[v];
+  if(!d){ov.classList.remove('on');setTimeout(()=>{if(!ov.classList.contains('on'))ov.hidden=true},300);document.documentElement.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true});return}
+  if(ov.hidden){lastFocus=document.activeElement;ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'))}
+  document.documentElement.classList.add('lock');
+  trail.innerHTML='<a href="#" data-home>Início</a>'+(d.p?'<i>/</i><a href="#'+d.p+'">'+V[d.p].t+'</a>':'')+'<i>/</i><span>'+d.t+'</span>';
+  pb.innerHTML=d.r();pb.scrollTop=0;
+  if(d.seq){const i=d.seq.indexOf(v),a=d.seq[i-1],b=d.seq[i+1];pn.innerHTML=(a?'<a href="#'+a+'">'+ico('left')+'<span>'+V[a].t+'</span></a>':'')+(b?'<a href="#'+b+'"><span>'+V[b].t+'</span>'+ico('right')+'</a>':'')}else pn.innerHTML='';
+  const f=document.getElementById('form');if(f)f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+  const h=document.getElementById('pt');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+};
+const go=v=>{if(location.hash.slice(1)===v)return;depth++;history.pushState({d:depth},'','#'+v);render(v)};
+const close=()=>{if(depth>0)history.go(-depth);else{history.replaceState(null,'',location.pathname+location.search);render('')}};
+addEventListener('popstate',e=>{depth=e.state&&e.state.d||0;render(location.hash.slice(1))});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-home')){e.preventDefault();if(!ov.hidden)close();else scrollTo({top:0,behavior:'smooth'});return}
+  const h=a.getAttribute('href');if(!h||h[0]!=='#')return;
+  const v=h.slice(1);if(V[v]){e.preventDefault();go(v)}
+});
+document.getElementById('b-close').onclick=close;
+document.getElementById('b-back').onclick=()=>{if(depth>0)history.back();else{const d=V[location.hash.slice(1)];if(d&&d.p){history.replaceState(null,'','#'+d.p);render(d.p)}else close()}};
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+if(V[location.hash.slice(1)])render(location.hash.slice(1));
+
+/* cena, órbitas, movimento */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+document.getElementById('stars').innerHTML=Array.from({length:70},()=>'<circle cx="'+(rnd()*1600).toFixed(0)+'" cy="'+(rnd()*480).toFixed(0)+'" r="'+(rnd()*1.6+.4).toFixed(1)+'" opacity="'+(rnd()*.8+.2).toFixed(2)+'"/>').join('');
+const ring=(id,r,n,col,size)=>{document.getElementById(id).innerHTML=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return '<circle cx="'+(260+r*Math.cos(a)).toFixed(1)+'" cy="'+(260+r*Math.sin(a)).toFixed(1)+'" r="'+size+'" fill="'+col[i%col.length]+'"/>'}).join('')};
+ring('o1',170,6,['#D4956A','#3A8E9E','#8FA98F'],11);ring('o2',236,9,['#1F5C6B','#D4956A'],5);
+fill(document);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){const d=document.getElementById('dot');d.querySelector('animateMotion').remove();d.setAttribute('cx',1130);d.setAttribute('cy',540)}
+const hero=document.querySelector('.hero'),layers=[...document.querySelectorAll('.ly')];
+let px=0,py=0,sy=0;
+const paint=()=>layers.forEach(l=>{const d=+l.dataset.d;l.style.transform='translate('+(-px*d).toFixed(1)+'px,'+(-py*d*.6+sy*d*.012).toFixed(1)+'px)'});
+if(!still)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');paint()});
+const top=document.getElementById('top'),route=document.getElementById('route');
+const onScroll=()=>{
+  top.classList.toggle('solid',scrollY>40);
+  if(!still&&scrollY<innerHeight){sy=scrollY;paint()}
+  const r=route.getBoundingClientRect(),v=innerHeight;
+  route.style.setProperty('--prog',still?1:Math.min(1,Math.max(0,(v*.85-r.top)/(r.height+v*.3))).toFixed(3));
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

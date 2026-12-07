@@ -1,0 +1,28 @@
+/* Brand mark and lockup. The lockup follows the theme (currentColor); the seal keeps its own red. */
+.mark {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--text);
+}
+.words {
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+}
+.name {
+  font: 400 2rem/1 var(--font-text);
+  letter-spacing: -0.01em;
+}
+.role {
+  margin-top: 4px;
+  font: 400 0.75rem/1 var(--font-text);
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  text-transform: uppercase;
+}

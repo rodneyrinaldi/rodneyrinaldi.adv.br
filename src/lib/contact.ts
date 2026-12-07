@@ -1,0 +1,39 @@
+/**
+ * Contact form rules (D-015). Shared by the browser form and the server route.
+ * Nothing is stored: the server only sends one e-mail to the office.
+ */
+import { pick, type Locale } from "./i18n";
+import { t } from "./texts";
+
+export type ContactInput = { nome: string; email: string; telefone: string; mensagem: string; aceite: boolean };
+export type ContactErrors = Partial<Record<keyof ContactInput, string>>;
+
+/** Minimum seconds between showing the form and sending it (bots are faster). */
+export const MIN_FILL_SECONDS = 3;
+export const MAX_MESSAGE = 3000;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function validateContact(input: ContactInput, lang: Locale): ContactErrors {
+  const errors: ContactErrors = {};
+  const nome = input.nome.trim();
+  if (nome.length < 2 || nome.length > 120) errors.nome = pick(t.errName, lang);
+  if (!EMAIL.test(input.email.trim()) || input.email.length > 200) errors.email = pick(t.errEmail, lang);
+  // Brazilian numbers have 10 or 11 digits (13 with +55); foreign numbers up to 15 (E.164).
+  const phone = input.telefone.replace(/\D/g, "");
+  if (phone.length < 8 || phone.length > 15) errors.telefone = pick(t.errPhone, lang);
+  const msg = input.mensagem.trim();
+  if (msg.length < 10) errors.mensagem = pick(t.errShort, lang);
+  if (msg.length > MAX_MESSAGE) errors.mensagem = pick(t.errLong, lang);
+  if (!input.aceite) errors.aceite = pick(t.errConsent, lang);
+  return errors;
+}
+
+export function readContactForm(form: FormData): { input: ContactInput; honeypot: string; startedAt: number } {
+  const text = (k: string) => String(form.get(k) ?? "");
+  return {
+    input: { nome: text("nome"), email: text("email"), telefone: text("telefone"), mensagem: text("mensagem"), aceite: form.get("aceite") === "sim" },
+    honeypot: text("site"),
+    startedAt: Number(text("inicio")) || 0,
+  };
+}

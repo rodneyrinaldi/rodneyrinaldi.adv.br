@@ -1,0 +1,154 @@
+import { ArrowRight, Calculator, Ear, FileSearch, Globe2, Handshake, Landmark, MapPin, Route, Scale, Stamp } from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ReadingCard, SituationCard, SupportCard } from "@/components/cards/Cards";
+import { HeroScene } from "@/components/home/HeroScene";
+import { MethodRail } from "@/components/home/MethodRail";
+import { Orbit } from "@/components/home/Orbit";
+import { Channels } from "@/components/shared/Channels";
+import { PhotoFrame } from "@/components/shared/PhotoFrame";
+import styles from "@/components/home/Home.module.css";
+import { readings, situations } from "@/lib/content";
+import { isLocale, pick } from "@/lib/i18n";
+import { pathOf } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import { t } from "@/lib/texts";
+
+const STEP_ICONS = [Ear, FileSearch, Handshake, Route];
+const SUPPORT_ICONS = [Scale, Calculator, Landmark, Stamp, MapPin, Globe2];
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const meta = pageMetadata("home", lang, pick(t.homeTitle, lang), pick(t.homeDescription, lang));
+  return { ...meta, title: { absolute: pick(t.homeTitle, lang) } };
+}
+
+/** Home (D-006): the person first. Opening scene, situations, method, support, me, readings, how can I help. */
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return (
+    <>
+      <section className={styles.hero} id="topo">
+        <HeroScene hostId="topo" />
+        <div className={`container ${styles.heroInner}`}>
+          <h1 className={styles.heroTitle}>
+            {pick(t.heroTitleA, lang)}
+            <strong>{pick(t.heroTitleB, lang)}</strong>
+            {pick(t.heroTitleC, lang)}
+          </h1>
+          <p className={`lead ${styles.heroLead}`}>{pick(t.heroLead, lang)}</p>
+          <div className="actions">
+            <a className="btn btn-main" href={pathOf("help", lang)}>
+              {pick(t.heroCta, lang)} <ArrowRight aria-hidden="true" />
+            </a>
+            <a className="btn" href="#situacoes" data-no-panel>
+              {pick(t.navSituations, lang)}
+            </a>
+          </div>
+        </div>
+        <div className={styles.cue} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </section>
+
+      <section className="band" id="situacoes">
+        <div className="container">
+          <div className={styles.head}>
+            <h2>{pick(t.situationsTitle, lang)}</h2>
+            <p className="lead">{pick(t.situationsLead, lang)}</p>
+          </div>
+          <div className={styles.cards}>
+            {situations.map((s, i) => (
+              <SituationCard key={s.id} situation={s} index={i} lang={lang} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band band-alt">
+        <div className="container">
+          <h2>{pick(t.workTitle, lang)}</h2>
+          <p className={`lead ${styles.sectionLead}`}>{pick(t.workLead, lang)}</p>
+          <MethodRail>
+            {pick(t.workSteps, lang).map(([title, text], i) => {
+              const Icon = STEP_ICONS[i];
+              return (
+                <div key={title} className={styles.step}>
+                  <div className={styles.stepIcon}>
+                    <Icon aria-hidden="true" strokeWidth={1.8} />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              );
+            })}
+          </MethodRail>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className={`container ${styles.split}`}>
+          <div>
+            <h2>{pick(t.supportTitle, lang)}</h2>
+            <p className={`lead ${styles.sectionLead}`}>{pick(t.supportLead, lang)}</p>
+            <ul className={styles.support}>
+              {pick(t.support, lang).map(([title, text], i) => (
+                <SupportCard key={title} icon={SUPPORT_ICONS[i]} title={title} text={text} index={i} />
+              ))}
+            </ul>
+          </div>
+          <Orbit you={pick(t.orbitYou, lang)} me={pick(t.orbitMe, lang)} />
+        </div>
+      </section>
+
+      <section className="band band-alt">
+        <div className={`container ${styles.split}`}>
+          <PhotoFrame />
+          <div>
+            <h2>{pick(t.meTitle, lang)}</h2>
+            <p className={`lead ${styles.sectionLead}`}>{pick(t.meLead, lang)}</p>
+            <p className={styles.mePlace}>{pick(t.mePlace, lang)}</p>
+            <div className="actions">
+              <a className="btn" href={pathOf("about", lang)}>
+                {pick(t.meButton, lang)} <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="container">
+          <div className={styles.head}>
+            <h2>{pick(t.readingsTitle, lang)}</h2>
+            <p className="lead">{pick(t.readingsLead, lang)}</p>
+          </div>
+          <div className={styles.cards}>
+            {readings.map((r, i) => (
+              <ReadingCard key={r.id} reading={r} index={i} lang={lang} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band band-alt" id="ajuda">
+        <div className="container">
+          <div className={styles.head}>
+            <h2>{pick(t.navHelp, lang)}</h2>
+            <p className="lead">{pick(t.helpLead, lang)}</p>
+          </div>
+          <Channels lang={lang} />
+          <div className={`actions ${styles.helpActions}`}>
+            <a className="btn btn-main" href={pathOf("help", lang)}>
+              {pick(t.leaveMessage, lang)} <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

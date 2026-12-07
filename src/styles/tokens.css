@@ -1,0 +1,120 @@
+/*
+  Design tokens: every color, radius, shadow, spacing, font, duration and layer of the site (D-012).
+  No loose values outside this file.
+
+  Two themes (D-009) with one definition per token: light-dark(light, dark).
+  The page follows the system (color-scheme: light dark); the theme button sets data-mode on <html>,
+  which pins color-scheme and therefore every light-dark() below.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* ---------- brand (same in both themes) ---------- */
+  --petrol: #1f5c6b;
+  --terracotta: #d4956a;
+  --terracotta-hover: #e0a57c;
+  --on-terracotta: #1b1410;
+  --sand: #e9d8c4;
+  --sage: #8fa98f;
+  --teal: #3a8e9e;
+
+  /* ---------- surfaces and text ---------- */
+  --bg: light-dark(#fbfaf7, #0a1418);
+  --bg-alt: light-dark(#f3efe8, #0e1c21);
+  --surface: light-dark(#ffffff, #12252c);
+  --surface-glass: light-dark(rgba(255, 255, 255, 0.96), rgba(18, 37, 44, 0.95));
+  --footer: light-dark(#eef1f1, #081114);
+  --line: light-dark(rgba(28, 42, 48, 0.12), rgba(233, 216, 196, 0.13));
+  --text: light-dark(#1c2a30, #f2ede5);
+  --text-soft: light-dark(#4e5d63, #a9b8bb);
+  --accent-ink: light-dark(#1f5c6b, #e9d8c4); /* icons, small headings, labels */
+  --accent-warm: light-dark(#b0683a, #d4956a); /* menu and channel icons, focus */
+  --label: light-dark(#6e8c6e, #8fa98f); /* reading group label */
+  --rail: light-dark(#2f7f8f, #3a8e9e);
+  --hover: light-dark(rgba(28, 42, 48, 0.06), rgba(255, 255, 255, 0.07));
+  --veil: light-dark(rgba(28, 42, 48, 0.28), rgba(5, 10, 12, 0.55));
+  --card-hover-border: rgba(212, 149, 106, 0.55);
+  --success-bg: rgba(143, 169, 143, 0.18);
+  --error: light-dark(#a3412b, #f0a58c);
+
+  /* ---------- shadows ---------- */
+  --shadow-color: light-dark(rgba(28, 42, 48, 0.12), rgba(0, 0, 0, 0.4));
+  --shadow-card: 0 14px 30px var(--shadow-color);
+  --shadow-header: 0 8px 26px var(--shadow-color);
+  --shadow-footer: 0 -12px 36px var(--shadow-color);
+  --shadow-panel: 0 30px 80px light-dark(rgba(28, 42, 48, 0.25), rgba(0, 0, 0, 0.6));
+  --shadow-mark: 0 4px 14px light-dark(rgba(31, 92, 107, 0.3), rgba(0, 0, 0, 0.4));
+
+  /* ---------- opening scene (D-008): night when dark, dawn when light ---------- */
+  --sky-top: light-dark(#f6e9da, #071114);
+  --sky-bottom: light-dark(#fbf7f1, #123139);
+  --hill1-top: light-dark(#9dbfc0, #1d4a55);
+  --hill1-bottom: light-dark(#c3d8d6, #143740);
+  --hill2-top: light-dark(#c9dcd5, #16393f);
+  --hill2-bottom: light-dark(#e3ece7, #0f272d);
+  --hill3-top: light-dark(#f1f0ea, #0f262c);
+  --hill3-bottom: light-dark(#fbfaf7, #0a1a1e);
+  --edge1: light-dark(rgba(31, 92, 107, 0.35), rgba(58, 142, 158, 0.5));
+  --edge2: light-dark(rgba(110, 140, 110, 0.4), rgba(143, 169, 143, 0.35));
+  --stars: light-dark(rgba(176, 104, 58, 0.25), rgba(233, 216, 196, 0.55));
+  --rings: light-dark(rgba(176, 104, 58, 0.18), rgba(233, 216, 196, 0.12));
+  --halo: light-dark(rgba(232, 168, 120, 0.45), rgba(212, 149, 106, 0.35));
+  --path: light-dark(#b0683a, #d4956a);
+  /* The light that follows the pointer: lightens at night, darkens at dawn. */
+  --pointer-light: light-dark(rgba(28, 42, 48, 0.2), rgba(233, 216, 196, 0.09));
+  --orbit-line: light-dark(rgba(28, 42, 48, 0.16), rgba(233, 216, 196, 0.14));
+  --orbit-dot-a: light-dark(#1f5c6b, #e9d8c4);
+  --orbit-dot-b: light-dark(#d4956a, #3a8e9e);
+  --frame-from: light-dark(#f3e6d6, #16323a);
+  --frame-to: light-dark(#dce8e7, #0b1a1f);
+
+  /* ---------- type ---------- */
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Nunito Sans", system-ui, sans-serif;
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-md: 0.9375rem; /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-lead: 1.1875rem; /* 19px */
+  --title-section: clamp(2rem, 4.4vw, 3.25rem);
+  --title-hero: clamp(2.5rem, 6vw, 4.875rem);
+  --title-panel: clamp(1.75rem, 3.6vw, 2.625rem);
+  --leading: 1.6;
+  --leading-tight: 1.08;
+
+  /* ---------- shape and space ---------- */
+  --radius-sm: 12px;
+  --radius-lg: 18px;
+  --radius-dot: 50%;
+  --width-page: 1240px;
+  --gutter: max(5vw, 16px);
+  --band-y: clamp(64px, 9vw, 120px);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --tap: 44px;
+
+  /* ---------- motion ---------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.5s;
+
+  /* ---------- layers ---------- */
+  --z-header: 20;
+  --z-prefs: 30;
+  --z-panel: 40;
+  --z-skip: 50;
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}
