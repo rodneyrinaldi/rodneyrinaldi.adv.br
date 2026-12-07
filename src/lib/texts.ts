@@ -145,6 +145,7 @@ export const t = {
     "Hola, Rodney. Llegué por su sitio web y me gustaría hablar sobre una situación.",
   ],
   mailTitle: ["Enviar um e-mail", "Send an e-mail", "Enviar un correo"],
+  mailLabel: ["E-mail", "E-mail", "Correo"],
   callTitle: ["Ligar", "Call", "Llamar"],
   callSub: ["Em horário comercial", "During business hours", "En horario comercial"],
   orMessage: ["ou deixe uma mensagem", "or leave a message", "o deje un mensaje"],

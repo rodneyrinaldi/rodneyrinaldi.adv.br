@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { HTML_LANG, LOCALES, OG_LOCALE, type Locale } from "./i18n";
-import { alternatesOf, pathOf, type View } from "./routes";
+import { alternatesOf, ogImageOf, pathOf, type View } from "./routes";
 import { site } from "./site";
 
-/** Canonical address, hreflang for the three languages (x-default = Portuguese) and Open Graph. */
+/** Canonical address, hreflang for the three languages (x-default = Portuguese), Open Graph and the share image (D-022). */
 export function pageMetadata(view: View, lang: Locale, title: string, description: string): Metadata {
   const paths = alternatesOf(view);
   const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], paths[l]]));
   languages["x-default"] = paths.pt;
+  const image = { url: ogImageOf(view, lang), width: 1200, height: 630, alt: title.includes(site.author.name) ? title : `${title} · ${site.author.name}` };
   return {
     title,
     description,
@@ -20,7 +21,8 @@ export function pageMetadata(view: View, lang: Locale, title: string, descriptio
       url: pathOf(view, lang),
       title,
       description,
+      images: [image],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }

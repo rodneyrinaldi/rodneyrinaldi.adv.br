@@ -103,3 +103,22 @@ export function isPanelPath(pathname: string): boolean {
 export function alternatesOf(view: View): Record<Locale, string> {
   return Object.fromEntries(LOCALES.map((l) => [l, pathOf(view, l)])) as Record<Locale, string>;
 }
+
+/**
+ * Share image (Open Graph) of a view: "/og/pt/home.png", "/og/en/situation-familia.png".
+ * The after-sending pages are not indexed and have none.
+ */
+export function ogImageOf(view: View, lang: Locale): string {
+  return `/og/${lang}/${view.replace(":", "-")}.png`;
+}
+
+/** Views that have a share image. */
+export function ogViews(): View[] {
+  return allViews().filter((v) => v !== "sent" && v !== "failed");
+}
+
+/** View of a share image file name ("situation-familia.png"), or null. */
+export function viewOfOgName(name: string): View | null {
+  const base = name.replace(/\.png$/, "");
+  return ogViews().find((v) => v.replace(":", "-") === base) ?? null;
+}

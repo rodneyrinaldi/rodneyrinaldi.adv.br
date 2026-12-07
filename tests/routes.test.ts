@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOCALES } from "../src/lib/i18n";
-import { allViews, alternatesOf, isPanelPath, pathOf, resolvePath } from "../src/lib/routes";
+import { allViews, alternatesOf, isPanelPath, ogImageOf, ogViews, pathOf, resolvePath, viewOfOgName } from "../src/lib/routes";
 
 test("every view round-trips in every language", () => {
   for (const lang of LOCALES)
@@ -25,4 +25,15 @@ test("panels", () => {
   assert.ok(isPanelPath("/es/situaciones/asunto-penal"));
   assert.ok(!isPanelPath("/mensagem-enviada"));
   assert.ok(!isPanelPath("/"));
+});
+
+test("every indexed page has a share image whose name leads back to it", () => {
+  for (const lang of LOCALES) {
+    for (const view of ogViews()) {
+      const name = ogImageOf(view, lang).split("/").pop()!;
+      assert.equal(viewOfOgName(name), view);
+    }
+  }
+  assert.equal(ogImageOf("situation:familia", "en"), "/og/en/situation-familia.png");
+  assert.ok(!ogViews().includes("sent"));
 });

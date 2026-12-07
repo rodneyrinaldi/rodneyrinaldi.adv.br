@@ -21,7 +21,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Not for files: Next.js internals, the API, public/brand and the metadata files
+  // Not for files: Next.js internals, the API, public/brand, the share images and the metadata files
   // (path-to-regexp cannot express "has an extension", so they are listed).
-  matcher: ["/((?!_next/|api/|brand/|icon\\.png|apple-icon|favicon\\.ico|sitemap\\.xml|robots\\.txt).*)"],
+  matcher: ["/((?!_next/|api/|brand/|og/|icon\\.png|apple-icon|favicon\\.ico|sitemap\\.xml|robots\\.txt).*)"],
 };
