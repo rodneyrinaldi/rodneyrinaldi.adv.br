@@ -26,7 +26,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
     <HeaderShell className={styles.header} solidClassName={styles.solid}>
       <div className={`container ${styles.inner}`}>
         <a href={prefix(lang) || "/"} className={styles.brand} aria-label={pick(t.homeLabel, lang)} data-home>
-          <Mark size={40} />
+          <Mark size={40} tone="petrol" />
           <span className={styles.name}>
             <b>Rodney Rinaldi</b>
             <small>{pick(t.role, lang)}</small>

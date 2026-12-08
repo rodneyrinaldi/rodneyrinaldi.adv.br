@@ -6,6 +6,10 @@
   object-fit: contain;
   opacity: var(--brand-opacity);
 }
+/* The petrol seal of the top bar (D-037) is already calm: no softening. */
+.petrol {
+  opacity: var(--brand-petrol-opacity);
+}
 .lockup {
   display: inline-flex;
   align-items: center;

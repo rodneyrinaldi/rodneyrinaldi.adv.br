@@ -1,15 +1,14 @@
 import { ArrowRight, Calculator, Ear, FileSearch, Globe2, Handshake, Landmark, MapPin, Route, Scale, Stamp, User, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ReadingCard, SituationCard, SupportCard } from "@/components/cards/Cards";
+import { AdvisoryCard, ReadingCard, SituationCard, SupportCard } from "@/components/cards/Cards";
+import { AdvisoryNet } from "@/components/home/AdvisoryNet";
 import { HeroScene } from "@/components/home/HeroScene";
 import { MethodRail } from "@/components/home/MethodRail";
 import { Orbit } from "@/components/home/Orbit";
 import { Channels } from "@/components/shared/Channels";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import styles from "@/components/home/Home.module.css";
-import { advisoryIcons } from "@/components/icons";
-import { Motif } from "@/components/Motif";
 import { HOME_READINGS, advisoryProfiles, readings, situations } from "@/lib/content";
 import { isLocale, pick } from "@/lib/i18n";
 import { pathOf } from "@/lib/routes";
@@ -72,49 +71,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className={`band ${styles.advisory}`} id="assessoria" data-count-section="assessoria">
-        <Motif seed="assessoria" strength={2} className={styles.advisoryMotif} />
-        <div className={`container ${styles.advisoryGrid}`}>
-          <div>
-            <p className={styles.advisoryEyebrow}>{pick(t.advEyebrow, lang)}</p>
-            <h2>{pick(t.advTitle, lang)}</h2>
-            <p className={`lead ${styles.sectionLead}`}>{pick(t.advLead, lang)}</p>
-            <div className={styles.modes}>
-              <div className={styles.mode}>
-                <User aria-hidden="true" className={styles.modeIcon} />
-                <b>{pick(t.advIndividual, lang)}</b>
-                <span>{pick(t.advIndividualText, lang)}</span>
-              </div>
-              <div className={styles.mode}>
-                <Users aria-hidden="true" className={styles.modeIcon} />
-                <b>{pick(t.advGroup, lang)}</b>
-                <span>{pick(t.advGroupText, lang)}</span>
+        <div className="container">
+          <div className={styles.split}>
+            <div>
+              <p className={styles.advisoryEyebrow}>{pick(t.advEyebrow, lang)}</p>
+              <h2>{pick(t.advTitle, lang)}</h2>
+              <p className={`lead ${styles.sectionLead}`}>{pick(t.advLead, lang)}</p>
+              <ul className={styles.support}>
+                <SupportCard icon={User} title={pick(t.advIndividual, lang)} text={pick(t.advIndividualText, lang)} index={10} />
+                <SupportCard icon={Users} title={pick(t.advGroup, lang)} text={pick(t.advGroupText, lang)} index={11} />
+              </ul>
+              <p className={styles.advisoryNote}>{pick(t.advGroupRule, lang)}</p>
+              <div className={`actions ${styles.helpActions}`}>
+                <a className="btn btn-main" href={pathOf("advisory", lang)}>
+                  {pick(t.advCta, lang)} <ArrowRight aria-hidden="true" />
+                </a>
+                <a className="btn" href={pathOf("help", lang)}>
+                  {pick(t.advTalk, lang)}
+                </a>
               </div>
             </div>
-            <p className={styles.advisoryNote}>{pick(t.advGroupRule, lang)}</p>
-            <div className={`actions ${styles.helpActions}`}>
-              <a className="btn btn-main" href={pathOf("advisory", lang)}>
-                {pick(t.advCta, lang)} <ArrowRight aria-hidden="true" />
-              </a>
-              <a className="btn" href={pathOf("help", lang)}>
-                {pick(t.advTalk, lang)}
-              </a>
-            </div>
+            <AdvisoryNet me={pick(t.orbitMe, lang)} />
           </div>
-          <ul className={styles.profiles}>
-            {advisoryProfiles.map((p) => {
-              const Icon = advisoryIcons[p.icon];
-              const x = pick(p.text, lang);
-              return (
-                <li key={p.id}>
-                  <a className={styles.profile} href={pathOf(`advisory:${p.id}`, lang)}>
-                    <Icon aria-hidden="true" className={styles.profileIcon} strokeWidth={1.8} />
-                    <b>{x.title}</b>
-                    <small>{x.short}</small>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          <div className={`${styles.cards} ${styles.profiles}`}>
+            {advisoryProfiles.map((p) => (
+              <AdvisoryCard key={p.id} profile={p} lang={lang} />
+            ))}
+          </div>
         </div>
       </section>
 

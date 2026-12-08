@@ -6,7 +6,7 @@ import { pick, type Locale } from "./i18n";
 import { t } from "./texts";
 
 export const site = {
-  url: "https://advogado.rodneyrinaldi.com.br",
+  url: "https://rodneyrinaldi.adv.br",
   name: "Rodney Rinaldi",
   author: {
     name: "Rodney Rinaldi",

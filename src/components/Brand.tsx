@@ -1,13 +1,13 @@
 /**
  * The author's brand (docs/logo.png, docs/logo-text-advogado.svg).
- * Mark: the red "rr" seal, as an image. Lockup: "rodney rinaldi" over "ADVOGADO", rebuilt as text in the
+ * Mark: the red "rr" seal, as an image; the top bar uses the same seal in petrol (D-037). Lockup: "rodney rinaldi" over "ADVOGADO", rebuilt as text in the
  * site font and the theme color, because the original SVG depends on Windows fonts and is black only.
  */
 import styles from "./Brand.module.css";
 
-export function Mark({ size = 40, className }: { size?: number; className?: string }) {
+export function Mark({ size = 40, className, tone = "red" }: { size?: number; className?: string; tone?: "red" | "petrol" }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/brand/mark.png" width={size} height={size} alt="" className={`${styles.mark} ${className ?? ""}`} decoding="async" />;
+  return <img src={tone === "petrol" ? "/brand/mark-petrol.png" : "/brand/mark.png"} width={size} height={size} alt="" className={`${styles.mark} ${tone === "petrol" ? styles.petrol : ""} ${className ?? ""}`} decoding="async" />;
 }
 
 export function Lockup({ role, className }: { role: string; className?: string }) {

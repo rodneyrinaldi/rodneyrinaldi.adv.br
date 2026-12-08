@@ -4,7 +4,7 @@
  *
  * Environment (hosting settings, never in the repository):
  *   RESEND_API_KEY  key of the transactional e-mail service
- *   CONTACT_FROM    verified sender, e.g. "Site Rodney Rinaldi <site@rodneyrinaldi.com.br>"
+ *   CONTACT_FROM    verified sender, e.g. "Site Rodney Rinaldi <site@rodneyrinaldi.adv.br>"
  *   CONTACT_TO      destination (default: the office e-mail in src/lib/site.ts)
  *
  * Works with JavaScript (fetch, JSON answer) and without it (form post, redirect to the page in the same language).
@@ -48,7 +48,7 @@ async function sendEmail(input: ContactInput, lang: Locale): Promise<boolean> {
       from,
       to: [to],
       reply_to: input.email,
-      subject: `Mensagem pelo site advogado.rodneyrinaldi.com.br: ${input.nome}`,
+      subject: `Mensagem pelo site ${new URL(site.url).hostname}: ${input.nome}`,
       text: lines.join("\n"),
       html: `<p>${lines.map(escapeHtml).join("<br>")}</p>`,
     }),
