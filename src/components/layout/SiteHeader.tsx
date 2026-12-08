@@ -1,23 +1,27 @@
-import { BookOpen, Compass, MessageCircle, User } from "lucide-react";
+import { BookOpen, Compass, MessageCircle, ShieldCheck, User } from "lucide-react";
 import { pick, prefix, type Locale } from "@/lib/i18n";
 import { pathOf } from "@/lib/routes";
 import { t } from "@/lib/texts";
 import { Mark } from "../Brand";
 import { HeaderShell } from "./HeaderShell";
+import { MoreMenu } from "./MoreMenu";
 import { Prefs } from "./Prefs";
 import styles from "./SiteHeader.module.css";
 
 /**
  * Top bar, same on every page: mark and name, menu with icons (links open panels), theme and language.
- * Same useful width as body and footer.
+ * Same useful width as body and footer. On phones (D-033) only Situations and Help stay in the bar;
+ * "More" opens a second row with the other items, language and theme.
  */
 export function SiteHeader({ lang }: { lang: Locale }) {
   const items = [
     { href: pathOf("situations", lang), label: pick(t.navSituations, lang), short: pick(t.navSituations, lang), Icon: Compass },
-    { href: pathOf("readings", lang), label: pick(t.navReadings, lang), short: pick(t.navReadings, lang), Icon: BookOpen },
-    { href: pathOf("about", lang), label: pick(t.navAbout, lang), short: pick(t.navAbout, lang), Icon: User },
+    { href: pathOf("advisory", lang), label: pick(t.navAdvisory, lang), short: pick(t.navAdvisory, lang), Icon: ShieldCheck, extra: true },
+    { href: pathOf("readings", lang), label: pick(t.navReadings, lang), short: pick(t.navReadings, lang), Icon: BookOpen, extra: true },
+    { href: pathOf("about", lang), label: pick(t.navAbout, lang), short: pick(t.navAbout, lang), Icon: User, extra: true },
     { href: pathOf("help", lang), label: pick(t.navHelp, lang), short: pick(t.navHelpShort, lang), Icon: MessageCircle, primary: true },
   ];
+  const extras = items.filter((i) => i.extra);
   return (
     <HeaderShell className={styles.header} solidClassName={styles.solid}>
       <div className={`container ${styles.inner}`}>
@@ -29,15 +33,24 @@ export function SiteHeader({ lang }: { lang: Locale }) {
           </span>
         </a>
         <nav className={styles.nav} aria-label={pick(t.mainNav, lang)}>
-          {items.map(({ href, label, short, Icon, primary }) => (
-            <a key={href} href={href} className={primary ? `${styles.item} ${styles.primary}` : styles.item}>
+          {items.map(({ href, label, short, Icon, primary, extra }) => (
+            <a key={href} href={href} className={`${styles.item} ${primary ? styles.primary : ""} ${extra ? styles.extra : ""}`}>
               <Icon className={styles.icon} aria-hidden="true" strokeWidth={2} />
               <span className={styles.long}>{label}</span>
               <span className={styles.short}>{short}</span>
             </a>
           ))}
         </nav>
-        <Prefs lang={lang} />
+        <Prefs lang={lang} className={styles.barPrefs} />
+        <MoreMenu more={pick(t.navMore, lang)} less={pick(t.navLess, lang)}>
+          {extras.map(({ href, short, Icon }) => (
+            <a key={href} href={href} className={styles.item}>
+              <Icon className={styles.icon} aria-hidden="true" strokeWidth={2} />
+              <span>{short}</span>
+            </a>
+          ))}
+          <Prefs lang={lang} />
+        </MoreMenu>
       </div>
     </HeaderShell>
   );

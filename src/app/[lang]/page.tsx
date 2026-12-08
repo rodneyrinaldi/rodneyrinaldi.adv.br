@@ -1,4 +1,4 @@
-import { ArrowRight, Calculator, Ear, FileSearch, Globe2, Handshake, Landmark, MapPin, Route, Scale, Stamp } from "lucide-react";
+import { ArrowRight, Calculator, Ear, FileSearch, Globe2, Handshake, Landmark, MapPin, Route, Scale, Stamp, User, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReadingCard, SituationCard, SupportCard } from "@/components/cards/Cards";
@@ -8,7 +8,9 @@ import { Orbit } from "@/components/home/Orbit";
 import { Channels } from "@/components/shared/Channels";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import styles from "@/components/home/Home.module.css";
-import { readings, situations } from "@/lib/content";
+import { advisoryIcons } from "@/components/icons";
+import { Motif } from "@/components/Motif";
+import { HOME_READINGS, advisoryProfiles, readings, situations } from "@/lib/content";
 import { isLocale, pick } from "@/lib/i18n";
 import { pathOf } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return { ...meta, title: { absolute: pick(t.homeTitle, lang) } };
 }
 
-/** Home (D-006): the person first. Opening scene, situations, method, support, me, readings, how can I help. */
+/** Home (D-006): the person first. Opening scene, situations, advisory (D-032), method, support, me, readings, how can I help. */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -66,6 +68,53 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <SituationCard key={s.id} situation={s} index={i} lang={lang} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className={`band ${styles.advisory}`} id="assessoria" data-count-section="assessoria">
+        <Motif seed="assessoria" strength={2} className={styles.advisoryMotif} />
+        <div className={`container ${styles.advisoryGrid}`}>
+          <div>
+            <p className={styles.advisoryEyebrow}>{pick(t.advEyebrow, lang)}</p>
+            <h2>{pick(t.advTitle, lang)}</h2>
+            <p className={`lead ${styles.sectionLead}`}>{pick(t.advLead, lang)}</p>
+            <div className={styles.modes}>
+              <div className={styles.mode}>
+                <User aria-hidden="true" className={styles.modeIcon} />
+                <b>{pick(t.advIndividual, lang)}</b>
+                <span>{pick(t.advIndividualText, lang)}</span>
+              </div>
+              <div className={styles.mode}>
+                <Users aria-hidden="true" className={styles.modeIcon} />
+                <b>{pick(t.advGroup, lang)}</b>
+                <span>{pick(t.advGroupText, lang)}</span>
+              </div>
+            </div>
+            <p className={styles.advisoryNote}>{pick(t.advGroupRule, lang)}</p>
+            <div className={`actions ${styles.helpActions}`}>
+              <a className="btn btn-main" href={pathOf("advisory", lang)}>
+                {pick(t.advCta, lang)} <ArrowRight aria-hidden="true" />
+              </a>
+              <a className="btn" href={pathOf("help", lang)}>
+                {pick(t.advTalk, lang)}
+              </a>
+            </div>
+          </div>
+          <ul className={styles.profiles}>
+            {advisoryProfiles.map((p) => {
+              const Icon = advisoryIcons[p.icon];
+              const x = pick(p.text, lang);
+              return (
+                <li key={p.id}>
+                  <a className={styles.profile} href={pathOf(`advisory:${p.id}`, lang)}>
+                    <Icon aria-hidden="true" className={styles.profileIcon} strokeWidth={1.8} />
+                    <b>{x.title}</b>
+                    <small>{x.short}</small>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
@@ -128,10 +177,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="lead">{pick(t.readingsLead, lang)}</p>
           </div>
           <div className={styles.cards}>
-            {readings.map((r, i) => (
+            {readings.slice(0, HOME_READINGS).map((r, i) => (
               <ReadingCard key={r.id} reading={r} index={i} lang={lang} />
             ))}
           </div>
+          {readings.length > HOME_READINGS && (
+            <div className={`actions ${styles.helpActions}`}>
+              <a className="btn" href={pathOf("readings", lang)}>
+                {pick(t.allReadings, lang)} <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 

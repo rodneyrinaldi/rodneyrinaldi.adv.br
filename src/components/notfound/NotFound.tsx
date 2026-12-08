@@ -2,7 +2,7 @@ import { ArrowRight, BookOpen, Compass, MessageCircle, User } from "lucide-react
 import { Mark } from "@/components/Brand";
 import { Motif } from "@/components/Motif";
 import { resolveView } from "@/components/panel/views";
-import { readings, situationById } from "@/lib/content";
+import { advisoryById, readings, situationById } from "@/lib/content";
 import { LOCALES, pick, prefix, type Locale } from "@/lib/i18n";
 import { allViews, pathOf, segmentsOf, type View } from "@/lib/routes";
 import { site } from "@/lib/site";
@@ -37,6 +37,11 @@ function wordsOf(view: View): string[] {
     }
     const r = kind === "reading" ? readings.find((x) => x.id === id) : undefined;
     if (r) texts.push(pick(r.text, l).summary);
+    const p = kind === "advisory" && id ? advisoryById(id) : undefined;
+    if (p) {
+      const x = pick(p.text, l);
+      texts.push(x.short, x.headline, ...x.risks);
+    }
   }
   const words = texts
     .join(" ")

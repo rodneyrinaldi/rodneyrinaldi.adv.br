@@ -65,6 +65,14 @@
   --orbit-line: light-dark(rgba(28, 42, 48, 0.16), rgba(233, 216, 196, 0.14));
   --orbit-dot-a: light-dark(#1f5c6b, #e9d8c4);
   --orbit-dot-b: light-dark(#d4956a, #3a8e9e);
+  /* Advisory band (D-032): petrol in both themes, its own light ink. */
+  --advisory-bg: light-dark(#1f5c6b, #0f2f37);
+  --advisory-bg-deep: light-dark(#174a57, #0b252c);
+  --advisory-ink: #f2ede5;
+  --advisory-soft: rgba(242, 237, 229, 0.76);
+  --advisory-card: rgba(255, 255, 255, 0.06);
+  --advisory-card-hover: rgba(255, 255, 255, 0.11);
+  --advisory-line: rgba(233, 216, 196, 0.2);
   --frame-from: light-dark(#f3e6d6, #16323a);
   --frame-to: light-dark(#dce8e7, #0b1a1f);
 

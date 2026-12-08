@@ -18,8 +18,10 @@ const currentMode = (): Mode => (document.documentElement.dataset.mode as Mode |
  * Theme button and language menu (D-009, D-010).
  * Theme: follows the system until the visitor chooses; the choice is saved in this browser only.
  * Language: links to the same page in the other language.
+ * Phones (D-030, D-033): the bar copy hides; the copy in the "More" row shows only the language button,
+ * drawn like a menu item, and its menu also carries the theme switch.
  */
-export function Prefs({ lang }: { lang: Locale }) {
+export function Prefs({ lang, className }: { lang: Locale; className?: string }) {
   const [mode, setMode] = useState<Mode | null>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -74,14 +76,14 @@ export function Prefs({ lang }: { lang: Locale }) {
   const modeLabel = mode === "dark" ? pick(t.modeToLight, lang) : pick(t.modeToDark, lang);
 
   return (
-    <div className={styles.prefs} ref={box}>
-      <button type="button" className={styles.pref} onClick={toggleMode} aria-label={modeLabel} title={modeLabel}>
+    <div className={`${styles.prefs} ${className ?? ""}`} ref={box}>
+      <button type="button" className={`${styles.pref} ${styles.prefMode}`} onClick={toggleMode} aria-label={modeLabel} title={modeLabel}>
         {mode === "dark" ? <Sun aria-hidden="true" className={styles.prefIcon} /> : <Moon aria-hidden="true" className={styles.prefIcon} />}
       </button>
       <button
         ref={button}
         type="button"
-        className={styles.pref}
+        className={`${styles.pref} ${styles.prefLang}`}
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={pick(t.language, lang)}
@@ -92,7 +94,7 @@ export function Prefs({ lang }: { lang: Locale }) {
         }}
       >
         <Globe aria-hidden="true" className={styles.prefIcon} />
-        <span>{lang.toUpperCase()}</span>
+        <span className={styles.prefCode}>{lang.toUpperCase()}</span>
       </button>
       {open && (
         <div className={styles.langs} role="menu">
@@ -101,6 +103,18 @@ export function Prefs({ lang }: { lang: Locale }) {
               {LANGUAGE_NAME[l]}
             </a>
           ))}
+          <button
+            type="button"
+            role="menuitem"
+            className={`${styles.lang} ${styles.menuMode}`}
+            onClick={() => {
+              toggleMode();
+              setOpen(false);
+            }}
+          >
+            {mode === "dark" ? <Sun aria-hidden="true" className={styles.prefIcon} /> : <Moon aria-hidden="true" className={styles.prefIcon} />}
+            {modeLabel}
+          </button>
         </div>
       )}
     </div>

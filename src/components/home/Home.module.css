@@ -185,6 +185,12 @@
 .sectionLead {
   margin-top: 18px;
 }
+/* An odd card left alone on the last row of three sits in the middle. */
+@media (min-width: 1001px) {
+  .cards > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
 @media (max-width: 1000px) {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -318,18 +324,27 @@
 .orbitDotB {
   fill: var(--orbit-dot-b);
 }
-.orbitYou,
-.orbitMe {
-  fill: #f2ede5;
-  font-family: var(--font-display);
+/* "Você" in the core; "eu, advogado" on the ring around it (D-029). */
+.orbitCore {
+  fill: var(--petrol);
 }
 .orbitYou {
-  font-weight: 600;
-  font-size: 17px;
+  fill: var(--sand);
+  font: 600 18px var(--font-display);
 }
-.orbitMe {
-  font-weight: 300;
-  font-size: 15px;
+.orbitGuard {
+  stroke: var(--terracotta);
+}
+.orbitGuardHalo {
+  stroke: var(--terracotta);
+  stroke-opacity: 0.35;
+}
+.orbitGuardText {
+  fill: var(--on-terracotta);
+  font: 700 13px var(--font-text);
+}
+.spinGuard {
+  animation-duration: 60s;
 }
 .spin {
   transform-origin: 260px 260px;
@@ -390,4 +405,127 @@
 
 .helpActions {
   margin-top: var(--space-5);
+}
+
+/* ---------- Advisory (D-032) ----------
+   Petrol band in both themes: the base tokens are redefined inside it, so titles, leads and buttons
+   follow its light ink without new rules. */
+.advisory {
+  --text: var(--advisory-ink);
+  --text-soft: var(--advisory-soft);
+  --line: var(--advisory-line);
+  --hover: var(--advisory-card-hover);
+  --accent-ink: var(--sand);
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--advisory-bg), var(--advisory-bg-deep));
+}
+.advisoryMotif {
+  position: absolute;
+  right: -120px;
+  bottom: -140px;
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+}
+.advisoryGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.advisoryEyebrow {
+  margin: 0 0 var(--space-3);
+  font: 700 var(--text-xs) / 1.2 var(--font-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.mode {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--advisory-card);
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+.mode b {
+  color: var(--text);
+  font: 600 1rem/1.3 var(--font-display);
+}
+.modeIcon {
+  width: 20px;
+  height: 20px;
+  margin-bottom: var(--space-1);
+  color: var(--terracotta);
+}
+.advisoryNote {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.profile {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--advisory-card);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-base) var(--ease);
+}
+.profile:hover {
+  background: var(--advisory-card-hover);
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
+}
+.profile b {
+  font: 600 1rem/1.3 var(--font-display);
+}
+.profile small {
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}
+.profileIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--terracotta);
+}
+@media (max-width: 1000px) {
+  .advisoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile small {
+    display: none;
+  }
 }

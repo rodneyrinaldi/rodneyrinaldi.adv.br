@@ -22,6 +22,9 @@ está diante de alguém capaz de resolvê-lo?"
 | Início | `/` | `/en` | `/es` |
 | Situações | `/situacoes` | `/en/situations` | `/es/situaciones` |
 | Uma situação | `/situacoes/<slug>` | `/en/situations/<slug>` | `/es/situaciones/<slug>` |
+| Simulador de partilha (D-028) | `/simulador-de-partilha` | `/en/division-simulator` | `/es/simulador-de-particion` |
+| Assessoria (D-032) | `/assessoria` | `/en/advisory` | `/es/asesoria` |
+| Um perfil da assessoria | `/assessoria/<slug>` | `/en/advisory/<slug>` | `/es/asesoria/<slug>` |
 | Leituras | `/leituras` | `/en/readings` | `/es/lecturas` |
 | Uma leitura | `/leituras/<slug>` | `/en/readings/<slug>` | `/es/lecturas/<slug>` |
 | Quem sou | `/quem-sou` | `/en/about` | `/es/quien-soy` |
@@ -39,7 +42,7 @@ prefixo.
   trilha, Voltar e Fechar no topo e Anterior/Próxima embaixo (situações e leituras). Fechar e Esc devolvem ao
   mesmo ponto; o Voltar do navegador percorre os passos. Quem chega de fora vê a página completa, com o mesmo
   conteúdo.
-- **Início:** abertura com cena em camadas (D-008); "O que está acontecendo com você?" com as 9 situações;
+- **Início:** abertura com cena em camadas (D-008); "O que está acontecendo com você?" com as 12 situações (D-026, D-027);
   "Como eu trabalho" em 4 etapas com trilho que avança com a rolagem; "Uma pessoa responde por tudo" com os
   recursos de apoio e a órbita; "Sou Rodney Rinaldi"; leituras; "Como posso ajudar?" com os canais.
 - **Cabeçalho:** marca, menu com ícones (Situações, Leituras, Quem sou, Como posso ajudar?), botão de tema e
@@ -86,3 +89,6 @@ prefixo.
 - P-01 critério de tudo; P-02 slogan e textos; P-03 mídia (vídeo, retrato); P-08 atendimento em inglês e
   espanhol; bio definitiva;
   revisão das traduções; miniaturas de compartilhamento com arte aprovada.
+- Envio do formulário de contato: código pronto, aguardando o Resend reconhecer o DNS do domínio remetente.
+  Fica aceito quando o domínio estiver verificado e um envio de teste chegar. Até lá o formulário responde
+  "não enviado" e indica WhatsApp e e-mail.

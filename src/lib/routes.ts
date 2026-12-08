@@ -5,12 +5,14 @@
  * A "view" is a page independent of language ("about", "situation:familia"); pathOf() gives its address
  * in one language and resolvePath() goes back from an address to the view.
  */
-import { readings, situations } from "./content";
+import { advisoryProfiles, readings, situations } from "./content";
 import { DEFAULT_LOCALE, LOCALES, isLocale, pick, prefix, type Locale, type Tr } from "./i18n";
 
 const SECTIONS = {
   situations: ["situacoes", "situations", "situaciones"],
   readings: ["leituras", "readings", "lecturas"],
+  simulator: ["simulador-de-partilha", "division-simulator", "simulador-de-particion"],
+  advisory: ["assessoria", "advisory", "asesoria"],
   about: ["quem-sou", "about", "quien-soy"],
   help: ["como-posso-ajudar", "how-can-i-help", "como-puedo-ayudar"],
   privacy: ["privacidade", "privacy", "privacidad"],
@@ -19,10 +21,10 @@ const SECTIONS = {
 } as const satisfies Record<string, Tr>;
 
 type Section = keyof typeof SECTIONS;
-export type View = "home" | Section | `situation:${string}` | `reading:${string}`;
+export type View = "home" | Section | `situation:${string}` | `reading:${string}` | `advisory:${string}`;
 
 /** Views that open as panels over the page (D-007). "sent" and "failed" are plain pages (no JavaScript). */
-export const PANEL_SECTIONS: Section[] = ["situations", "readings", "about", "help", "privacy"];
+export const PANEL_SECTIONS: Section[] = ["situations", "advisory", "readings", "simulator", "about", "help", "privacy"];
 
 /** Every view, in sitemap order. */
 export function allViews(): View[] {
@@ -30,6 +32,9 @@ export function allViews(): View[] {
     "home",
     "situations",
     ...situations.map((s) => `situation:${s.id}` as View),
+    "simulator",
+    "advisory",
+    ...advisoryProfiles.map((p) => `advisory:${p.id}` as View),
     "readings",
     ...readings.map((r) => `reading:${r.id}` as View),
     "about",
@@ -51,6 +56,10 @@ export function segmentsOf(view: View, lang: Locale): string[] {
   if (kind === "reading") {
     const r = readings.find((x) => x.id === id);
     return r ? [pick(SECTIONS.readings, lang), pick(r.slug, lang)] : [];
+  }
+  if (kind === "advisory" && id) {
+    const p = advisoryProfiles.find((x) => x.id === id);
+    return p ? [pick(SECTIONS.advisory, lang), pick(p.slug, lang)] : [];
   }
   return [pick(SECTIONS[kind as Section], lang)];
 }
@@ -76,6 +85,10 @@ export function viewOf(lang: Locale, segments: string[]): View | null {
   if (section === "readings") {
     const r = readings.find((x) => pick(x.slug, lang) === second);
     return r ? `reading:${r.id}` : null;
+  }
+  if (section === "advisory") {
+    const p = advisoryProfiles.find((x) => pick(x.slug, lang) === second);
+    return p ? `advisory:${p.id}` : null;
   }
   return null;
 }
@@ -133,6 +146,7 @@ export const STATUS_PATH = "/status";
 export const HOME_SECTIONS = [
   { id: "topo", label: "Abertura" },
   { id: "situacoes", label: "O que está acontecendo com você?" },
+  { id: "assessoria", label: "Assessoria para quem trabalha" },
   { id: "trabalho", label: "Como eu trabalho" },
   { id: "apoio", label: "Uma pessoa responde por tudo" },
   { id: "eu", label: "Sou Rodney Rinaldi" },

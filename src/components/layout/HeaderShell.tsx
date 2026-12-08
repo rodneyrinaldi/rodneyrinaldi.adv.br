@@ -11,5 +11,9 @@ export function HeaderShell({ className, solidClassName, children }: { className
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  return <header className={solid ? `${className} ${solidClassName}` : className}>{children}</header>;
+  return (
+    <header className={solid ? `${className} ${solidClassName}` : className}>
+      {children}
+    </header>
+  );
 }

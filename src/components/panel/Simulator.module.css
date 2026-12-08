@@ -1,0 +1,165 @@
+/* Division simulator (D-028): questions on top, live result below. Same field look as the contact form. */
+.form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+.field label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 1px;
+}
+.hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}
+.two {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 520px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.result {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.result h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+}
+.result h3:not(:first-child) {
+  margin-top: var(--space-5);
+}
+.bar {
+  display: flex;
+  height: 18px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+.bar span {
+  min-width: 4px;
+  transition: flex var(--duration-slow) var(--ease);
+}
+.mineOwn {
+  background: var(--teal);
+}
+.mineHalf {
+  background: var(--petrol);
+}
+.otherHalf {
+  background: var(--terracotta);
+}
+.otherOwn {
+  background: var(--sage);
+}
+
+.sides {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.sides > li {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.sides > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.sideHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.amount {
+  text-align: right;
+}
+.amount b {
+  display: block;
+}
+.amount small {
+  color: var(--text-soft);
+  font-size: var(--text-xs);
+}
+.parts {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+.parts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.parts span:nth-of-type(1) {
+  flex: 1;
+  min-width: 0;
+}
+.parts i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.reasons li::marker {
+  color: var(--accent-warm);
+}
+.notice {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}
+.cta {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-4);
+}

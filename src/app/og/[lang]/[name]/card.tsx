@@ -9,7 +9,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { readings, situationById, situations } from "@/lib/content";
+import { advisoryById, readings, situationById, situations } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { motifSvg } from "@/lib/motif";
 import type { View } from "@/lib/routes";
@@ -52,7 +52,7 @@ export function cardOf(view: View, lang: Locale): Card | null {
       return { label: `${L(t.navSituations)} · ${x.group}`, title: x.title, text: x.headline, art: { kind: "motif", seeds: [s.id] } };
     }
     case "readings":
-      return { label: L(t.navReadings), title: L(t.readingsTitle), text: L(t.readingsDescription), art: { kind: "motif", seeds: readings.map((r) => r.id) } };
+      return { label: L(t.navReadings), title: L(t.readingsTitle), text: L(t.readingsDescription), art: { kind: "motif", seeds: readings.slice(0, 3).map((r) => r.id) } };
     case "reading": {
       const r = readings.find((x) => x.id === id);
       if (!r) return null;
@@ -60,6 +60,18 @@ export function cardOf(view: View, lang: Locale): Card | null {
       const group = situationById(r.situation);
       const label = group ? `${L(t.navReadings)} · ${pick(group.text, lang).group}` : L(t.navReadings);
       return { label, title: x.title, text: x.summary, art: { kind: "motif", seeds: [r.id] } };
+    }
+    case "simulator": {
+      const family = situationById("familia");
+      const label = family ? `${L(t.navSituations)} · ${pick(family.text, lang).group}` : L(t.simShort);
+      return { label, title: L(t.simTitle), text: L(t.simDescription), art: { kind: "motif", seeds: ["simulator", "familia"] } };
+    }
+    case "advisory": {
+      if (!id) return { label: L(t.advEyebrow), title: L(t.advTitle), text: L(t.advDescription), art: { kind: "motif", seeds: ["assessoria", "assessoria-lojistas", "assessoria-saude"] } };
+      const p = advisoryById(id);
+      if (!p) return null;
+      const x = pick(p.text, lang);
+      return { label: `${L(t.navAdvisory)} · ${x.title}`, title: x.headline, text: x.short, art: { kind: "motif", seeds: [`assessoria-${p.id}`] } };
     }
     case "about":
       return { label: L(t.navAbout), title: site.author.name, text: L(t.aboutDescription), art: { kind: "photo" } };

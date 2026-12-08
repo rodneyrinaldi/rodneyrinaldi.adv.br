@@ -30,6 +30,7 @@ function labelOf(view: View): string {
   const title = resolveView(view, "pt")?.title ?? view;
   if (kind === "situation") return `Situação · ${title}`;
   if (kind === "reading") return `Leitura · ${title}`;
+  if (kind === "advisory" && view.includes(":")) return title;
   return title;
 }
 

@@ -275,6 +275,12 @@
 .more {
   margin-top: var(--space-6);
 }
+.relatedTitle {
+  margin-top: var(--space-7);
+}
+.relatedTitle + .cards {
+  margin-top: var(--space-3);
+}
 .noteSpace {
   margin-top: var(--space-5);
 }

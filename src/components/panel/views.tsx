@@ -4,16 +4,17 @@
  */
 import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
-import { readings, situationById, situations } from "@/lib/content";
+import { advisoryProfiles, readings, situationById, situations } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { pathOf, type View } from "@/lib/routes";
 import { addressLine, cityLine, site } from "@/lib/site";
 import { t } from "@/lib/texts";
 import { Lockup } from "../Brand";
-import { ReadingCard, SituationCard } from "../cards/Cards";
+import { AdvisoryCard, ReadingCard, SituationCard } from "../cards/Cards";
 import { Channels } from "../shared/Channels";
 import { Avatar } from "../shared/PhotoFrame";
 import { ContactForm } from "./ContactForm";
+import { DivisionSimulator } from "./DivisionSimulator";
 import styles from "./Panel.module.css";
 
 export type Crumb = { label: string; href?: string };
@@ -80,6 +81,8 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
     const text = pick(s.text, lang);
     const prev = situations[i - 1];
     const next = situations[i + 1];
+    const related = readings.filter((r) => r.situation === s.id);
+    const advisory = advisoryProfiles.filter((p) => p.situations.includes(s.id));
     return {
       title: text.title,
       description: text.headline,
@@ -102,10 +105,30 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
               <List items={text.bring} />
             </div>
           </div>
+          {related.length > 0 && (
+            <>
+              <h3 className={`${styles.sub} ${styles.relatedTitle}`}>{pick(t.relatedReadings, lang)}</h3>
+              <div className={styles.cards}>
+                {related.map((r, k) => (
+                  <ReadingCard key={r.id} reading={r} index={k} lang={lang} />
+                ))}
+              </div>
+            </>
+          )}
           <div className={`actions ${styles.more}`}>
             <a className="btn btn-main" href={pathOf("help", lang)}>
               {pick(t.talkAboutThis, lang)}
             </a>
+            {s.simulator && (
+              <a className="btn" href={pathOf("simulator", lang)}>
+                {pick(t.simOpen, lang)}
+              </a>
+            )}
+            {advisory.map((p) => (
+              <a key={p.id} className="btn" href={pathOf(`advisory:${p.id}`, lang)}>
+                {pick(t.navAdvisory, lang)}: {pick(p.text, lang).title}
+              </a>
+            ))}
             {s.herdei && (
               <a className="btn" href={site.herdeiUrl} target="_blank" rel="noopener">
                 {pick(t.herdeiGuide, lang)}
@@ -163,8 +186,153 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
             <a className="btn" href={pathOf("help", lang)}>
               {pick(t.askAboutThis, lang)}
             </a>
+            {situation && (
+              <a className="btn" href={pathOf(`situation:${situation.id}`, lang)}>
+                {pick(t.seeSituation, lang)}: {pick(situation.text, lang).title}
+              </a>
+            )}
           </div>
           {r.draft && <p className={`note ${styles.noteSpace}`}>{pick(t.sampleNote, lang)}</p>}
+        </>
+      ),
+    };
+  }
+
+  if (kind === "simulator") {
+    const family = situationById("familia");
+    return {
+      title: pick(t.simTitle, lang),
+      description: pick(t.simDescription, lang),
+      crumbs: [
+        home,
+        ...(family ? [{ label: pick(family.text, lang).title, href: pathOf(`situation:${family.id}`, lang) }] : []),
+        { label: pick(t.simShort, lang) },
+      ],
+      body: (
+        <>
+          {family && <p className={styles.eyebrow}>{pick(family.text, lang).group}</p>}
+          <Title page={asPage}>{pick(t.simTitle, lang)}</Title>
+          <p className={styles.intro}>{pick(t.simDescription, lang)}</p>
+          <p className="note">{pick(t.simPrivacy, lang)}</p>
+          <DivisionSimulator lang={lang} />
+        </>
+      ),
+    };
+  }
+
+  if (kind === "advisory" && !id) {
+    return {
+      title: pick(t.advTitle, lang),
+      description: pick(t.advDescription, lang),
+      crumbs: [home, { label: pick(t.navAdvisory, lang) }],
+      body: (
+        <>
+          <p className={styles.eyebrow}>{pick(t.advEyebrow, lang)}</p>
+          <Title page={asPage}>{pick(t.advTitle, lang)}</Title>
+          <p className={styles.intro}>{pick(t.advLead, lang)}</p>
+          <div className={styles.cols}>
+            <div>
+              <h3 className={styles.sub}>{pick(t.advIndividual, lang)}</h3>
+              <p>{pick(t.advIndividualText, lang)}</p>
+            </div>
+            <div>
+              <h3 className={styles.sub}>{pick(t.advGroup, lang)}</h3>
+              <p>{pick(t.advGroupText, lang)}</p>
+            </div>
+          </div>
+          <p className="note">{pick(t.advGroupRule, lang)}</p>
+          <h3 className={styles.sub}>{pick(t.advHow, lang)}</h3>
+          <ol className={styles.steps}>
+            {pick(t.advSteps, lang).map(([step, what]) => (
+              <li key={step}>
+                <b>{step}</b>: {what}
+              </li>
+            ))}
+          </ol>
+          <h3 className={`${styles.sub} ${styles.relatedTitle}`}>{pick(t.advProfiles, lang)}</h3>
+          <div className={styles.cards}>
+            {advisoryProfiles.map((p) => (
+              <AdvisoryCard key={p.id} profile={p} lang={lang} />
+            ))}
+          </div>
+          <p className={`note ${styles.noteSpace}`}>{pick(t.advMonthly, lang)}</p>
+          <div className={`actions ${styles.more}`}>
+            <a className="btn btn-main" href={pathOf("help", lang)}>
+              {pick(t.advTalk, lang)}
+            </a>
+          </div>
+        </>
+      ),
+    };
+  }
+
+  if (kind === "advisory") {
+    const i = advisoryProfiles.findIndex((p) => p.id === id);
+    if (i < 0) return null;
+    const p = advisoryProfiles[i];
+    const text = pick(p.text, lang);
+    const prev = advisoryProfiles[i - 1];
+    const next = advisoryProfiles[i + 1];
+    const related = readings.filter((r) => p.situations.includes(r.situation));
+    return {
+      title: `${pick(t.navAdvisory, lang)}: ${text.title}`,
+      description: text.headline,
+      crumbs: [home, { label: pick(t.navAdvisory, lang), href: pathOf("advisory", lang) }, { label: text.title }],
+      previous: prev && { label: pick(prev.text, lang).title, href: pathOf(`advisory:${prev.id}`, lang) },
+      next: next && { label: pick(next.text, lang).title, href: pathOf(`advisory:${next.id}`, lang) },
+      body: (
+        <>
+          <p className={styles.eyebrow}>
+            {pick(t.advEyebrow, lang)} · {text.title}
+          </p>
+          <Title page={asPage}>{text.headline}</Title>
+          <div className={styles.cols}>
+            <div>
+              <h3 className={styles.sub}>{pick(t.advRisks, lang)}</h3>
+              <List items={text.risks} />
+            </div>
+            <div>
+              <h3 className={styles.sub}>{pick(t.advCovers, lang)}</h3>
+              <List items={text.covers} />
+            </div>
+          </div>
+          <div className={styles.cols}>
+            <div>
+              <h3 className={styles.sub}>{pick(t.advIndividual, lang)}</h3>
+              <p>{pick(t.advIndividualText, lang)}</p>
+            </div>
+            <div>
+              <h3 className={styles.sub}>{pick(t.advGroup, lang)}</h3>
+              <p>{pick(t.advGroupText, lang)}</p>
+            </div>
+          </div>
+          {related.length > 0 && (
+            <>
+              <h3 className={`${styles.sub} ${styles.relatedTitle}`}>{pick(t.relatedReadings, lang)}</h3>
+              <div className={styles.cards}>
+                {related.map((r, k) => (
+                  <ReadingCard key={r.id} reading={r} index={k} lang={lang} />
+                ))}
+              </div>
+            </>
+          )}
+          <p className={`note ${styles.noteSpace}`}>{pick(t.advMonthly, lang)}</p>
+          <div className={`actions ${styles.more}`}>
+            <a className="btn btn-main" href={pathOf("help", lang)}>
+              {pick(t.advTalk, lang)}
+            </a>
+            <a className="btn" href={pathOf("advisory", lang)}>
+              {pick(t.advCta, lang)}
+            </a>
+            {p.situations.map((sid) => {
+              const s = situationById(sid);
+              return s ? (
+                <a key={sid} className="btn" href={pathOf(`situation:${sid}`, lang)}>
+                  {pick(t.seeSituation, lang)}: {pick(s.text, lang).title}
+                </a>
+              ) : null;
+            })}
+          </div>
         </>
       ),
     };

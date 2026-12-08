@@ -3,10 +3,10 @@
  * resources (not clickable: same look and hover, plain pointer).
  */
 import type { LucideIcon } from "lucide-react";
-import { situationById, type Reading, type Situation } from "@/lib/content";
+import { situationById, type AdvisoryProfile, type Reading, type Situation } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { pathOf } from "@/lib/routes";
-import { situationIcons } from "../icons";
+import { advisoryIcons, situationIcons } from "../icons";
 import { Motif } from "../Motif";
 import styles from "./Cards.module.css";
 
@@ -19,6 +19,19 @@ export function SituationCard({ situation, index, lang }: { situation: Situation
       <Icon className={styles.icon} aria-hidden="true" strokeWidth={1.8} />
       <b className={styles.title}>{text.title}</b>
       <small className={styles.foot}>{text.group}</small>
+    </a>
+  );
+}
+
+export function AdvisoryCard({ profile, lang }: { profile: AdvisoryProfile; lang: Locale }) {
+  const text = pick(profile.text, lang);
+  const Icon = advisoryIcons[profile.icon];
+  return (
+    <a className={styles.card} href={pathOf(`advisory:${profile.id}`, lang)}>
+      <Motif seed={`assessoria-${profile.id}`} className={styles.motif} />
+      <Icon className={styles.icon} aria-hidden="true" strokeWidth={1.8} />
+      <b className={styles.title}>{text.title}</b>
+      <small className={styles.foot}>{text.short}</small>
     </a>
   );
 }
