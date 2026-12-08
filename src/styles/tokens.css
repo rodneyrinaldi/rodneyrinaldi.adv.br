@@ -72,8 +72,8 @@
   --advisory-ink: light-dark(#1c2a30, #f2ede5);
   --advisory-soft: light-dark(#3f5257, rgba(242, 237, 229, 0.76));
   --advisory-accent: light-dark(#8f4e2b, #d4956a);
-  --advisory-card: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.06));
-  --advisory-card-hover: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.11));
+  --advisory-card: light-dark(#f7fbfa, rgba(255, 255, 255, 0.06)); /* as light as the other cards, a hint of green */
+  --advisory-card-hover: light-dark(#ffffff, rgba(255, 255, 255, 0.11));
   --surface-solid-advisory: light-dark(#f4f9f8, #123139);
   --advisory-line: light-dark(rgba(31, 92, 107, 0.2), rgba(233, 216, 196, 0.2));
   --frame-from: light-dark(#f3e6d6, #16323a);
