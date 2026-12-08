@@ -53,3 +53,19 @@
     transform: translate(8px, 20px) rotate(-30deg) scale(0.8);
   }
 }
+
+/* Touch screens have no hover (D-038): the shapes travel while the card scrolls across the screen. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .part {
+      animation: wander-a linear both;
+      animation-timeline: view();
+    }
+    .part:nth-child(2) {
+      animation-name: wander-b;
+    }
+    .part:nth-child(3) {
+      animation-name: wander-c;
+    }
+  }
+}

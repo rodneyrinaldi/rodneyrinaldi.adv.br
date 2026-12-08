@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Leia antes: `docs/decisoes.md` (D-001 a D-037) e `docs/requisitos.md`. Next.js 16: as APIs diferem do que você conhece; consulte `node_modules/next/dist/docs/` (middleware se chama `proxy.ts`, `PageProps`/`LayoutProps` são globais gerados por `next typegen`).
+Leia antes: `docs/decisoes.md` (D-001 a D-038) e `docs/requisitos.md`. Next.js 16: as APIs diferem do que você conhece; consulte `node_modules/next/dist/docs/` (middleware se chama `proxy.ts`, `PageProps`/`LayoutProps` são globais gerados por `next typegen`).
 
 ## Regras
 

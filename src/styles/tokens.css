@@ -40,6 +40,7 @@
   /* ---------- shadows ---------- */
   --shadow-color: light-dark(rgba(28, 42, 48, 0.12), rgba(0, 0, 0, 0.4));
   --shadow-card: 0 14px 30px var(--shadow-color);
+  --shadow-card-rest: none; /* phones in the light theme get a soft one (D-038) */
   --shadow-header: 0 8px 26px var(--shadow-color);
   --shadow-footer: 0 -12px 36px var(--shadow-color);
   --shadow-panel: 0 30px 80px light-dark(rgba(28, 42, 48, 0.25), rgba(0, 0, 0, 0.6));
@@ -119,6 +120,16 @@
   --brand-opacity: 0.72; /* mark and lockup, both themes (D-023) */
   --brand-petrol-opacity: 1; /* the petrol seal of the top bar (D-037) */
 
+  /* Icon chips of the cards (D-038): on phones, in the light theme, icons sit in a tinted circle and the
+     colors take turns. In the dark theme the chip is invisible and the icon keeps its color. */
+  --chip-a-bg: light-dark(rgba(31, 92, 107, 0.12), transparent);
+  --chip-a-ink: light-dark(#1f5c6b, #e9d8c4);
+  --chip-b-bg: light-dark(rgba(110, 140, 110, 0.18), transparent);
+  --chip-b-ink: light-dark(#4f6d4f, #e9d8c4);
+  --chip-c-bg: light-dark(rgba(212, 149, 106, 0.2), transparent);
+  --chip-c-ink: light-dark(#9a5530, #e9d8c4);
+  --motif-boost: 1; /* multiplies the card motif opacities */
+
   /* ---------- layers ---------- */
   --z-header: 20;
   --z-prefs: 30;
@@ -131,4 +142,27 @@
 }
 :root[data-mode="dark"] {
   color-scheme: dark;
+}
+
+/* Phones (D-038): in the light theme the page had too little contrast between background, bands and
+   cards. Warmer background, bands that differ, cards with a border and a soft shadow at rest, stronger
+   motifs. Dark values stay as on the desktop. */
+@media (max-width: 640px) {
+  :root {
+    --bg: light-dark(#f6f0e7, #0a1418);
+    --bg-alt: light-dark(#eadfcf, #0e1c21);
+    --line: light-dark(rgba(28, 42, 48, 0.15), rgba(233, 216, 196, 0.13));
+    --shadow-card-rest: 0 6px 18px light-dark(rgba(28, 42, 48, 0.08), transparent);
+    /* the opening scene ends in the page background, so its last hill follows it */
+    --hill3-top: light-dark(#f0e9de, #0f262c);
+    --hill3-bottom: light-dark(#f6f0e7, #0a1a1e);
+  }
+  :root[data-mode="light"] {
+    --motif-boost: 2.2;
+  }
+}
+@media (max-width: 640px) and (prefers-color-scheme: light) {
+  :root:not([data-mode="dark"]) {
+    --motif-boost: 2.2;
+  }
 }

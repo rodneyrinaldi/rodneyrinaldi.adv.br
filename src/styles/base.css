@@ -172,3 +172,10 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones (D-038): the light 300 weight looked faded on small screens. */
+@media (max-width: 640px) {
+  h2 {
+    font-weight: 400;
+  }
+}

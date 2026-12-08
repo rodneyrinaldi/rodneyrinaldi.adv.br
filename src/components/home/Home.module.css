@@ -147,9 +147,12 @@
     height: 56svh;
     inset: auto;
   }
-  .scrim,
-  .pointerLight {
+  .scrim {
     height: 56svh;
+  }
+  /* No pointer on phones, and its dawn shade ended in a hard line over the background (D-038). */
+  .pointerLight {
+    display: none;
   }
   .scrim {
     background: linear-gradient(0deg, var(--bg) 0%, transparent 40%);
@@ -518,5 +521,12 @@
   .net {
     max-width: 360px;
     order: -1;
+  }
+}
+
+/* Phones (D-038): the opening title in regular weight, like the section titles. */
+@media (max-width: 640px) {
+  .heroTitle {
+    font-weight: 400;
   }
 }
