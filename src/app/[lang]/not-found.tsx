@@ -1,6 +1,9 @@
-import { StatusPage } from "@/components/layout/StatusPage";
+import { NotFound } from "@/components/notfound/NotFound";
 
-/** Address that does not exist. Shown inside the site frame; the text is in Portuguese (default language). */
-export default function NotFound() {
-  return <StatusPage lang="pt" notFound />;
+/**
+ * notFound() inside a page (for example /en/status): shown in the site frame, whose <html lang> picks the
+ * language block. Addresses that match no route at all get app/global-not-found.tsx (D-025).
+ */
+export default function NotFoundPage() {
+  return <NotFound />;
 }

@@ -30,7 +30,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   return (
     <>
-      <section className={styles.hero} id="topo">
+      <section className={styles.hero} id="topo" data-count-section="topo">
         <HeroScene hostId="topo" />
         <div className={`container ${styles.heroInner}`}>
           <h1 className={styles.heroTitle}>
@@ -55,7 +55,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band" id="situacoes">
+      <section className="band" id="situacoes" data-count-section="situacoes">
         <div className="container">
           <div className={styles.head}>
             <h2>{pick(t.situationsTitle, lang)}</h2>
@@ -69,7 +69,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band band-alt" data-count-section="trabalho">
         <div className="container">
           <h2>{pick(t.workTitle, lang)}</h2>
           <p className={`lead ${styles.sectionLead}`}>{pick(t.workLead, lang)}</p>
@@ -90,7 +90,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" data-count-section="apoio">
         <div className={`container ${styles.split}`}>
           <div>
             <h2>{pick(t.supportTitle, lang)}</h2>
@@ -105,7 +105,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band band-alt">
+      <section className="band band-alt" data-count-section="eu">
         <div className={`container ${styles.split}`}>
           <PhotoFrame />
           <div>
@@ -121,7 +121,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band" data-count-section="leituras">
         <div className="container">
           <div className={styles.head}>
             <h2>{pick(t.readingsTitle, lang)}</h2>
@@ -135,7 +135,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band band-alt" id="ajuda">
+      <section className="band band-alt" id="ajuda" data-count-section="ajuda">
         <div className="container">
           <div className={styles.head}>
             <h2>{pick(t.navHelp, lang)}</h2>

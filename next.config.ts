@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // No Next.js floating button ("N") on screen. Checked before every build (scripts/check-config.ts).
   devIndicators: false,
+  // 404 for addresses that match no route: the root layout is under [lang] (D-025).
+  experimental: { globalNotFound: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

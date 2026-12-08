@@ -333,14 +333,15 @@ export const t = {
 
   // ---------- privacy ----------
   privacyDescription: [
-    "Como este site trata os seus dados: só o necessário para responder a sua mensagem, sem rastreadores.",
-    "How this site handles your data: only what is needed to reply to your message, with no trackers.",
-    "Cómo este sitio trata sus datos: solo lo necesario para responder su mensaje, sin rastreadores.",
+    "Como este site trata os seus dados: só o necessário para responder a sua mensagem, sem rastreadores e com uma contagem de acessos anônima.",
+    "How this site handles your data: only what is needed to reply to your message, with no trackers and an anonymous visit count.",
+    "Cómo este sitio trata sus datos: solo lo necesario para responder su mensaje, sin rastreadores y con un conteo anónimo de visitas.",
   ],
   privacyBlocks: [
     [
       ["Quem cuida dos dados", "Rodney Rinaldi, advogado, OAB/SP 417.198. Para qualquer assunto de privacidade, escreva para"],
-      ["O que é coletado", "Só o que você escreve no formulário de contato (nome, e-mail, telefone e mensagem), quando você o envia. Não usamos cookies, rastreadores, anúncios nem ferramentas de análise de terceiros. Sua escolha de tema fica salva só no seu navegador."],
+      ["O que é coletado", "No formulário de contato, só o que você escreve (nome, e-mail, telefone e mensagem), quando você o envia. Não usamos cookies, rastreadores, anúncios nem ferramentas de análise de terceiros. Sua escolha de tema fica salva só no seu navegador."],
+      ["Contagem de acessos", "O site conta as visitas sem identificar ninguém: guarda só o endereço da página aberta, a data, se o aparelho é celular ou computador e o site de onde você veio. Não guardamos seu IP nem usamos cookies. A contagem fica num banco de dados contratado pelo escritório e serve apenas para saber quais páginas são mais úteis."],
       ["Para que a mensagem é usada", "Só para responder ao seu contato e, se você quiser, combinar o atendimento. A base é o seu consentimento, dado ao marcar a caixa de concordância."],
       ["Onde a mensagem fica", "O site não guarda a mensagem. Ela é enviada uma única vez, por e-mail, para a caixa profissional do escritório. Para esse envio, o site usa um serviço de entrega de e-mails e a empresa de hospedagem, que só transportam a mensagem."],
       ["Compartilhamento", "Os seus dados não são vendidos nem compartilhados com ninguém, salvo obrigação legal ou ordem judicial."],
@@ -349,7 +350,8 @@ export const t = {
     ],
     [
       ["Who looks after the data", "Rodney Rinaldi, attorney at law, OAB/SP 417.198. For any privacy matter, write to"],
-      ["What is collected", "Only what you write in the contact form (name, e-mail, phone and message), when you send it. We use no cookies, trackers, ads or third-party analytics. Your theme choice is saved only in your browser."],
+      ["What is collected", "In the contact form, only what you write (name, e-mail, phone and message), when you send it. We use no cookies, trackers, ads or third-party analytics. Your theme choice is saved only in your browser."],
+      ["Visit count", "The site counts visits without identifying anyone: it keeps only the address of the page opened, the date, whether the device is a phone or a computer and the site you came from. We do not store your IP address or use cookies. The count is kept in a database contracted by the office and serves only to know which pages are most useful."],
       ["What the message is used for", "Only to reply to you and, if you wish, to arrange a meeting. The legal basis is your consent, given by ticking the agreement box."],
       ["Where the message goes", "The site does not store the message. It is sent once, by e-mail, to the office's professional inbox. For that, the site uses an e-mail delivery service and the hosting company, which only carry the message."],
       ["Sharing", "Your data is not sold or shared with anyone, except where required by law or court order."],
@@ -358,7 +360,8 @@ export const t = {
     ],
     [
       ["Quién cuida los datos", "Rodney Rinaldi, abogado, OAB/SP 417.198. Para cualquier asunto de privacidad, escriba a"],
-      ["Qué se recoge", "Solo lo que usted escribe en el formulario de contacto (nombre, correo, teléfono y mensaje), cuando lo envía. No usamos cookies, rastreadores, anuncios ni herramientas de análisis de terceros. Su elección de tema se guarda solo en su navegador."],
+      ["Qué se recoge", "En el formulario de contacto, solo lo que usted escribe (nombre, correo, teléfono y mensaje), cuando lo envía. No usamos cookies, rastreadores, anuncios ni herramientas de análisis de terceros. Su elección de tema se guarda solo en su navegador."],
+      ["Conteo de visitas", "El sitio cuenta las visitas sin identificar a nadie: guarda solo la dirección de la página abierta, la fecha, si el dispositivo es un celular o una computadora y el sitio del que usted vino. No guardamos su IP ni usamos cookies. El conteo queda en una base de datos contratada por el despacho y sirve solo para saber qué páginas son más útiles."],
       ["Para qué se usa el mensaje", "Solo para responderle y, si lo desea, acordar la atención. La base es su consentimiento, dado al marcar la casilla de conformidad."],
       ["Dónde queda el mensaje", "El sitio no guarda el mensaje. Se envía una sola vez, por correo, a la casilla profesional del despacho. Para ese envío, el sitio usa un servicio de entrega de correos y la empresa de alojamiento, que solo transportan el mensaje."],
       ["Compartición", "Sus datos no se venden ni se comparten con nadie, salvo obligación legal u orden judicial."],
@@ -367,7 +370,11 @@ export const t = {
     ],
   ],
   privacyUpdated: ["Última atualização: 7 de dezembro de 2026.", "Last updated: December 7, 2026.", "Última actualización: 7 de diciembre de 2026."],
-  notFoundTitle: ["Esta página não existe.", "This page does not exist.", "Esta página no existe."],
+  notFoundTitle: ["Esta página se perdeu no caminho.", "This page got lost along the way.", "Esta página se perdió en el camino."],
+  notFoundEyebrow: ["Erro 404 · página não encontrada", "Error 404 · page not found", "Error 404 · página no encontrada"],
+  notFoundPageTitle: ["Página não encontrada", "Page not found", "Página no encontrada"],
+  notFoundMaybe: ["Talvez você procurasse", "Perhaps you were looking for", "Quizás buscaba"],
+  notFoundStart: ["Ou comece por aqui", "Or start here", "O empiece por aquí"],
   notFoundText: [
     "O endereço pode ter mudado. Comece pelo início, ou me escreva contando o que procurava.",
     "The address may have changed. Start from the home page, or write to me about what you were looking for.",

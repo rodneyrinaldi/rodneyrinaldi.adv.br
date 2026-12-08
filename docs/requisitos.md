@@ -32,6 +32,9 @@ está diante de alguém capaz de resolvê-lo?"
 A tabela de endereços fica em `src/lib/routes.ts` (fonte única). `/pt/...` redireciona para o endereço sem
 prefixo.
 
+- **Página não encontrada (D-025):** no idioma do endereço, com sugestões das páginas mais parecidas com o
+  endereço digitado e atalhos para as seções; responde 404 e não é indexada.
+
 - **Painéis (D-007):** dentro do site, os links para essas páginas abrem um painel por cima da página, com
   trilha, Voltar e Fechar no topo e Anterior/Próxima embaixo (situações e leituras). Fechar e Esc devolvem ao
   mesmo ponto; o Voltar do navegador percorre os passos. Quem chega de fora vê a página completa, com o mesmo
@@ -65,6 +68,11 @@ prefixo.
   "especialista". Parceiros não aparecem (D-004).
 - Voz: primeira pessoa, falando com "você" (espanhol: "usted"). Sem emojis e sem o caractere travessão.
 - Sem rastreadores nem analytics de terceiros; fontes pelo próprio domínio; CSP restrita ao próprio domínio.
+- **Contagem anônima de acessos (D-024):** cada página ou painel aberto e cada parte da home que chega ao meio
+  da tela gera uma linha no Supabase (schema `advogadorodneyrinaldi`): endereço, data, celular ou computador, domínio de
+  origem. Sem IP, cookie ou identificador; robôs e desenvolvimento não contam. O navegador só fala com
+  `/api/acesso` do próprio site. Números em `/status` (português, fora do menu, do sitemap e do Google), com
+  cada página somando os três idiomas.
 
 ## Desempenho e acessibilidade
 
@@ -76,5 +84,5 @@ prefixo.
 ## Pendências
 
 - P-01 critério de tudo; P-02 slogan e textos; P-03 mídia (vídeo, retrato); P-08 atendimento em inglês e
-  espanhol; contagem anônima de acessos e `/status` (modelo do herdei) numa fase seguinte; bio definitiva;
+  espanhol; bio definitiva;
   revisão das traduções; miniaturas de compartilhamento com arte aprovada.

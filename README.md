@@ -19,6 +19,25 @@ Decisões em `docs/decisoes.md`, requisitos em `docs/requisitos.md`, conversa de
 
 Copie `.env.example` para `.env.local` com os valores reais (cópia guardada fora do repositório). Sem `RESEND_API_KEY` e `CONTACT_FROM` o formulário responde "não enviado" e os outros canais seguem funcionando.
 
+| Variável | Para quê |
+|---|---|
+| `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO` | E-mail do formulário de contato (Resend) |
+| `SUPABASE_URL` | Endereço do projeto no Supabase (contagem anônima de acessos, D-024) |
+| `SUPABASE_SECRET_KEY` | Chave secreta do Supabase, só no servidor |
+| `SUPABASE_SCHEMA` | Schema do projeto no banco: `advogadorodneyrinaldi` |
+
+Sem as variáveis do Supabase o site não conta nada e `/status` avisa que a contagem está desligada.
+
+## Contagem de acessos e /status (D-024)
+
+Mesmo modelo do herdei. O navegador avisa `/api/acesso` do próprio site a cada página ou painel aberto e a cada
+parte da home que chega ao meio da tela; o servidor grava no Supabase. Nada de IP, cookie ou identificador; robôs
+e o modo de desenvolvimento não contam. Os números ficam em `/status` (só em português, fora do menu, do sitemap
+e do Google).
+
+Para ligar: rodar `supabase/migracoes/001_acessos.sql` no SQL Editor do Supabase, acrescentar `advogadorodneyrinaldi` em
+Settings > API > Exposed schemas e cadastrar as três variáveis na Vercel.
+
 ## Onde fica cada coisa
 
 - `src/lib/texts.ts`: todos os textos da interface, em `[pt, en, es]`.
@@ -27,3 +46,5 @@ Copie `.env.example` para `.env.local` com os valores reais (cópia guardada for
 - `src/styles/tokens.css`: cores dos dois temas, tipos, espaços, sombras.
 - `src/components/panel`: painéis com endereço próprio (modelo do herdei).
 - `src/proxy.ts`: português sem prefixo.
+- `src/lib/analytics.ts`, `src/app/api/acesso`, `src/app/[lang]/status`: contagem de acessos e `/status`.
+- `supabase/migracoes/`: SQL do banco da contagem (rodar no SQL Editor do Supabase).

@@ -105,6 +105,9 @@
   --duration-base: 0.3s;
   --duration-slow: 0.5s;
 
+  /* ---------- brand ---------- */
+  --brand-opacity: 0.72; /* mark and lockup, both themes (D-023) */
+
   /* ---------- layers ---------- */
   --z-header: 20;
   --z-prefs: 30;

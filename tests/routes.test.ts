@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LOCALES } from "../src/lib/i18n";
-import { allViews, alternatesOf, isPanelPath, ogImageOf, ogViews, pathOf, resolvePath, viewOfOgName } from "../src/lib/routes";
+import { allViews, alternatesOf, isCountable, isPanelPath, ogImageOf, ogViews, pathOf, resolvePath, viewOfOgName } from "../src/lib/routes";
 
 test("every view round-trips in every language", () => {
   for (const lang of LOCALES)
@@ -36,4 +36,16 @@ test("every indexed page has a share image whose name leads back to it", () => {
   }
   assert.equal(ogImageOf("situation:familia", "en"), "/og/en/situation-familia.png");
   assert.ok(!ogViews().includes("sent"));
+});
+
+test("only real addresses and home parts are counted", () => {
+  assert.ok(isCountable("/", "pagina"));
+  assert.ok(isCountable("/en/about", "pagina"));
+  assert.ok(isCountable(pathOf("situation:familia", "es"), "pagina"));
+  assert.ok(!isCountable("/status", "pagina"));
+  assert.ok(!isCountable("/wp-admin", "pagina"));
+  assert.ok(isCountable("/#situacoes", "secao"));
+  assert.ok(isCountable("/en#ajuda", "secao"));
+  assert.ok(!isCountable("/quem-sou#ajuda", "secao"));
+  assert.ok(!isCountable("/#nada", "secao"));
 });

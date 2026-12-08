@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { StructuredData } from "@/components/layout/StructuredData";
 import { THEME_SCRIPT } from "@/components/layout/theme";
+import { VisitCounter } from "@/components/layout/VisitCounter";
 import { PanelProvider } from "@/components/panel/PanelProvider";
 import { HTML_LANG, LOCALES, isLocale, pick } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -60,6 +61,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <SiteFooter lang={lang} />
         </PanelProvider>
         <StructuredData lang={lang} />
+        <VisitCounter />
       </body>
     </html>
   );

@@ -1,8 +1,10 @@
-/* Brand mark and lockup. The lockup follows the theme (currentColor); the seal keeps its own red. */
+/* Brand mark and lockup. The lockup follows the theme (currentColor); the seal keeps its own red.
+   Both are softened (--brand-opacity) so the bright red and the white text do not shout. */
 .mark {
   display: block;
   flex: none;
   object-fit: contain;
+  opacity: var(--brand-opacity);
 }
 .lockup {
   display: inline-flex;
@@ -14,6 +16,7 @@
   display: grid;
   justify-items: end;
   line-height: 1;
+  opacity: var(--brand-opacity);
 }
 .name {
   font: 400 2rem/1 var(--font-text);

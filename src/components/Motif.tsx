@@ -6,12 +6,13 @@
 import { motifShapes, type MotifShape } from "@/lib/motif";
 import styles from "./Motif.module.css";
 
-export function Motif({ seed, className }: { seed: string; className?: string }) {
+/** `strength` multiplies the opacities, for the few places where the shapes are the picture (404). */
+export function Motif({ seed, className, strength = 1 }: { seed: string; className?: string; strength?: number }) {
   return (
     <svg className={`${styles.motif} ${className ?? ""}`} viewBox="0 0 120 120" aria-hidden="true">
       {motifShapes(seed).map((s, i) => (
         <g key={i} className={styles.part}>
-          {shape(s)}
+          {shape({ ...s, opacity: Math.min(1, s.opacity * strength) })}
         </g>
       ))}
     </svg>

@@ -6,8 +6,8 @@
   inset: 0;
   z-index: var(--z-panel);
   background: var(--veil);
-  backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--duration-base) var(--ease);
@@ -26,8 +26,8 @@
   display: flex;
   flex-direction: column;
   background: var(--surface-glass);
-  backdrop-filter: saturate(1.2) blur(22px);
   -webkit-backdrop-filter: saturate(1.2) blur(22px);
+  backdrop-filter: saturate(1.2) blur(22px);
   border-left: 1px solid var(--line);
   box-shadow: var(--shadow-panel);
   transform: translateX(104%);
@@ -49,6 +49,10 @@
     border-left: 0;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     transform: translateY(104%);
+  }
+  /* Repeated here: the rule above comes later than .panelOn and would keep the panel off screen. */
+  .panelOn {
+    transform: none;
   }
 }
 
@@ -92,6 +96,24 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  flex: none;
+}
+/* Only the current page gives way (ellipsis); the links before it keep their full width. */
+.crumb:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  /* Little room on a phone: "Home" goes (the X already leads there), the section stays. */
+  .crumb:first-child:not(:last-child) {
+    display: none;
+  }
+  .crumb:first-child + .crumb {
+    margin-left: 0;
+  }
+  .crumb:first-child + .crumb em {
+    display: none;
+  }
 }
 .crumb + .crumb {
   margin-left: var(--space-2);

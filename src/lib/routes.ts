@@ -122,3 +122,29 @@ export function viewOfOgName(name: string): View | null {
   const base = name.replace(/\.png$/, "");
   return ogViews().find((v) => v.replace(":", "-") === base) ?? null;
 }
+
+/** Usage numbers for the author (D-024): Portuguese only, not linked, not in the sitemap, not indexed. */
+export const STATUS_PATH = "/status";
+
+/**
+ * Parts of the home page counted when they come into view (D-024), in reading order. The id is the
+ * section's `data-count-section`; it is recorded after the home address of the language ("/en#situacoes").
+ */
+export const HOME_SECTIONS = [
+  { id: "topo", label: "Abertura" },
+  { id: "situacoes", label: "O que está acontecendo com você?" },
+  { id: "trabalho", label: "Como eu trabalho" },
+  { id: "apoio", label: "Uma pessoa responde por tudo" },
+  { id: "eu", label: "Sou Rodney Rinaldi" },
+  { id: "leituras", label: "Leituras" },
+  { id: "ajuda", label: "Como posso ajudar?" },
+] as const;
+
+/** Whether a visit is to a real address of the site (pages) or a real part of a home page (sections). */
+export function isCountable(path: string, kind: "pagina" | "secao"): boolean {
+  if (kind === "secao") {
+    const [page, id] = path.split("#");
+    return LOCALES.some((l) => pathOf("home", l) === page) && HOME_SECTIONS.some((s) => s.id === id);
+  }
+  return LOCALES.some((l) => allViews().some((v) => pathOf(v, l) === path));
+}
