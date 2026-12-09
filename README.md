@@ -1,4 +1,4 @@
-# advogado.rodneyrinaldi.com.br
+# rodneyrinaldi.adv.br
 
 Página pessoal de advogado de Rodney Rinaldi. Next.js 16 (App Router) + TypeScript, CSS Modules e tokens, três idiomas (pt, en, es), dois temas.
 

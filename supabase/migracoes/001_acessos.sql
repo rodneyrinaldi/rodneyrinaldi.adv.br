@@ -1,4 +1,4 @@
--- advogado.rodneyrinaldi.com.br · contagem de acessos (D-024)
+-- rodneyrinaldi.adv.br · contagem de acessos (D-024)
 -- Rodar uma vez no SQL Editor do Supabase. Pode rodar de novo sem estragar nada (idempotente).
 -- Depois: Settings › API › Exposed schemas: acrescentar "advogadorodneyrinaldi".
 --
