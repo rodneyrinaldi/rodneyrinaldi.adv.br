@@ -40,9 +40,10 @@ Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.t
   cartão e por link direto nas redes sociais. É a landing oficial do produto (D-043). Miniatura própria
   1200 x 630 (como as outras do site), título, descrição e canonical próprios.
 - **Páginas inteiras do B2B** (Em breve e cada produto): a barra superior fica só com o autor, "Voltar ao
-  B2B" e as preferências; rodapé do site (D-047). "Voltar ao B2B" traz o B2B sempre como painel: pelo
-  histórico quando o visitante veio do B2B, sobre a home quando ele chegou de fora, sem recarregar a página
-  e sem a tela pular: os cartões do B2B levam ao produto por navegação interna (D-050 a D-052).
+  B2B" e as preferências; rodapé do site (D-047). "Voltar ao B2B" só aparece quando a página foi aberta
+  a partir do B2B na mesma aba e volta pelo histórico ao B2B como estava (painel com a página ao fundo), sem
+  recarregar: os cartões do B2B levam ao produto por navegação interna. Aberta direto pelo endereço, como num
+  post de rede social, a página não tem opção de voltar (D-050 a D-054).
 - **Painel ou página inteira (D-051 a D-053):** qualquer painel abre inteiro só quando o endereço é digitado,
   aberto direto ou recarregado no navegador. Nenhum carregamento de página navega sozinho.
 - **Situação por produto:** rascunho (abre pelo link, fora do cartão, do sitemap e do Google) ou publicada.

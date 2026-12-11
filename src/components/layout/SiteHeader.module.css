@@ -264,3 +264,8 @@
 :global(body:has([data-lean-page])) .barPrefs {
   display: flex;
 }
+/* Opened directly (no "back to B2B", D-054): the preferences stand alone, without the divider. */
+:global(body:has([data-lean-page])) .nav + .barPrefs {
+  border-left: 0;
+  padding-left: 0;
+}

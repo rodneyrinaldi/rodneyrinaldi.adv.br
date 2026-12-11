@@ -14,31 +14,35 @@ import styles from "./Panel.module.css";
  * - Close / Esc / veil go back `panelDepth` entries, landing exactly where the visitor was.
  * - The browser Back button walks back through the panel steps.
  * - A visitor who opens a panel address directly gets the full page version instead.
- * - Moves into the B2B pages are inside the site (D-052), so going back finds the page under the panel alive.
+ * - Moves into the B2B pages are inside the site (D-052), so going back finds the page under the panel alive;
+ *   the trail of those moves decides whether a B2B page offers "back to B2B" (D-054).
  * - A load never navigates by itself (D-053).
  */
 type PanelState = { panelDepth?: number; panelBase?: string } | null;
 const depthOf = () => Number((window.history.state as PanelState)?.panelDepth ?? 0);
 
-/** The last move inside the site from one address to a page (not a panel): lets "back" links use history. */
-let lastMove: { from: string; to: string } | null = null;
+/**
+ * The pages opened from the B2B in this tab (D-054): the B2B address (panel or page) and then each page
+ * reached from it by a link inside the site, in order. Lost on a reload or when the visitor goes elsewhere.
+ */
+let b2bTrail: string[] | null = null;
 
-/** Whether the visitor reached the current page by a link on `from` (a panel or a page) in this tab. */
-export function cameFrom(from: string): boolean {
-  return !!lastMove && lastMove.from === from && lastMove.to === window.location.pathname;
+/** How many history steps lead back to the B2B from the current page; 0 when it was not opened from there. */
+export function stepsBackToB2b(): number {
+  const at = b2bTrail ? b2bTrail.lastIndexOf(window.location.pathname) : -1;
+  return at > 0 ? at : 0;
 }
 
-/** Whether the visitor has moved between pages inside the site since this page was loaded from the server. */
-export function movedInside(): boolean {
-  return lastMove !== null;
+function followTrail(from: string, to: string) {
+  const at = b2bTrail ? b2bTrail.lastIndexOf(from) : -1;
+  if (resolvePath(from)?.view === "b2b") b2bTrail = [from, to];
+  else if (b2bTrail && at > 0) b2bTrail = [...b2bTrail.slice(0, at + 1), to];
+  else b2bTrail = null;
 }
 
-/** A panel to open over `base` once the site arrives there (a move inside this tab, D-052). */
-let pendingPanel: { path: string; base: string } | null = null;
-
-/** Asks the site to show `path` as a panel over `base` when it arrives there in this tab. */
-export function reopenPanel(path: string, base: string) {
-  pendingPanel = isPanelPath(path) ? { path, base } : null;
+/** Browser Back and Forward walk along the trail; a page off the trail ends it. */
+function syncTrail() {
+  if (b2bTrail && !b2bTrail.includes(window.location.pathname)) b2bTrail = null;
 }
 
 export function PanelProvider({ children }: { children: ReactNode }) {
@@ -55,20 +59,6 @@ export function PanelProvider({ children }: { children: ReactNode }) {
       setOpen(null);
     }
   }, []);
-
-  // On arriving at a page inside the site: open the panel asked for by the previous page (D-052). Only a
-  // move inside this tab can ask (kept in memory, never across a reload), and nothing here ever navigates:
-  // a page load can't start a loop (D-053).
-  useEffect(() => {
-    const here = window.location.pathname;
-    const ask = pendingPanel;
-    if (ask && ask.base === here) {
-      pendingPanel = null;
-      basePath.current = here;
-      window.history.pushState({ panelDepth: 1, panelBase: here }, "", ask.path);
-      setOpen(ask.path);
-    }
-  }, [pathname]);
 
   // A full load of a panel address is the full page, even if the browser reloaded a panel step: it stands
   // alone, without the overlay on top (D-053).
@@ -87,8 +77,12 @@ export function PanelProvider({ children }: { children: ReactNode }) {
     syncFromHistory();
   }, [pathname, syncFromHistory]);
   useEffect(() => {
+    window.addEventListener("popstate", syncTrail);
     window.addEventListener("popstate", syncFromHistory);
-    return () => window.removeEventListener("popstate", syncFromHistory);
+    return () => {
+      window.removeEventListener("popstate", syncTrail);
+      window.removeEventListener("popstate", syncFromHistory);
+    };
   }, [syncFromHistory]);
 
   const openPanel = useCallback((path: string) => {
@@ -123,7 +117,7 @@ export function PanelProvider({ children }: { children: ReactNode }) {
       }
       const target = resolvePath(url.pathname);
       if (!target || !isPanelView(target.view)) {
-        lastMove = { from: window.location.pathname, to: url.pathname };
+        followTrail(window.location.pathname, url.pathname);
         return;
       }
       // Panels open only in the page language; on a full panel page links stay normal pages.
