@@ -4,7 +4,7 @@ import { PanelPage } from "@/components/panel/PanelPage";
 import { resolveView } from "@/components/panel/views";
 import { StatusPage } from "@/components/layout/StatusPage";
 import { LOCALES, isLocale, pick, type Locale } from "@/lib/i18n";
-import { allViews, segmentsOf, viewOf, type View } from "@/lib/routes";
+import { allViews, isIndexed, segmentsOf, viewOf, type View } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { t } from "@/lib/texts";
 
@@ -30,7 +30,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[...slug]"
     return { title, robots: { index: false } };
   }
   const panel = resolveView(found.view, found.lang);
-  return panel ? pageMetadata(found.view, found.lang, panel.title, panel.description) : {};
+  if (!panel) return {};
+  const meta = pageMetadata(found.view, found.lang, panel.title, panel.description);
+  // A draft product page opens by its link but stays out of search engines (D-044).
+  return isIndexed(found.view) ? meta : { ...meta, robots: { index: false } };
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/[...slug]">) {
@@ -38,5 +41,11 @@ export default async function Page({ params }: PageProps<"/[lang]/[...slug]">) {
   const found = find(lang, slug);
   if (!found) notFound();
   if (found.view === "sent" || found.view === "failed") return <StatusPage lang={found.lang} sent={found.view === "sent"} />;
+  // B2B pages are full pages of their own, never a panel frame (D-044, D-045).
+  if (found.view === "soon" || found.view.startsWith("product:")) {
+    const page = resolveView(found.view, found.lang, true);
+    if (!page) notFound();
+    return page.body;
+  }
   return <PanelPage view={found.view} lang={found.lang} />;
 }

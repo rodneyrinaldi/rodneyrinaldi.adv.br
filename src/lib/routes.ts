@@ -6,6 +6,7 @@
  * in one language and resolvePath() goes back from an address to the view.
  */
 import { advisoryProfiles, readings, situations } from "./content";
+import { SOON_SLUG, isLive, landingProducts, productById } from "./products";
 import { DEFAULT_LOCALE, LOCALES, isLocale, pick, prefix, type Locale, type Tr } from "./i18n";
 
 const SECTIONS = {
@@ -13,6 +14,7 @@ const SECTIONS = {
   readings: ["leituras", "readings", "lecturas"],
   simulator: ["simulador-de-partilha", "division-simulator", "simulador-de-particion"],
   advisory: ["assessoria", "advisory", "asesoria"],
+  b2b: ["b2b", "b2b", "b2b"],
   about: ["quem-sou", "about", "quien-soy"],
   help: ["como-posso-ajudar", "how-can-i-help", "como-puedo-ayudar"],
   privacy: ["privacidade", "privacy", "privacidad"],
@@ -21,10 +23,11 @@ const SECTIONS = {
 } as const satisfies Record<string, Tr>;
 
 type Section = keyof typeof SECTIONS;
-export type View = "home" | Section | `situation:${string}` | `reading:${string}` | `advisory:${string}`;
+/** "soon" and "product:<id>" live under /b2b and are full pages, never panels (D-044, D-045). */
+export type View = "home" | Section | "soon" | `situation:${string}` | `reading:${string}` | `advisory:${string}` | `product:${string}`;
 
 /** Views that open as panels over the page (D-007). "sent" and "failed" are plain pages (no JavaScript). */
-export const PANEL_SECTIONS: Section[] = ["situations", "advisory", "readings", "simulator", "about", "help", "privacy"];
+export const PANEL_SECTIONS: Section[] = ["situations", "advisory", "b2b", "readings", "simulator", "about", "help", "privacy"];
 
 /** Every view, in sitemap order. */
 export function allViews(): View[] {
@@ -35,6 +38,9 @@ export function allViews(): View[] {
     "simulator",
     "advisory",
     ...advisoryProfiles.map((p) => `advisory:${p.id}` as View),
+    "b2b",
+    ...landingProducts().map((p) => `product:${p.id}` as View),
+    "soon",
     "readings",
     ...readings.map((r) => `reading:${r.id}` as View),
     "about",
@@ -56,6 +62,11 @@ export function segmentsOf(view: View, lang: Locale): string[] {
   if (kind === "reading") {
     const r = readings.find((x) => x.id === id);
     return r ? [pick(SECTIONS.readings, lang), pick(r.slug, lang)] : [];
+  }
+  if (kind === "soon") return [pick(SECTIONS.b2b, lang), pick(SOON_SLUG, lang)];
+  if (kind === "product") {
+    const p = productById(id);
+    return p?.landing ? [pick(SECTIONS.b2b, lang), p.slug] : [];
   }
   if (kind === "advisory" && id) {
     const p = advisoryProfiles.find((x) => x.id === id);
@@ -90,6 +101,11 @@ export function viewOf(lang: Locale, segments: string[]): View | null {
     const p = advisoryProfiles.find((x) => pick(x.slug, lang) === second);
     return p ? `advisory:${p.id}` : null;
   }
+  if (section === "b2b") {
+    if (second === pick(SOON_SLUG, lang)) return "soon";
+    const p = landingProducts().find((x) => x.slug === second);
+    return p ? `product:${p.id}` : null;
+  }
   return null;
 }
 
@@ -110,6 +126,17 @@ export function isPanelView(view: View): boolean {
 export function isPanelPath(pathname: string): boolean {
   const found = resolvePath(pathname);
   return !!found && isPanelView(found.view);
+}
+
+/** Whether a view is in the sitemap and open to search engines: not the after-sending pages, not draft product pages. */
+export function isIndexed(view: View): boolean {
+  if (view === "sent" || view === "failed") return false;
+  const [kind, id] = view.split(":");
+  if (kind === "product") {
+    const p = productById(id);
+    return !!p && isLive(p);
+  }
+  return true;
 }
 
 /** The same view in every language (hreflang and the language menu). */

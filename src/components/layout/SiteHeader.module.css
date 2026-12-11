@@ -199,7 +199,7 @@
   }
   .moreRow:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     flex-basis: 100%;
     margin-top: var(--space-2);
     padding-top: var(--space-2);
@@ -246,4 +246,21 @@
   .langs {
     width: max-content;
   }
+}
+
+/* B2B full pages (D-044): only the author, the way back to B2B and the preferences. */
+.leanBack {
+  display: none;
+}
+:global(body:has([data-lean-page])) .nav,
+:global(body:has([data-lean-page])) .moreButton,
+:global(body:has([data-lean-page])) .moreRow {
+  display: none;
+}
+:global(body:has([data-lean-page])) .leanBack {
+  display: flex;
+  flex-direction: row;
+}
+:global(body:has([data-lean-page])) .barPrefs {
+  display: flex;
 }

@@ -83,6 +83,31 @@
   font: 600 1.0625rem/1.3 var(--font-display);
 }
 
+/* B2B product cards (D-044): text, then the availability badge at the bottom. */
+.plain {
+  cursor: default;
+}
+.productText {
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+.badge {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: var(--space-1) 10px;
+  border-radius: 8px;
+  font: 700 var(--text-xs)/1.4 var(--font-text);
+  letter-spacing: 0.04em;
+}
+.badgeLive {
+  background: var(--badge-live-bg);
+  color: var(--badge-live-ink);
+}
+.badgeSoon {
+  background: var(--badge-soon-bg);
+  color: var(--badge-soon-ink);
+}
+
 @media (max-width: 640px) {
   .card {
     min-height: 0;

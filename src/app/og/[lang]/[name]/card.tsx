@@ -11,6 +11,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { advisoryById, readings, situationById, situations } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
+import { productById, products } from "@/lib/products";
 import { motifSvg } from "@/lib/motif";
 import type { View } from "@/lib/routes";
 import { phoneDisplay, site } from "@/lib/site";
@@ -28,7 +29,7 @@ const C = {
   line: "rgba(233, 216, 196, 0.13)",
 };
 
-type Art = { kind: "photo" } | { kind: "motif"; seeds: string[] } | { kind: "contact" };
+type Art = { kind: "photo" } | { kind: "motif"; seeds: string[] } | { kind: "contact" } | { kind: "product"; id: string };
 type Card = { label: string; title: string; text: string; art: Art };
 
 /** What the image of a view says. Same texts as the page itself. */
@@ -73,6 +74,16 @@ export function cardOf(view: View, lang: Locale): Card | null {
       const x = pick(p.text, lang);
       return { label: `${L(t.navAdvisory)} · ${x.title}`, title: x.headline, text: x.short, art: { kind: "motif", seeds: [`assessoria-${p.id}`] } };
     }
+    case "b2b":
+      return { label: `${L(t.navB2b)} · ${L(t.b2bEyebrow)}`, title: L(t.b2bLead).split(".")[0], text: products.map((p) => pick(p.text, lang).name).join(" · "), art: { kind: "motif", seeds: products.slice(0, 3).map((p) => `b2b-${p.id}`) } };
+    case "soon":
+      return { label: L(t.soonEyebrow), title: L(t.soonTitle), text: L(t.soonDescription), art: { kind: "motif", seeds: products.slice(1, 4).map((p) => `b2b-${p.id}`) } };
+    case "product": {
+      const p = productById(id);
+      const x = p?.landing && pick(p.landing.text, lang);
+      if (!p || !x) return null;
+      return { label: `${L(t.navB2b)} · ${x.label}`, title: x.title, text: "", art: p.brand ? { kind: "product", id: p.id } : { kind: "motif", seeds: [`b2b-${p.id}`] } };
+    }
     case "about":
       return { label: L(t.navAbout), title: site.author.name, text: L(t.aboutDescription), art: { kind: "photo" } };
     case "help":
@@ -94,14 +105,15 @@ function fit(text: string, max: number): string {
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
 export async function ogAssets() {
-  // Literal paths, so the build traces only these five files.
+  // Literal paths, so the build traces only these files.
   const cwd = process.cwd();
-  const [manrope600, manrope700, nunito400, mark, photo] = await Promise.all([
+  const [manrope600, manrope700, nunito400, mark, photo, stjStacked] = await Promise.all([
     readFile(join(cwd, "node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff")),
     readFile(join(cwd, "node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff")),
     readFile(join(cwd, "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff")),
     readFile(join(cwd, "public/brand/mark.png")),
     readFile(join(cwd, "public/brand/perfil.jpg")),
+    readFile(join(cwd, "public/brand/stj-mcp/stacked.png")),
   ]);
   return {
     fonts: [
@@ -111,6 +123,8 @@ export async function ogAssets() {
     ],
     mark: `data:image/png;base64,${mark.toString("base64")}`,
     photo: `data:image/jpeg;base64,${photo.toString("base64")}`,
+    /** Product logos for their pages (D-047), by product id. */
+    products: { "stj-mcp": `data:image/png;base64,${stjStacked.toString("base64")}` } as Record<string, string>,
   };
 }
 
@@ -158,6 +172,14 @@ export function CardImage({ card, lang, assets }: { card: Card; lang: Locale; as
 function art(a: Art, lang: Locale, assets: Assets) {
   if (a.kind === "photo") {
     return <img src={assets.photo} width={320} height={320} style={{ borderRadius: 999, border: `6px solid ${C.surface}` }} alt="" />;
+  }
+  if (a.kind === "product") {
+    // The product's stacked logo on the deep petrol of its page (D-047, D-049): --stj-bg and --stj-line.
+    return (
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 380, height: 380, borderRadius: 28, background: "#081c21", border: "1px solid rgba(212, 149, 106, 0.3)" }}>
+        <img src={assets.products[a.id]} width={320} height={199} alt="" />
+      </div>
+    );
   }
   if (a.kind === "contact") {
     const rows: [string, string][] = [

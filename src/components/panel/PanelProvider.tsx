@@ -14,8 +14,32 @@ import styles from "./Panel.module.css";
  * - Close / Esc / veil go back `panelDepth` entries, landing exactly where the visitor was.
  * - The browser Back button walks back through the panel steps.
  * - A visitor who opens a panel address directly gets the full page version instead.
+ * - Moves into the B2B pages are inside the site (D-052), so going back finds the page under the panel alive.
+ * - A load never navigates by itself (D-053).
  */
-const depthOf = () => Number((window.history.state as { panelDepth?: number } | null)?.panelDepth ?? 0);
+type PanelState = { panelDepth?: number; panelBase?: string } | null;
+const depthOf = () => Number((window.history.state as PanelState)?.panelDepth ?? 0);
+
+/** The last move inside the site from one address to a page (not a panel): lets "back" links use history. */
+let lastMove: { from: string; to: string } | null = null;
+
+/** Whether the visitor reached the current page by a link on `from` (a panel or a page) in this tab. */
+export function cameFrom(from: string): boolean {
+  return !!lastMove && lastMove.from === from && lastMove.to === window.location.pathname;
+}
+
+/** Whether the visitor has moved between pages inside the site since this page was loaded from the server. */
+export function movedInside(): boolean {
+  return lastMove !== null;
+}
+
+/** A panel to open over `base` once the site arrives there (a move inside this tab, D-052). */
+let pendingPanel: { path: string; base: string } | null = null;
+
+/** Asks the site to show `path` as a panel over `base` when it arrives there in this tab. */
+export function reopenPanel(path: string, base: string) {
+  pendingPanel = isPanelPath(path) ? { path, base } : null;
+}
 
 export function PanelProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -32,6 +56,33 @@ export function PanelProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // On arriving at a page inside the site: open the panel asked for by the previous page (D-052). Only a
+  // move inside this tab can ask (kept in memory, never across a reload), and nothing here ever navigates:
+  // a page load can't start a loop (D-053).
+  useEffect(() => {
+    const here = window.location.pathname;
+    const ask = pendingPanel;
+    if (ask && ask.base === here) {
+      pendingPanel = null;
+      basePath.current = here;
+      window.history.pushState({ panelDepth: 1, panelBase: here }, "", ask.path);
+      setOpen(ask.path);
+    }
+  }, [pathname]);
+
+  // A full load of a panel address is the full page, even if the browser reloaded a panel step: it stands
+  // alone, without the overlay on top (D-053).
+  useEffect(() => {
+    try {
+      window.sessionStorage.removeItem("panel-reopen"); // left by an earlier version
+    } catch {
+      // No storage: nothing to clean.
+    }
+    if (depthOf() > 0 && isPanelPath(window.location.pathname)) {
+      window.history.replaceState({ ...window.history.state, panelDepth: 0 }, "", window.location.pathname);
+    }
+  }, []);
+
   useEffect(() => {
     syncFromHistory();
   }, [pathname, syncFromHistory]);
@@ -42,7 +93,7 @@ export function PanelProvider({ children }: { children: ReactNode }) {
 
   const openPanel = useCallback((path: string) => {
     if (depthOf() === 0) opener.current = document.activeElement as HTMLElement | null;
-    window.history.pushState({ panelDepth: depthOf() + 1 }, "", path);
+    window.history.pushState({ panelDepth: depthOf() + 1, panelBase: basePath.current }, "", path);
     setOpen(path);
   }, []);
 
@@ -71,7 +122,10 @@ export function PanelProvider({ children }: { children: ReactNode }) {
         return;
       }
       const target = resolvePath(url.pathname);
-      if (!target || !isPanelView(target.view)) return;
+      if (!target || !isPanelView(target.view)) {
+        lastMove = { from: window.location.pathname, to: url.pathname };
+        return;
+      }
       // Panels open only in the page language; on a full panel page links stay normal pages.
       const base = resolvePath(basePath.current);
       if (!base || base.lang !== target.lang || (depthOf() === 0 && isPanelView(base.view))) return;

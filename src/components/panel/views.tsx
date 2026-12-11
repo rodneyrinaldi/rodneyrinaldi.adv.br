@@ -6,11 +6,13 @@ import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { advisoryProfiles, readings, situationById, situations } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
+import { productById, products } from "@/lib/products";
 import { pathOf, type View } from "@/lib/routes";
 import { addressLine, cityLine, site } from "@/lib/site";
 import { t } from "@/lib/texts";
 import { Lockup } from "../Brand";
-import { AdvisoryCard, ReadingCard, SituationCard } from "../cards/Cards";
+import { ProductLanding, SoonPage } from "../b2b/ProductLanding";
+import { AdvisoryCard, ProductCard, ReadingCard, SituationCard } from "../cards/Cards";
 import { Channels } from "../shared/Channels";
 import { Avatar } from "../shared/PhotoFrame";
 import { ContactForm } from "./ContactForm";
@@ -335,6 +337,61 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
           </div>
         </>
       ),
+    };
+  }
+
+  if (kind === "b2b") {
+    return {
+      title: pick(t.b2bTitle, lang),
+      description: pick(t.b2bDescription, lang),
+      crumbs: [home, { label: pick(t.navB2b, lang) }],
+      body: (
+        <>
+          <p className={styles.eyebrow}>{pick(t.b2bEyebrow, lang)}</p>
+          <Title page={asPage}>{pick(t.b2bTitle, lang)}</Title>
+          <p className={styles.intro}>{pick(t.b2bLead, lang)}</p>
+          {(["tool", "consulting"] as const).map((kind) => (
+            <section key={kind} className={styles.group}>
+              <h3 className={styles.groupTitle}>{pick(kind === "tool" ? t.b2bTools : t.b2bConsulting, lang)}</h3>
+              <p className={styles.groupText}>{pick(kind === "tool" ? t.b2bToolsText : t.b2bConsultingText, lang)}</p>
+              <div className={styles.cards}>
+                {products
+                  .filter((p) => p.kind === kind)
+                  .map((p) => (
+                    <ProductCard key={p.id} product={p} lang={lang} />
+                  ))}
+              </div>
+            </section>
+          ))}
+          <div className={`actions ${styles.more}`}>
+            <a className="btn btn-main" href={pathOf("help", lang)}>
+              {pick(t.b2bTalk, lang)}
+            </a>
+          </div>
+        </>
+      ),
+    };
+  }
+
+  // Full pages under /b2b, never panels (D-044): the "coming soon" page and each product's own page.
+  if (kind === "soon") {
+    return {
+      title: pick(t.soonTitle, lang),
+      description: pick(t.soonDescription, lang),
+      crumbs: [home, { label: pick(t.navB2b, lang), href: pathOf("b2b", lang) }, { label: pick(t.soonTitle, lang) }],
+      body: <SoonPage lang={lang} />,
+    };
+  }
+
+  if (kind === "product") {
+    const p = productById(id);
+    const landing = p?.landing && pick(p.landing.text, lang);
+    if (!p || !landing) return null;
+    return {
+      title: `${pick(p.text, lang).name}: ${landing.title}`,
+      description: landing.lead,
+      crumbs: [home, { label: pick(t.navB2b, lang), href: pathOf("b2b", lang) }, { label: pick(p.text, lang).name }],
+      body: <ProductLanding product={p} lang={lang} />,
     };
   }
 

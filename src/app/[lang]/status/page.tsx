@@ -31,6 +31,8 @@ function labelOf(view: View): string {
   if (kind === "situation") return `Situação · ${title}`;
   if (kind === "reading") return `Leitura · ${title}`;
   if (kind === "advisory" && view.includes(":")) return title;
+  if (kind === "soon") return `B2B · ${title}`;
+  if (kind === "product") return `B2B · ${resolveView(view, "pt")?.crumbs.at(-1)?.label ?? view}`;
   return title;
 }
 

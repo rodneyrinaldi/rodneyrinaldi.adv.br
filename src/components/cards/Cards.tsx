@@ -3,10 +3,13 @@
  * resources (not clickable: same look and hover, plain pointer).
  */
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { situationById, type AdvisoryProfile, type Reading, type Situation } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
+import { isLive, type Product } from "@/lib/products";
 import { pathOf } from "@/lib/routes";
-import { advisoryIcons, situationIcons } from "../icons";
+import { t } from "@/lib/texts";
+import { advisoryIcons, productIcons, situationIcons } from "../icons";
 import { Motif } from "../Motif";
 import styles from "./Cards.module.css";
 
@@ -33,6 +36,31 @@ export function AdvisoryCard({ profile, lang }: { profile: AdvisoryProfile; lang
       <b className={styles.title}>{text.title}</b>
       <small className={styles.foot}>{text.short}</small>
     </a>
+  );
+}
+
+/** B2B product (D-044, D-045): a published page opens; anything else leads to "coming soon". */
+export function ProductCard({ product, lang, plain = false }: { product: Product; lang: Locale; plain?: boolean }) {
+  const text = pick(product.text, lang);
+  const live = isLive(product);
+  const Icon = productIcons[product.icon];
+  const inner = (
+    <>
+      <Motif seed={`b2b-${product.id}`} className={styles.motif} />
+      <Icon className={styles.icon} aria-hidden="true" strokeWidth={1.8} />
+      <b className={styles.title}>{text.name}</b>
+      <small className={styles.productText}>{text.short}</small>
+      <span className={`${styles.badge} ${live ? styles.badgeLive : styles.badgeSoon}`}>{pick(live ? t.b2bLive : t.b2bSoon, lang)}</span>
+    </>
+  );
+  // On the "coming soon" page the card only informs (plain): it would lead to the page itself.
+  if (plain) return <div className={`${styles.card} ${styles.plain}`}>{inner}</div>;
+  // A navigation inside the site (D-052): the page under the B2B panel stays alive, so going back reopens
+  // the panel over it without reloading anything.
+  return (
+    <Link className={styles.card} href={pathOf(live ? `product:${product.id}` : "soon", lang)}>
+      {inner}
+    </Link>
   );
 }
 

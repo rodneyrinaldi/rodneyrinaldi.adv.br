@@ -489,3 +489,17 @@
   padding-top: var(--space-5);
   border-top: 1px solid var(--line);
 }
+
+/* B2B panel (D-044): a group of cards per kind of product. */
+.group {
+  margin-top: var(--space-7);
+}
+.groupTitle {
+  margin: 0 0 var(--space-1);
+  font: 600 1.3125rem/1.25 var(--font-display);
+}
+.groupText {
+  margin: 0 0 var(--space-4);
+  color: var(--text-soft);
+  font-size: var(--text-md);
+}

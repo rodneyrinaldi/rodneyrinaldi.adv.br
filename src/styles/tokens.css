@@ -78,6 +78,25 @@
   --advisory-line: light-dark(rgba(31, 92, 107, 0.2), rgba(233, 216, 196, 0.2));
   --frame-from: light-dark(#f3e6d6, #16323a);
   --frame-to: light-dark(#dce8e7, #0b1a1f);
+  /* B2B (D-044): availability badges of the product cards. */
+  --badge-live-bg: light-dark(rgba(31, 92, 107, 0.12), rgba(58, 142, 158, 0.22));
+  --badge-live-ink: light-dark(#1f5c6b, #9fd3dc);
+  --badge-soon-bg: light-dark(rgba(212, 149, 106, 0.18), rgba(212, 149, 106, 0.16));
+  --badge-soon-ink: light-dark(#8f4e2b, #e8b890);
+  --code-bg: light-dark(#f1f4f4, #0b1b20);
+  --code-ink: light-dark(#1f5c6b, #9fd3dc);
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; /* citations: system fonts only */
+  /* stj-mcp stage (D-047, D-049): the site's deep petrol, the same in both themes, because the product's logos
+     (recolored to the site palette: terracotta and light sand) are drawn for a dark background. */
+  --stj-bg: #081c21;
+  --stj-bg-raised: #16393f;
+  --stj-ink: #f2ede5;
+  --stj-soft: rgba(242, 237, 229, 0.76);
+  --stj-gold: #d4956a;
+  --stj-line: rgba(212, 149, 106, 0.3);
+  --stj-glow: rgba(212, 149, 106, 0.14);
+  --stj-bubble: rgba(242, 237, 229, 0.08);
+  --stj-code: rgba(0, 0, 0, 0.32);
 
   /* ---------- type ---------- */
   --font-display: "Manrope", system-ui, sans-serif;

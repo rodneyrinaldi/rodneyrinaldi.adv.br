@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { HTML_LANG, LOCALES } from "@/lib/i18n";
-import { allViews, alternatesOf } from "@/lib/routes";
+import { allViews, alternatesOf, isIndexed } from "@/lib/routes";
 import { site } from "@/lib/site";
 
 /** Every public page in the three languages, each with its alternates (hreflang). */
 export default function sitemap(): MetadataRoute.Sitemap {
   return allViews()
-    .filter((v) => v !== "sent" && v !== "failed")
+    .filter(isIndexed)
     .flatMap((view) => {
       const paths = alternatesOf(view);
       const languages = Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], `${site.url}${paths[l]}`]));

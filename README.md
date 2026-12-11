@@ -42,6 +42,8 @@ Settings > API > Exposed schemas e cadastrar as três variáveis na Vercel.
 
 - `src/lib/texts.ts`: todos os textos da interface, em `[pt, en, es]`.
 - `src/lib/content.ts`: as 9 situações e as leituras.
+- `src/lib/products.ts`: o B2B (ferramentas e consultorias para advogados) e o texto da página de cada produto.
+- `public/brand/stj-mcp/`: logos do stj-mcp recortados de `docs/ficha-tecnica-logo-stj-mcp.jpeg` e recoloridos na paleta do site (D-049).
 - `src/lib/routes.ts`: todos os endereços nos três idiomas (fonte única de links, sitemap e hreflang).
 - `src/styles/tokens.css`: cores dos dois temas, tipos, espaços, sombras.
 - `src/components/panel`: painéis com endereço próprio (modelo do herdei).

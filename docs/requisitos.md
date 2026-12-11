@@ -15,6 +15,63 @@ com calma se confia nele antes de escrever. Celular primeiro.
 **Critério de tudo (proposta, P-01):** "A pessoa que chega aqui sente que o problema dela foi entendido e que
 está diante de alguém capaz de resolvê-lo?"
 
+**Foco (D-041):** a marca do advogado. Além da pessoa com um problema jurídico, o site fala com advogados,
+escritórios e departamentos jurídicos (conteúdos, serviços e ferramentas) e com parceiros e oportunidades na
+área do Direito. Temas prioritários: jurídicos, regulatórios, processuais, empresariais, contratuais, LGPD e
+Direito Digital. Não é portfólio de desenvolvimento.
+
+## B2B: de advogado para advogado (D-041 a D-047)
+
+Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.ts`.
+
+- **Menu "B2B"** (mesmo rótulo nos três idiomas), entre Assessoria e Leituras; no celular, na linha do
+  "Mais". Na home, só o menu por enquanto (link discreto a decidir).
+- **Endereços:** `/b2b` (painel); `/b2b/em-breve`, `/en/b2b/coming-soon`, `/es/b2b/proximamente`; e
+  `/b2b/<produto>` com o mesmo slug nos três idiomas.
+- **Painel `/b2b`** no modelo da assessoria, com dois grupos de cartões, cada um com o selo "Disponível" ou
+  "Em breve":
+  - **Ferramentas:** stj-mcp (julgados do STJ para o Claude); enviar.app.br (coleta segura de documentos
+    para escritórios); pesquisar.app.br (documentos jurídicos oficiais na íntegra); FeePilot
+    (servicos.adv.br/feepilot, honorários pela tabela da OAB); TaskPilot (servicos.adv.br/taskpilot,
+    notificações do PJe).
+  - **Consultorias (D-046):** consultoria em IA; consultoria em Direito Digital. Trabalhos pontuais,
+    diferentes da assessoria mensal (D-032), tratados como produtos: página própria no futuro.
+- **Página de cada produto** em `/b2b/<produto>`: página inteira, própria e única (nunca painel), aberta pelo
+  cartão e por link direto nas redes sociais. É a landing oficial do produto (D-043). Miniatura própria
+  1200 x 630 (como as outras do site), título, descrição e canonical próprios.
+- **Páginas inteiras do B2B** (Em breve e cada produto): a barra superior fica só com o autor, "Voltar ao
+  B2B" e as preferências; rodapé do site (D-047). "Voltar ao B2B" traz o B2B sempre como painel: pelo
+  histórico quando o visitante veio do B2B, sobre a home quando ele chegou de fora, sem recarregar a página
+  e sem a tela pular: os cartões do B2B levam ao produto por navegação interna (D-050 a D-052).
+- **Painel ou página inteira (D-051 a D-053):** qualquer painel abre inteiro só quando o endereço é digitado,
+  aberto direto ou recarregado no navegador. Nenhum carregamento de página navega sozinho.
+- **Situação por produto:** rascunho (abre pelo link, fora do cartão, do sitemap e do Google) ou publicada.
+- **Primeira versão (D-045, D-046):** só a página do stj-mcp. Os cartões de enviar.app.br, pesquisar.app.br,
+  FeePilot, TaskPilot, consultoria em IA e consultoria em Direito Digital levam à página "Em breve", que os
+  lista; cada um ganha página própria quando for feita.
+- **stj-mcp (fonte: README do projeto `stj-agent-mcp`):** produto instalável no computador do advogado
+  (Windows 10/11) que dá ao Claude que ele já usa (Desktop ou Code) uma base local de julgados e ementas do
+  STJ. A busca por significado usa um modelo local (bge-m3 num Ollama embutido, só para entender a
+  pergunta); a base é criptografada e aberta só para leitura; o servidor não envia nada para a internet;
+  todo resultado traz a citação pronta. A busca em si não tem limite nem custo por consulta; os julgados que
+  o Claude lê entram na conversa como qualquer texto. Limites que aparecem: cobertura atual só de 10 a 15
+  de junho de cada ano; classificações automáticas não são oficiais; projeto independente, sem vínculo com
+  o Superior Tribunal de Justiça.
+- **Acesso ao stj-mcp (D-048):** versão gratuita, de download livre para validação, com pesquisas sem limite
+  de uso e base recortada (10 a 15 de junho de cada ano), que explica a cobertura limitada; bases
+  operacionais com a cobertura que o trabalho pede, negociadas diretamente com o advogado ou o escritório.
+  Sem preço na página.
+- **Página do stj-mcp (D-047, D-049):** logos do produto na paleta do site (terracota e areia claro) sobre
+  o petróleo profundo, nos dois temas: logo com texto abaixo na abertura e na miniatura, logo com texto ao lado no exemplo de conversa e
+  no fechamento. Seções: abertura, para quem e exemplo real, como funciona, o que dá para pedir, segurança e
+  procedência, versão gratuita e bases operacionais, limites, perguntas frequentes, fechamento com a nota de independência. Dados estruturados
+  `SoftwareApplication`. A chamada principal leva ao Como posso ajudar até haver link de download.
+- **Entra obrigatoriamente (D-042):** toda ferramenta, aplicativo, SaaS ou solução voltada para advogados,
+  escritórios, departamentos jurídicos, compliance, LGPD, contratos ou atividades jurídicas. **Não entra:**
+  produto não jurídico. **Uma só landing oficial por produto (D-043):** a jurídica mora aqui; a tecnológica,
+  no rodneyrinaldi.dev.br; o rodneyrinaldi.com.br só referencia.
+- Aspecto técnico só quando agrega valor à solução jurídica. Sem preço, promessa ou depoimento.
+
 ## Páginas e painéis
 
 | Página | pt | en | es |
@@ -89,6 +146,8 @@ prefixo.
 - P-01 critério de tudo; P-02 slogan e textos; P-03 mídia (vídeo, retrato); P-08 atendimento em inglês e
   espanhol; bio definitiva;
   revisão das traduções; miniaturas de compartilhamento com arte aprovada.
+- B2B (D-044 a D-047): link de download e condições de acesso do stj-mcp; link discreto na home; landings
+  antigas de FeePilot e TaskPilot (redirecionar para cá quando tiverem página); revisão das traduções do B2B.
 - Envio do formulário de contato: código pronto, aguardando o Resend reconhecer o DNS do domínio remetente.
   Fica aceito quando o domínio estiver verificado e um envio de teste chegar. Até lá o formulário responde
   "não enviado" e indica WhatsApp e e-mail.

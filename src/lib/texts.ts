@@ -305,6 +305,48 @@ export const t = {
   advCta: ["Conhecer a assessoria", "About the advisory", "Conocer la asesoría"],
   advTalk: ["Conversar sobre a assessoria", "Talk about the advisory", "Hablar sobre la asesoría"],
 
+  // ---------- B2B, from lawyer to lawyer (D-044 to D-047) ----------
+  navB2b: ["B2B", "B2B", "B2B"],
+  b2bEyebrow: ["De advogado para advogado", "From lawyer to lawyer", "De abogado a abogado"],
+  b2bTitle: ["B2B", "B2B", "B2B"],
+  b2bLead: [
+    "Ferramentas e consultorias para advogados, escritórios e departamentos jurídicos. Cada uma tem a sua página, com o que ela resolve e como começar.",
+    "Tools and consulting for lawyers, law firms and legal departments. Each one has its own page, with what it solves and how to start.",
+    "Herramientas y consultorías para abogados, despachos y departamentos jurídicos. Cada una tiene su propia página, con lo que resuelve y cómo empezar.",
+  ],
+  b2bDescription: [
+    "Ferramentas e consultorias de advogado para advogado: stj-mcp, enviar.app.br, pesquisar.app.br, FeePilot, TaskPilot, consultoria em IA e em Direito Digital.",
+    "Tools and consulting from lawyer to lawyer: stj-mcp, enviar.app.br, pesquisar.app.br, FeePilot, TaskPilot, AI and digital law consulting.",
+    "Herramientas y consultorías de abogado a abogado: stj-mcp, enviar.app.br, pesquisar.app.br, FeePilot, TaskPilot, consultoría en IA y en Derecho Digital.",
+  ],
+  b2bTools: ["Ferramentas", "Tools", "Herramientas"],
+  b2bToolsText: ["Produtos para o dia a dia do escritório.", "Products for the daily work of a practice.", "Productos para el día a día del despacho."],
+  b2bConsulting: ["Consultorias", "Consulting", "Consultorías"],
+  b2bConsultingText: [
+    "Trabalhos pontuais, com começo, meio e fim. Diferentes da assessoria mensal.",
+    "One-off engagements, with a beginning, a middle and an end. Different from the monthly advisory.",
+    "Trabajos puntuales, con principio, desarrollo y fin. Distintos de la asesoría mensual.",
+  ],
+  b2bLive: ["Disponível", "Available", "Disponible"],
+  b2bSoon: ["Em breve", "Coming soon", "Próximamente"],
+  b2bTalk: ["Conversar sobre o B2B", "Talk about B2B", "Hablar sobre B2B"],
+  b2bBack: ["Voltar ao B2B", "Back to B2B", "Volver a B2B"],
+  b2bToolLabel: ["Ferramenta para advogados", "A tool for lawyers", "Herramienta para abogados"],
+  soonEyebrow: ["B2B · Novidades", "B2B · What is next", "B2B · Novedades"],
+  soonTitle: ["Em breve", "Coming soon", "Próximamente"],
+  soonLead: [
+    "Ferramentas e consultorias para advogados, escritórios e departamentos jurídicos que estão a caminho. Cada uma vai ganhar a sua página própria.",
+    "Tools and consulting for lawyers, law firms and legal departments that are on the way. Each one will get its own page.",
+    "Herramientas y consultorías para abogados, despachos y departamentos jurídicos que están en camino. Cada una tendrá su propia página.",
+  ],
+  soonDescription: [
+    "As próximas ferramentas e consultorias de advogado para advogado.",
+    "The next tools and consulting work, from lawyer to lawyer.",
+    "Las próximas herramientas y consultorías de abogado a abogado.",
+  ],
+  soonCta: ["Quero saber quando sair", "Let me know when it is out", "Quiero saber cuándo sale"],
+  soonAvailable: ["Já disponível", "Already available", "Ya disponible"],
+
   // ---------- division simulator (D-028) ----------
   simTitle: ["Simulador de partilha no divórcio", "Divorce division simulator", "Simulador de partición en el divorcio"],
   simShort: ["Simulador de partilha", "Division simulator", "Simulador de partición"],
