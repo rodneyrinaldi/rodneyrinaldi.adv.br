@@ -44,10 +44,10 @@ export const situations: Situation[] = [
       {
         title: "A family member has passed away",
         group: "Inheritance",
-        headline: "When someone in the family passes away, what remains is the longing and a list of things to do.",
+        headline: "When someone in the family passes away, you are left missing them, and with a list of things to take care of.",
         atStake: ["Probate at a notary office or in court", "The 60-day deadline and the inheritance tax (ITCMD)", "Assets, debts, accounts and vehicles", "Agreement among the heirs"],
         howI: "I explain which path is possible in your case, organize the documents and take care of each step until the estate is divided, so you do not have to handle everything alone at a difficult time.",
-        bring: ["Death certificate", "Documents of the heirs", "What is known about the assets"],
+        bring: ["Death certificate", "The heirs' documents", "What is known about the assets"],
       },
       {
         title: "Falleció alguien de la familia",
@@ -78,7 +78,7 @@ export const situations: Situation[] = [
         group: "Family",
         headline: "A separation affects everything: home, children, money and routine.",
         atStake: ["Divorce or ending a stable union", "Custody and time with the children", "Child or spousal support", "Division of assets"],
-        howI: "I first look for the path with the least strain. When an agreement is possible, it is usually best for everyone, especially the children. When it is not, I conduct the case firmly.",
+        howI: "I first look for the path with the least strain. When an agreement is possible, it is usually best for everyone, especially the children. When it is not, I handle the case firmly.",
         bring: ["Marriage certificate or proof of the union", "Children's documents", "List of the couple's assets and debts"],
       },
       {
@@ -162,7 +162,7 @@ export const situations: Situation[] = [
         headline: "When you sign a contract, you expect it to be honored. When it is not, you need to act methodically.",
         atStake: ["What the contract really guarantees", "Penalties, deadlines and termination", "Formal notice and attempts to settle", "Collection or a lawsuit"],
         howI: "I review the contract, show you where you are protected and where there is risk, and together we choose between negotiating, sending notice or going to court.",
-        bring: ["The contract and its amendments", "Proof of payment", "Conversations and e-mails about the problem"],
+        bring: ["The contract and its amendments", "Proof of payment", "Conversations and emails about the problem"],
       },
       {
         title: "Un contrato no se está cumpliendo",
@@ -199,7 +199,7 @@ export const situations: Situation[] = [
         group: "Consumer",
         headline: "An improper charge, denied coverage, a service cut off. You do not have to accept it.",
         atStake: [
-          "Improper charges and credit blacklisting",
+          "Improper charges and wrongful credit reporting",
           "Phone, internet, banks and cards",
           "Health plans: denied coverage and price increases",
           "Schools, colleges and education contracts",
@@ -207,7 +207,7 @@ export const situations: Situation[] = [
           "Defective products, airlines and compensation for damages",
         ],
         howI: "I assess whether it is worth pursuing, explain what is reasonable to expect and handle the claim in the most efficient way.",
-        bring: ["Invoices, contracts and bills", "Customer service protocol numbers", "The company's denial or reply, in writing", "Screenshots and messages"],
+        bring: ["Invoices, contracts and bills", "Customer service ticket numbers", "The company's denial or reply, in writing", "Screenshots and messages"],
       },
       {
         title: "Una empresa me perjudicó",
@@ -257,7 +257,7 @@ export const situations: Situation[] = [
           "Digital inheritance: accounts and assets of someone who has died",
         ],
         howI: "I help preserve the evidence before it disappears, contact the platform, the bank or whoever is responsible and, when needed, go to court to remove the content, identify the author and seek compensation.",
-        bring: ["Screenshots showing the date, the page address and the profile name", "Protocol numbers from the platform or the bank", "Police report, if one has already been filed"],
+        bring: ["Screenshots showing the date, the page address and the profile name", "Ticket numbers from the platform or the bank", "Police report, if one has already been filed"],
       },
       {
         title: "Me perjudicaron en internet",
@@ -298,7 +298,7 @@ export const situations: Situation[] = [
       {
         title: "I have a problem involving an animal",
         group: "Animals",
-        headline: "Anyone with a pet knows: it is part of the family. When something goes wrong, the law protects it too.",
+        headline: "Anyone with a pet knows they are part of the family. When something goes wrong, the law offers protection too.",
         atStake: [
           "Attacks and bites: who is liable for the damage",
           "Animal cruelty: reporting and accountability",
@@ -353,7 +353,7 @@ export const situations: Situation[] = [
         headline: "A collision, an unfair fine or your license at risk. Each case has a deadline, and it is usually short.",
         atStake: [
           "Collisions: who pays for repairs and losses",
-          "Motorcycle accidents and riding between lanes",
+          "Motorcycle accidents and lane splitting",
           "Injuries, moral damages and days off work",
           "Defense and appeals against fines",
           "Suspension and revocation of the license",
@@ -442,7 +442,7 @@ export const situations: Situation[] = [
           "Defense at every stage",
           "Victims who need to be heard",
         ],
-        howI: "I advise you from the first contact with the police, including an arrest at the police station and the custody hearing, explain your rights and prepare each step carefully.",
+        howI: "I advise you from the first contact with the police, including at the police station after an arrest and at the custody hearing, explain your rights and prepare each step carefully.",
         bring: ["Summons or document received", "Name of the police station and record number, in the event of an arrest", "Police report, if any", "Your account of the facts, in writing"],
       },
       {
@@ -495,7 +495,7 @@ export const situations: Situation[] = [
           "Accidents and leave",
         ],
         howI: "I calculate what is at stake realistically and explain the chances and costs of each path before any decision.",
-        bring: ["Work booklet and pay slips", "Termination statement", "Letter or notice of dismissal for cause, if any", "Messages and records of working hours"],
+        bring: ["Employment record booklet and pay slips", "Termination statement", "Letter or notice of dismissal for cause, if any", "Messages and records of working hours"],
       },
       {
         title: "Tengo un problema en el trabajo",
@@ -528,12 +528,12 @@ export const situations: Situation[] = [
         bring: ["CNIS e carteiras de trabalho", "Laudos médicos, se for o caso", "Carta de indeferimento, se houver"],
       },
       {
-        title: "I need a pension or benefit",
+        title: "I need a retirement pension or benefit",
         group: "Social security",
         headline: "Years of contributions deserve to be counted the right way.",
         atStake: ["Retirement and benefit review", "Sickness and accident benefits", "Survivor's pension", "Benefit denied by the INSS"],
         howI: "I review your record, look for the best benefit available under current rules and follow the request through to the final answer.",
-        bring: ["CNIS statement and work booklets", "Medical reports, if applicable", "Denial letter, if any"],
+        bring: ["CNIS statement and employment record booklets", "Medical reports, if applicable", "Denial letter, if any"],
       },
       {
         title: "Necesito jubilación o un beneficio",
@@ -585,10 +585,10 @@ export const readings: Reading[] = [
         summary: "The most common problems with companies you pay every month, and what to do before going to court.",
         paragraphs: [
           "Almost everyone has been through it: a charge you do not recognize, a canceled service that is still billed, customer service that solves nothing. Brazil's Consumer Protection Code applies to all these companies, including banks, health plans, schools and public utilities.",
-          "An improper charge that has already been paid can be refunded at double the amount, adjusted, unless the company shows a justifiable mistake. Blacklisting for a debt that does not exist or was already paid also tends to lead to compensation for moral damages.",
+          "An improper charge that has already been paid can be refunded at double the amount, adjusted for inflation, unless the company shows a justifiable mistake. Being reported to credit bureaus for a debt that does not exist or was already paid also tends to lead to compensation for moral damages.",
           "A health plan cannot refuse urgent or emergency care once 24 hours have passed since signing up and, when asked, it must state in writing why it denied a treatment prescribed by the doctor. With that answer in hand, it is often possible to ask a judge for a quick decision.",
           "Banks are liable for fraud committed in a customer's name, such as loans and deductions the customer never agreed to. Schools cannot withhold documents or bar students from exams because of late tuition. For electricity, water and gas, a cut-off requires prior notice and cannot be used to collect old bills.",
-          "The path usually starts with a complaint to the company itself, its ombudsman and official channels such as consumidor.gov.br, Procon and the sector's regulatory agency. Keep protocol numbers, bills and screenshots. If nothing works, the Small Claims Court handles cases of up to 40 minimum wages in a simpler way.",
+          "The path usually starts with a complaint to the company itself, its ombudsman and official channels such as consumidor.gov.br, Procon and the sector's regulatory agency. Keep ticket numbers, bills and screenshots. If nothing works, the Small Claims Court handles cases of up to 40 minimum wages in a simpler way.",
         ],
       },
       {
@@ -627,7 +627,7 @@ export const readings: Reading[] = [
         paragraphs: [
           "In a dismissal without cause in Brazil, the employer must pay the remaining salary, notice pay, accrued and proportional vacation plus one third, the proportional thirteenth salary and a 40% penalty on the FGTS fund, which can then be withdrawn. Those who meet the requirements are also entitled to unemployment insurance.",
           "Dismissal for cause is the harshest penalty in an employment contract and only applies in the cases set out in law, such as serious misconduct, dishonesty or job abandonment. In that case, the worker receives only the remaining salary and accrued vacation plus one third. Notice pay, the FGTS penalty, the withdrawal and unemployment insurance are lost.",
-          "That is why the employer must prove the cause well. It can be reviewed in court when the misconduct was not that serious, when the penalty came long after the fact or when the worker had already been punished for the same act. Once overturned, the dismissal counts as one without cause, with all amounts due.",
+          "That is why the employer must provide solid proof of the cause. It can be reviewed in court when the misconduct was not that serious, when the penalty came long after the fact or when the worker had already been punished for the same act. Once overturned, the dismissal counts as one without cause, with all amounts due.",
           "There are other paths too. When the worker resigns, there is no FGTS withdrawal or penalty. In a mutual agreement, the worker receives half of the notice pay and of the penalty and can withdraw up to 80% of the FGTS, without unemployment insurance. And when it is the employer who commits serious misconduct, such as failing to pay wages, the worker can ask for constructive dismissal.",
           "Severance must be paid within 10 days after the contract ends. Anyone who wants to dispute amounts has up to two years after leaving to file a claim, covering the last five years. Before signing any agreement, it is worth checking the calculations calmly.",
         ],
@@ -670,7 +670,7 @@ export const readings: Reading[] = [
           "The person arrested has the right to remain silent, without it being used against them, to speak with a lawyer and to have their family notified. The lawyer can attend the statement at the police station. There is no need to sign anything without reading it, or to give an account of the facts before receiving advice.",
           "The arrest must be reported immediately to the judge, the public prosecutor and the family, and within 24 hours the person receives a written note stating why they are being held. For crimes with a maximum sentence of up to four years, the chief of police can set bail.",
           "Within 24 hours, the person must be brought before a judge at the custody hearing. Guilt is not discussed there. The judge checks whether the arrest was lawful and whether there was any mistreatment, and decides whether to release the person, grant provisional release, with or without bail and other conditions, or order pretrial detention.",
-          "At the custody hearing, the defense shows that the person has a fixed address, a job and a family, and can face the case in freedom. That is why the family helps a great deal by quickly gathering proof of address, the work booklet or a letter from the employer and health documents, if applicable.",
+          "At the custody hearing, the defense shows that the person has a fixed address, a job and a family, and can respond to the charges while at liberty. That is why the family helps a great deal by quickly gathering proof of address, the employment record booklet or a letter from the employer and health documents, if applicable.",
         ],
       },
       {
@@ -745,7 +745,7 @@ export const readings: Reading[] = [
         ],
       },
       {
-        title: "I am a tenant: what is my responsibility and what is the owner's",
+        title: "I'm a tenant: what falls to me and what falls to the landlord",
         summary: "Repairs, condominium fees, guarantees, the penalty for leaving early and how to return the property without trouble.",
         paragraphs: [
           "Brazil's Tenancy Law divides responsibilities clearly. The owner hands over the property fit for use and is responsible for structural problems and defects that already existed. The tenant takes care of everyday wear and returns the property as received, except for natural wear from use.",
@@ -788,7 +788,7 @@ export const readings: Reading[] = [
         title: "Shared custody does not mean splitting the week in half",
         summary: "What the law really requires and how it works in the children's routine.",
         paragraphs: [
-          "Since 2014, shared custody has been the rule in Brazil when both parents are able to care for the children. Many people think this means half the time with each parent. That is not quite it.",
+          "Since 2014, shared custody has been the rule in Brazil when both parents are able to care for the children. Many people think this means half the time with each parent. That's not quite right.",
           "Sharing custody means sharing the important decisions: school, health, travel, religion. Both parents remain responsible for everything, even if the child lives more with one of them.",
           "Time with each parent is arranged according to the child's routine, the distance between homes and each parent's life. It can be balanced, but it does not have to be mathematical.",
           "Child support also continues under shared custody. It takes into account the children's needs and the means of the parent who pays.",
@@ -824,7 +824,7 @@ export const readings: Reading[] = [
         ],
       },
       {
-        title: "A collision, a motorcycle between lanes, fines and a suspended license: what to do",
+        title: "Collisions, lane splitting, fines and a suspended license: what to do",
         summary: "How to act after a collision, what the law says about lane splitting and how to defend yourself against fines, suspension and revocation.",
         paragraphs: [
           "After a collision, if anyone is hurt, call for help and do not move the injured. Photograph the position of the vehicles, the plates, the damage and the signs, take down witnesses' details and file a police report. Do not sign an admission of fault at the scene. Whoever caused the accident pays for the repairs, medical expenses, days off work and, in cases of injury, moral and aesthetic damages.",
@@ -948,7 +948,7 @@ export const readings: Reading[] = [
         summary: "Late rent, eviction, rent adjustments and when you can ask for the property back.",
         paragraphs: [
           "A good lease is a landlord's first protection. It should state the rent, the adjustment index and date, the chosen guarantee, who pays each expense and a detailed inspection report with photos, signed by both parties.",
-          "When rent is late, the path is an eviction claim for non-payment, which can be combined with collecting the amounts due. When the lease has no guarantee at all, the judge can order the property vacated within 15 days at the very start, upon a security deposit. The tenant can avoid eviction by paying everything owed, with additions, within the deadline set by law.",
+          "When rent is late, the path is an eviction claim for non-payment, which can be combined with collecting the amounts due. When the lease has no guarantee at all, the judge can order the property vacated within 15 days at the very start, provided the landlord posts a bond. The tenant can avoid eviction by paying everything owed, plus interest and charges, within the deadline set by law.",
           "The owner cannot take the property back on their own. Changing the locks, cutting off services or removing the tenant's belongings is forbidden and may lead to compensation and even criminal liability. Every repossession goes through an agreement or a court decision.",
           "In a residential lease, the owner cannot ask for the property back without reason during the term. In leases of 30 months or more, once the term ends it is possible to ask the tenant to leave without giving a reason. In shorter leases, taking it back depends on reasons set out in law, such as use by the owner or a family member, or the lease having lasted five years.",
           "Rent is adjusted once a year by the index in the lease. If it drifts far from market value, after three years of the lease or of the last agreement either party can ask a court to review it.",
@@ -984,7 +984,7 @@ export const readings: Reading[] = [
         ],
       },
       {
-        title: "The construction is late. What can you demand from the developer?",
+        title: "The construction is behind schedule. What can you demand from the developer?",
         summary: "Grace period, penalties and when it is worth canceling the purchase.",
         paragraphs: [
           "Off-plan property contracts in Brazil usually include a grace period of up to 180 days after the promised date. Within it, the delay is allowed by law, as long as it is written in the contract.",
@@ -1139,10 +1139,10 @@ export const advisoryProfiles: AdvisoryProfile[] = [
           "Assaults, threats and scams during deliveries",
         ],
         covers: [
-          "Guidance at the moment of the complaint or the block",
-          "Requests for review and explanation to the platform",
+          "Guidance as soon as a complaint or an account block happens",
+          "Requests to the platform for a review and an explanation",
           "Claims for damages after accidents and defense against fines",
-          "Police reports and steps against assaults",
+          "Police reports and action against assaults",
         ],
       },
       {
@@ -1194,7 +1194,7 @@ export const advisoryProfiles: AdvisoryProfile[] = [
         risks: [
           "Exchanges, returns and withdrawal from online purchases",
           "Complaints at Procon and on complaint websites",
-          "Customers who do not pay and collections",
+          "Non-paying customers and collections",
           "Scams with Pix, cards and chargebacks",
         ],
         covers: [
@@ -1257,7 +1257,7 @@ export const advisoryProfiles: AdvisoryProfile[] = [
           "Domestic employees and service providers",
         ],
         covers: [
-          "Reviewed contracts, rules and records",
+          "Review of contracts, workplace rules and records",
           "Guidance before warning, suspending or dismissing",
           "Checking severance calculations",
           "Defense in labor claims and settlement negotiations",
@@ -1316,8 +1316,8 @@ export const advisoryProfiles: AdvisoryProfile[] = [
           "Attacks, insults and exposure",
         ],
         covers: [
-          "Reviewed advertising and service contracts",
-          "Notices and removal of copies and unauthorized uses",
+          "Review of advertising and service contracts",
+          "Takedown notices for copies and unauthorized use",
           "Account recovery and contact with platforms",
           "Preserving evidence and acting against attacks",
         ],
@@ -1376,7 +1376,7 @@ export const advisoryProfiles: AdvisoryProfile[] = [
         ],
         covers: [
           "Consent forms and contracts suited to your practice",
-          "Guidance on records and keeping patient data",
+          "Guidance on records and the safekeeping of patient data",
           "Replies to complaints and defense in ethics and court proceedings",
           "Scheduling, no-show and cancellation policies",
         ],
@@ -1426,12 +1426,12 @@ export const advisoryProfiles: AdvisoryProfile[] = [
       {
         title: "Caregivers for the elderly",
         short: "Contracts with the family, working hours and liability in care.",
-        headline: "Caring for someone frail carries great responsibility, and deserves security to work.",
+        headline: "Caring for someone frail is a great responsibility, and you deserve to work with peace of mind.",
         risks: [
           "Accusations of mistreatment, theft or negligence",
           "Falls, accidents and medication problems",
           "Informal arrangements, hours and pay",
-          "Conflicts with the family",
+          "Conflicts with the elderly person's family",
         ],
         covers: [
           "A clear contract with the family, with tasks, hours and limits",
@@ -1546,15 +1546,15 @@ export const advisoryProfiles: AdvisoryProfile[] = [
         short: "Cleaners, repair shops, renovations, moving: damage, theft and payment.",
         headline: "Whoever enters someone's home or handles their property is liable for what happens to it.",
         risks: [
-          "Objects broken, damaged or missing",
-          "Disputed work and clients who do not pay",
+          "Broken, damaged or missing items",
+          "Disputed work and non-paying clients",
           "Accidents on the job",
-          "Quotes and agreements made only by word of mouth",
+          "Verbal-only quotes and agreements",
         ],
         covers: [
           "Simple quotes and contracts, with scope, deadline and liability",
           "Check-in and check-out records, with photos, that prevent accusations",
-          "Collection of unpaid services",
+          "Collecting payment for unpaid work",
           "Defense against complaints and compensation claims",
         ],
       },

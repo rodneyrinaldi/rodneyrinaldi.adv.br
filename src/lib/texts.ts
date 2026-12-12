@@ -29,22 +29,22 @@ export const t = {
   ],
   homeDescription: [
     "Por trás de todo processo existe uma pessoa. Herança, família, imóveis, contratos, consumo e mais, explicados com calma. Rodney Rinaldi, advogado, OAB/SP 417.198.",
-    "Behind every case there is a person. Inheritance, family, real estate, contracts and more under Brazilian law, explained calmly. Rodney Rinaldi, attorney at law, OAB/SP 417.198.",
+    "Behind every case, there is a person. Inheritance, family, real estate, contracts and more under Brazilian law, explained calmly. Rodney Rinaldi, attorney at law, OAB/SP 417.198.",
     "Detrás de cada proceso hay una persona. Herencias, familia, inmuebles, contratos y más según la ley brasileña, explicados con calma. Rodney Rinaldi, abogado, OAB/SP 417.198.",
   ],
-  heroTitleA: ["Por trás de todo processo existe ", "Behind every case there is ", "Detrás de cada proceso hay "],
+  heroTitleA: ["Por trás de todo processo existe ", "Behind every case, there is ", "Detrás de cada proceso hay "],
   heroTitleB: ["uma pessoa", "a person", "una persona"],
-  heroTitleC: [". É por ela que eu começo.", ". That is where I start.", ". Por ella empiezo."],
+  heroTitleC: [". É por ela que eu começo.", ". That's who I start with.", ". Por ella empiezo."],
   heroLead: [
     "Herança, família, imóveis, contratos, consumo e mais. Você me conta o que aconteceu, eu explico o que está em jogo e conduzo o caminho com você, do começo ao fim.",
-    "Inheritance, family, real estate, contracts, consumer issues and more. You tell me what happened, I explain what is at stake and guide the way with you, from start to finish.",
+    "Inheritance, family, real estate, contracts, consumer issues and more. You tell me what happened, I explain what is at stake and lead the way alongside you, from start to finish.",
     "Herencias, familia, inmuebles, contratos, consumo y más. Usted me cuenta lo que pasó, yo le explico lo que está en juego y conduzco el camino con usted, de principio a fin.",
   ],
   heroCta: ["Me conte o que aconteceu", "Tell me what happened", "Cuénteme lo que pasó"],
-  situationsTitle: ["O que está acontecendo com você?", "What is happening to you?", "¿Qué le está pasando?"],
+  situationsTitle: ["O que está acontecendo com você?", "What are you going through?", "¿Qué le está pasando?"],
   situationsLead: [
     "Escolha a situação mais próxima da sua. Mostro o que costuma estar em jogo, como eu conduzo e o que é útil trazer para a primeira conversa.",
-    "Choose the situation closest to yours. I show what is usually at stake, how I handle it and what is useful to bring to our first conversation.",
+    "Choose the situation closest to yours. I'll show you what is usually at stake, how I handle it and what is helpful to bring to our first conversation.",
     "Elija la situación más parecida a la suya. Le muestro lo que suele estar en juego, cómo lo conduzco y qué conviene traer a la primera conversación.",
   ],
   workTitle: ["Como eu trabalho", "How I work", "Cómo trabajo"],
@@ -61,9 +61,9 @@ export const t = {
       ["Conduzo até o fim", "Você sabe sempre em que ponto está e com quem falar: comigo."],
     ],
     [
-      ["I listen calmly", "You tell the story your own way, without rush and without needing the right legal terms."],
+      ["I listen calmly", "You tell the story your own way, at your own pace, without needing to know the right legal terms."],
       ["I map what is at stake", "Rights, deadlines, risks and possible paths, explained in plain language."],
-      ["We decide together", "You choose the path knowing what each one involves. What we agree is put in writing before we start."],
+      ["We decide together", "You choose the path knowing what each one involves. Our agreement is put in writing before we start."],
       ["I see it through", "You always know where things stand and who to talk to: me."],
     ],
     [
@@ -75,7 +75,7 @@ export const t = {
   ],
   supportTitle: [
     "Uma pessoa responde por tudo. Com o apoio que o caso pedir.",
-    "One person answers for everything. With the support the case requires.",
+    "One person answers for it all. With whatever support the case calls for.",
     "Una sola persona responde por todo. Con el apoyo que el caso requiera.",
   ],
   supportLead: [
@@ -111,7 +111,7 @@ export const t = {
   ],
   orbitYou: ["você", "you", "usted"],
   orbitMe: ["advogado", "lawyer", "abogado"],
-  meTitle: ["Sou Rodney Rinaldi, advogado.", "I am Rodney Rinaldi, a lawyer.", "Soy Rodney Rinaldi, abogado."],
+  meTitle: ["Sou Rodney Rinaldi, advogado.", "I'm Rodney Rinaldi, attorney at law.", "Soy Rodney Rinaldi, abogado."],
   meLead: [
     "Explico antes de decidir. Transformo problemas grandes em passos simples, e só sigo adiante quando você entendeu e concordou.",
     "I explain before we decide. I turn big problems into simple steps, and I only move forward once you have understood and agreed.",
@@ -122,8 +122,8 @@ export const t = {
     "In-person meetings by appointment in Higienópolis, São Paulo, or fully online.",
     "Atención presencial con cita previa en Higienópolis, São Paulo, o 100% digital.",
   ],
-  meButton: ["Conheça minha trajetória", "See my background", "Conozca mi trayectoria"],
-  readingsTitle: ["Leituras para entender antes de decidir", "Readings to understand before deciding", "Lecturas para entender antes de decidir"],
+  meButton: ["Conheça minha trajetória", "Learn about my background", "Conozca mi trayectoria"],
+  readingsTitle: ["Leituras para entender antes de decidir", "Readings to help you understand before you decide", "Lecturas para entender antes de decidir"],
   readingsLead: [
     "Textos curtos sobre as dúvidas mais comuns. Abrem aqui mesmo, sem tirar você do lugar.",
     "Short texts on the most common questions. They open right here, without taking you away from the page.",
@@ -131,34 +131,34 @@ export const t = {
   ],
   helpLead: [
     "Se quiser conversar sobre o seu caso, escolha o canal mais fácil para você. Quem responde sou eu.",
-    "If you would like to talk about your case, choose the easiest channel for you. I answer personally.",
+    "If you would like to talk about your case, choose whichever channel is easiest for you. I'll be the one who answers.",
     "Si quiere hablar sobre su caso, elija el canal más cómodo para usted. Respondo yo mismo.",
   ],
   leaveMessage: ["Prefiro deixar uma mensagem", "I'd rather leave a message", "Prefiero dejar un mensaje"],
 
   // ---------- contact ----------
   waTitle: ["Conversar pelo WhatsApp", "Chat on WhatsApp", "Hablar por WhatsApp"],
-  waSub: ["Abre o WhatsApp com uma mensagem pronta", "Opens WhatsApp with a ready message", "Abre WhatsApp con un mensaje listo"],
+  waSub: ["Abre o WhatsApp com uma mensagem pronta", "Opens WhatsApp with a message ready to send", "Abre WhatsApp con un mensaje listo"],
   waMessage: [
     "Olá, Rodney. Vim pelo seu site e gostaria de conversar sobre uma situação.",
-    "Hello, Rodney. I found your website and would like to talk about a situation.",
+    "Hello, Rodney. I came across your website and would like to talk about a situation.",
     "Hola, Rodney. Llegué por su sitio web y me gustaría hablar sobre una situación.",
   ],
-  mailTitle: ["Enviar um e-mail", "Send an e-mail", "Enviar un correo"],
-  mailLabel: ["E-mail", "E-mail", "Correo"],
+  mailTitle: ["Enviar um e-mail", "Send an email", "Enviar un correo"],
+  mailLabel: ["E-mail", "Email", "Correo"],
   callTitle: ["Ligar", "Call", "Llamar"],
   callSub: ["Em horário comercial", "During business hours", "En horario comercial"],
   orMessage: ["ou deixe uma mensagem", "or leave a message", "o deje un mensaje"],
   serviceNote: ["Atendimento presencial com hora marcada, ou 100% digital", "In person by appointment, or fully online", "Presencial con cita previa, o 100% digital"],
   fName: ["Seu nome", "Your name", "Su nombre"],
-  fEmail: ["E-mail", "E-mail", "Correo electrónico"],
+  fEmail: ["E-mail", "Email", "Correo electrónico"],
   fPhone: ["Telefone ou WhatsApp", "Phone or WhatsApp", "Teléfono o WhatsApp"],
   fMessage: ["Sua mensagem", "Your message", "Su mensaje"],
-  fPlaceholder: ["Conte do seu jeito, em poucas linhas.", "Tell it your way, in a few lines.", "Cuéntelo a su manera, en pocas líneas."],
+  fPlaceholder: ["Conte do seu jeito, em poucas linhas.", "In your own words, in just a few lines.", "Cuéntelo a su manera, en pocas líneas."],
   fNoDocs: ["Não precisa mandar documentos agora.", "No need to send documents now.", "No hace falta enviar documentos ahora."],
   fConsent: [
     "Concordo que estes dados sejam usados só para responder a esta mensagem, como explica a política de privacidade.",
-    "I agree that this information is used only to reply to this message, as explained in the privacy policy.",
+    "I agree that this information may be used only to reply to this message, as explained in the privacy policy.",
     "Acepto que estos datos se usen solo para responder a este mensaje, como explica la política de privacidad.",
   ],
   fSeePolicy: ["Ver a política", "See the policy", "Ver la política"],
@@ -168,26 +168,26 @@ export const t = {
   fSentTitle: ["Mensagem recebida.", "Message received.", "Mensaje recibido."],
   fSentText: [
     "Obrigado por escrever. Eu leio pessoalmente e respondo pelo canal que você indicou.",
-    "Thank you for writing. I read it personally and will reply through the channel you indicated.",
+    "Thank you for writing. I read it personally and will reply through the channel you chose.",
     "Gracias por escribir. Lo leo personalmente y respondo por el canal que usted indicó.",
   ],
   fFailed: [
     "Não consegui enviar sua mensagem pelo site. Toque em OK para enviá-la pelo seu e-mail, com o texto já escrito.",
-    "I could not send your message through the site. Tap OK to send it from your e-mail, with the text already written.",
+    "I could not send your message through the site. Tap OK to send it from your own email, with the text already filled in.",
     "No pude enviar su mensaje por el sitio. Toque OK para enviarlo desde su correo, con el texto ya escrito.",
   ],
   fOk: ["OK", "OK", "OK"],
   fMailSubject: ["Mensagem pelo site rodneyrinaldi.adv.br", "Message through rodneyrinaldi.adv.br", "Mensaje por el sitio rodneyrinaldi.adv.br"],
-  errName: ["Escreva o seu nome.", "Please write your name.", "Escriba su nombre."],
-  errEmail: ["Confira o e-mail; parece faltar alguma coisa.", "Please check the e-mail; something seems to be missing.", "Revise el correo; parece faltar algo."],
-  errPhone: ["Escreva o telefone com DDD.", "Please write the phone number with the area code.", "Escriba el teléfono con el código de área."],
+  errName: ["Escreva o seu nome.", "Please enter your name.", "Escriba su nombre."],
+  errEmail: ["Confira o e-mail; parece faltar alguma coisa.", "Please check your email address; something seems to be missing.", "Revise el correo; parece faltar algo."],
+  errPhone: ["Escreva o telefone com DDD.", "Please enter your phone number with the area code.", "Escriba el teléfono con el código de área."],
   errShort: ["Conte um pouco mais, com as suas palavras.", "Tell me a little more, in your own words.", "Cuénteme un poco más, con sus palabras."],
   errLong: [
     "A mensagem passou de 3.000 caracteres. Pode resumir um pouco?",
     "The message is over 3,000 characters. Could you shorten it a little?",
     "El mensaje supera los 3.000 caracteres. ¿Puede resumirlo un poco?",
   ],
-  errConsent: ["Para eu responder, preciso da sua concordância.", "I need your agreement to reply.", "Para responder, necesito su conformidad."],
+  errConsent: ["Para eu responder, preciso da sua concordância.", "I need your consent in order to reply.", "Para responder, necesito su conformidad."],
 
   // Questionnaire fold on the B2B product pages (D-055): fixed texts, in the form's language
   formEyebrow: ["Formulário", "Form", "Formulario"],
@@ -197,7 +197,7 @@ export const t = {
   formSelectPlaceholder: ["Selecione", "Select", "Seleccione"],
   formConsent: [
     "Concordo que estas respostas sejam enviadas ao escritório Rodney Rinaldi para atender a este formulário. O site não guarda nada: as respostas seguem só no comprovante em PDF e na cópia de controle por e-mail.",
-    "I agree that these answers are sent to the office of Rodney Rinaldi to handle this form. The site keeps nothing: the answers go only into the PDF receipt and the control copy by e-mail.",
+    "I agree that these answers may be sent to Rodney Rinaldi's office to process this form. The site stores nothing: the answers exist only in the PDF receipt and in the record copy sent by email.",
     "Acepto que estas respuestas se envíen al despacho de Rodney Rinaldi para atender este formulario. El sitio no guarda nada: las respuestas van solo en el comprobante en PDF y en la copia de control por correo.",
   ],
   formSubmit: ["Enviar e baixar o comprovante", "Send and download the receipt", "Enviar y descargar el comprobante"],
@@ -205,7 +205,7 @@ export const t = {
   formFixErrors: ["Confira os campos marcados.", "Please check the marked fields.", "Revise los campos marcados."],
   formFailed: [
     "Não consegui enviar suas respostas pelo site, e por isso nenhum comprovante foi gerado. Toque em OK para enviá-las pelo seu e-mail, já escritas.",
-    "I could not send your answers through the site, so no receipt was made. Tap OK to send them from your e-mail, already written.",
+    "I could not send your answers through the site, so no receipt was created. Tap OK to send them from your own email, already filled in.",
     "No pude enviar sus respuestas por el sitio, por eso no se generó ningún comprobante. Toque OK para enviarlas desde su correo, ya escritas.",
   ],
   formSentTitle: ["Formulário enviado.", "Form sent.", "Formulario enviado."],
@@ -222,8 +222,8 @@ export const t = {
   formErrNumberRange: ["Digite um número entre", "Please type a number between", "Escriba un número entre"],
   formAnd: ["e", "and", "y"],
   formErrDate: ["Escolha uma data válida.", "Please choose a valid date.", "Elija una fecha válida."],
-  formErrConsent: ["Para enviar, preciso da sua concordância.", "I need your agreement to send it.", "Para enviarlo, necesito su conformidad."],
-  pdfFilledAt: ["Preenchido em", "Filled in on", "Completado el"],
+  formErrConsent: ["Para enviar, preciso da sua concordância.", "I need your consent in order to send it.", "Para enviarlo, necesito su conformidad."],
+  pdfFilledAt: ["Preenchido em", "Completed on", "Completado el"],
   pdfTimeZone: ["horário de Brasília", "Brasília time", "hora de Brasilia"],
   pdfNoAnswer: ["Sem resposta", "No answer", "Sin respuesta"],
   pdfPage: ["Página", "Page", "Página"],
@@ -234,7 +234,7 @@ export const t = {
   errorPageHeading: ["Não consegui enviar a sua mensagem.", "I could not send your message.", "No pude enviar su mensaje."],
   errorPageText: [
     "Pode ter faltado algum campo, ou o envio falhou por um instante. Você pode tentar de novo, ou me chamar direto pelo WhatsApp ou por e-mail.",
-    "A field may have been missing, or sending failed for a moment. You can try again, or reach me directly on WhatsApp or by e-mail.",
+    "A field may have been left blank, or the sending failed momentarily. You can try again, or reach me directly on WhatsApp or by email.",
     "Puede haber faltado algún campo, o el envío falló por un momento. Puede intentarlo de nuevo, o escribirme directamente por WhatsApp o correo.",
   ],
   tryAgain: ["Tentar de novo", "Try again", "Intentar de nuevo"],
@@ -243,7 +243,7 @@ export const t = {
   // ---------- footer ----------
   footerAbout: [
     "Atuação cível em sucessões, família, imóveis, contratos e consumo; também nas áreas criminal, trabalhista e previdenciária.",
-    "Civil practice in inheritance, family, real estate, contracts and consumer law; also criminal, labor and social security matters.",
+    "Civil practice in inheritance, family, real estate, contract and consumer law; also criminal, labor and social security matters.",
     "Actuación civil en sucesiones, familia, inmuebles, contratos y consumo; también en materia penal, laboral y previsional.",
   ],
   footerContact: ["Contato", "Contact", "Contacto"],
@@ -272,7 +272,7 @@ export const t = {
   ],
   atStake: ["O que costuma estar em jogo", "What is usually at stake", "Lo que suele estar en juego"],
   howIHandle: ["Como eu conduzo", "How I handle it", "Cómo lo conduzco"],
-  bring: ["Para a primeira conversa", "For our first conversation", "Para la primera conversación"],
+  bring: ["Para a primeira conversa", "What to bring to our first conversation", "Para la primera conversación"],
   talkAboutThis: ["Conversar sobre isso", "Talk about this", "Hablar sobre esto"],
   herdeiGuide: ["Guia completo no herdei.adv.br", "Full guide at herdei.adv.br (in Portuguese)", "Guía completa en herdei.adv.br (en portugués)"],
   readingsPick: ["Textos curtos para entender antes de decidir.", "Short texts to understand before deciding.", "Textos breves para entender antes de decidir."],
@@ -281,7 +281,7 @@ export const t = {
     "Short texts on the most common questions: consumer issues, work, arrests, the internet, traffic, animals, leases, family and planning.",
     "Textos breves sobre las dudas más comunes: consumo, trabajo, detención en flagrante, internet, tránsito, animales, alquileres, familia y planificación.",
   ],
-  relatedReadings: ["Leituras para entender melhor", "Readings to understand it better", "Lecturas para entender mejor"],
+  relatedReadings: ["Leituras para entender melhor", "Further reading", "Lecturas para entender mejor"],
   seeSituation: ["Ver a situação", "See the situation", "Ver la situación"],
   askAboutThis: ["Tenho uma dúvida sobre isso", "I have a question about this", "Tengo una duda sobre esto"],
   allReadings: ["Ver todas as leituras", "See all readings", "Ver todas las lecturas"],
@@ -294,7 +294,7 @@ export const t = {
   advTitle: ["Assessoria para quem trabalha", "Legal advisory for working people", "Asesoría para quien trabaja"],
   advLead: [
     "Para profissionais e pequenos negócios, individual ou em grupo. Em vez de esperar o problema, cuidamos juntos dos contratos, das dúvidas do dia a dia e das reclamações, antes que virem processo.",
-    "For professionals and small businesses, individually or as a group. Instead of waiting for the problem, we take care of contracts, everyday questions and complaints together, before they turn into lawsuits.",
+    "For professionals and small businesses, individually or as a group. Instead of waiting for problems to arise, we handle contracts, everyday questions and complaints together, before they turn into lawsuits.",
     "Para profesionales y pequeños negocios, de forma individual o en grupo. En lugar de esperar el problema, cuidamos juntos los contratos, las dudas del día a día y los reclamos, antes de que se conviertan en un proceso.",
   ],
   advDescription: [
@@ -302,16 +302,16 @@ export const t = {
     "Monthly legal advisory for professionals and small businesses, individually or as a group: delivery riders, shopkeepers, employers, digital and health professionals, caregivers and service providers.",
     "Asesoría jurídica mensual para profesionales y pequeños negocios, individual o en grupo: repartidores, comerciantes, empleadores, profesionales digitales y de la salud, cuidadores y prestadores de servicios.",
   ],
-  advIndividual: ["Individual", "Individually", "Individual"],
+  advIndividual: ["Individual", "Individual", "Individual"],
   advIndividualText: [
     "Para uma pessoa ou uma empresa. O combinado é montado conforme a sua rotina.",
     "For one person or one business. The arrangement is built around your routine.",
     "Para una persona o una empresa. El acuerdo se arma según su rutina.",
   ],
-  advGroup: ["Em grupo", "As a group", "En grupo"],
+  advGroup: ["Em grupo", "Group", "En grupo"],
   advGroupText: [
     "Para associações, cooperativas, coletivos e clínicas. O grupo contrata e cada membro tem acesso à orientação.",
-    "For associations, cooperatives, collectives and clinics. The group signs up and each member has access to guidance.",
+    "For associations, cooperatives, collectives and clinics. The group signs up and every member gets access to guidance.",
     "Para asociaciones, cooperativas, colectivos y clínicas. El grupo contrata y cada miembro tiene acceso a la orientación.",
   ],
   advGroupRule: [
@@ -321,7 +321,7 @@ export const t = {
   ],
   advMonthly: [
     "A assessoria é mensal, e o combinado de cada caso é definido numa primeira conversa.",
-    "The advisory is monthly, and the arrangement for each case is set in a first conversation.",
+    "The advisory is monthly, and the terms for each case are set in a first conversation.",
     "La asesoría es mensual, y el acuerdo de cada caso se define en una primera conversación.",
   ],
   advProfiles: ["Para quem é", "Who it is for", "Para quién es"],
@@ -348,7 +348,7 @@ export const t = {
   ],
   advRisks: ["Os riscos do dia a dia", "Everyday risks", "Los riesgos del día a día"],
   advCovers: ["O que a assessoria cobre", "What the advisory covers", "Lo que cubre la asesoría"],
-  advCta: ["Conhecer a assessoria", "About the advisory", "Conocer la asesoría"],
+  advCta: ["Conhecer a assessoria", "Learn about the advisory", "Conocer la asesoría"],
   advTalk: ["Conversar sobre a assessoria", "Talk about the advisory", "Hablar sobre la asesoría"],
 
   // ---------- B2B, from lawyer to lawyer (D-044 to D-047) ----------
@@ -366,7 +366,7 @@ export const t = {
     "Herramientas y consultorías de abogado a abogado: stj-mcp, enviar.app.br, pesquisar.app.br, FeePilot, TaskPilot, consultoría en IA y en Derecho Digital.",
   ],
   b2bTools: ["Ferramentas", "Tools", "Herramientas"],
-  b2bToolsText: ["Produtos para o dia a dia do escritório.", "Products for the daily work of a practice.", "Productos para el día a día del despacho."],
+  b2bToolsText: ["Produtos para o dia a dia do escritório.", "Products for the day-to-day work of a law practice.", "Productos para el día a día del despacho."],
   b2bConsulting: ["Consultorias", "Consulting", "Consultorías"],
   b2bConsultingText: [
     "Trabalhos pontuais, com começo, meio e fim. Diferentes da assessoria mensal.",
@@ -378,7 +378,7 @@ export const t = {
   b2bTalk: ["Conversar sobre o B2B", "Talk about B2B", "Hablar sobre B2B"],
   b2bBack: ["Voltar ao B2B", "Back to B2B", "Volver a B2B"],
   b2bToolLabel: ["Ferramenta para advogados", "A tool for lawyers", "Herramienta para abogados"],
-  soonEyebrow: ["B2B · Novidades", "B2B · What is next", "B2B · Novedades"],
+  soonEyebrow: ["B2B · Novidades", "B2B · What's next", "B2B · Novedades"],
   soonTitle: ["Em breve", "Coming soon", "Próximamente"],
   soonLead: [
     "Ferramentas e consultorias para advogados, escritórios e departamentos jurídicos que estão a caminho. Cada uma vai ganhar a sua página própria.",
@@ -387,10 +387,10 @@ export const t = {
   ],
   soonDescription: [
     "As próximas ferramentas e consultorias de advogado para advogado.",
-    "The next tools and consulting work, from lawyer to lawyer.",
+    "Upcoming tools and consulting services, from lawyer to lawyer.",
     "Las próximas herramientas y consultorías de abogado a abogado.",
   ],
-  soonCta: ["Quero saber quando sair", "Let me know when it is out", "Quiero saber cuándo sale"],
+  soonCta: ["Quero saber quando sair", "Let me know when it launches", "Quiero saber cuándo sale"],
   soonAvailable: ["Já disponível", "Already available", "Ya disponible"],
 
   // ---------- division simulator (D-028) ----------
@@ -412,7 +412,7 @@ export const t = {
   simRegimeUniversal: ["Comunhão universal", "Universal community", "Comunión universal"],
   simRegimeConvencional: ["Separação total, escolhida pelo casal", "Full separation, chosen by the couple", "Separación total, elegida por la pareja"],
   simRegimeObrigatoria: ["Separação obrigatória, imposta pela lei", "Mandatory separation, imposed by law", "Separación obligatoria, impuesta por la ley"],
-  simRegimeNaosei: ["Não sei", "I do not know", "No lo sé"],
+  simRegimeNaosei: ["Não sei", "I don't know", "No lo sé"],
   simRegimeHint: [
     "Vale para casamento e união estável. Sem pacto antenupcial ou contrato escrito, o regime é a comunhão parcial.",
     "Applies to marriage and stable unions. Without a prenuptial agreement or a written contract, the regime is partial community.",
@@ -440,15 +440,15 @@ export const t = {
     "Taken on during the union for the family, such as loans and financing.",
     "Contraídas durante la unión en beneficio de la familia, como préstamos y financiaciones.",
   ],
-  simHow: ["Como ficaria", "How it would be", "Cómo quedaría"],
+  simHow: ["Como ficaria", "How it would work out", "Cómo quedaría"],
   simWhy: ["Por quê", "Why", "Por qué"],
   simYou: ["Você", "You", "Usted"],
   simOtherParty: ["A outra parte", "The other party", "La otra parte"],
-  simHalf: ["Meação, metade do que se divide", "Half of what is divided", "Mitad de lo que se divide"],
+  simHalf: ["Meação, metade do que se divide", "Marital share: half of what is divided", "Mitad de lo que se divide"],
   simOwn: ["Bens próprios", "Own assets", "Bienes propios"],
   simReasonParcialShared: [
     "Na comunhão parcial, o que foi comprado durante a união se divide ao meio, não importa em nome de quem está (CC art. 1.658).",
-    "Under partial community, what was acquired during the union is split in half, whoever's name it is in (Civil Code art. 1,658).",
+    "Under partial community, what was acquired during the union is split in half, regardless of whose name it is in (Civil Code art. 1,658).",
     "En la comunión parcial, lo adquirido durante la unión se divide por la mitad, sin importar a nombre de quién esté (CC art. 1.658).",
   ],
   simReasonParcialOwn: [
@@ -463,7 +463,7 @@ export const t = {
   ],
   simReasonUniversal: [
     "Na comunhão universal, quase tudo se divide ao meio, inclusive os bens de antes do casamento e os herdados, salvo as exceções da lei (CC art. 1.667 e 1.668).",
-    "Under universal community, almost everything is split in half, including assets from before the marriage and inherited ones, except for the exceptions in the law (Civil Code arts. 1,667 and 1,668).",
+    "Under universal community, almost everything is split in half, including assets from before the marriage and inherited ones, subject to the exceptions in the law (Civil Code arts. 1,667 and 1,668).",
     "En la comunión universal, casi todo se divide por la mitad, incluidos los bienes de antes del matrimonio y los heredados, salvo las excepciones de la ley (CC art. 1.667 y 1.668).",
   ],
   simReasonConvencional: [
@@ -478,7 +478,7 @@ export const t = {
   ],
   simReasonDebts: [
     "As dívidas feitas pelo casal em benefício da família são descontadas antes da divisão.",
-    "Debts taken on by the couple for the family are subtracted before dividing.",
+    "Debts taken on by the couple for the family are deducted before the division.",
     "Las deudas contraídas por la pareja en beneficio de la familia se descuentan antes de la división.",
   ],
   simEmpty: ["Informe o valor dos bens para ver a simulação.", "Enter the value of the assets to see the simulation.", "Indique el valor de los bienes para ver la simulación."],
@@ -489,7 +489,7 @@ export const t = {
   ],
   simDisclaimer: [
     "É uma simulação simplificada. Não considera pensão alimentícia, guarda dos filhos, bens com cláusula de incomunicabilidade, rendimentos de bens próprios, FGTS, previdência privada, empresas, dívidas de um só dos dois nem acordos entre o casal. Cada caso tem detalhes que mudam a conta.",
-    "This is a simplified simulation. It does not consider child or spousal support, custody, assets with a non-communicability clause, income from own assets, FGTS, private pensions, companies, debts of only one of the two or agreements between the couple. Each case has details that change the outcome.",
+    "This is a simplified simulation. It does not consider child or spousal support, custody, assets with a non-communicability clause, income from own assets, FGTS, private pensions, companies, debts of only one spouse or agreements between the couple. Each case has details that change the outcome.",
     "Es una simulación simplificada. No considera la pensión alimenticia, la custodia de los hijos, los bienes con cláusula de incomunicabilidad, los rendimientos de bienes propios, el FGTS, la previsión privada, las empresas, las deudas de uno solo de los dos ni los acuerdos de la pareja. Cada caso tiene detalles que cambian el resultado.",
   ],
   simCta: ["Entender o meu caso", "Understand my case", "Entender mi caso"],
@@ -498,12 +498,12 @@ export const t = {
   // ---------- about ----------
   aboutDescription: [
     "Rodney Rinaldi, advogado, OAB/SP 417.198: atuação, formação e como funciona o atendimento.",
-    "Rodney Rinaldi, attorney at law, OAB/SP 417.198: practice areas, education and how it works.",
+    "Rodney Rinaldi, attorney at law, OAB/SP 417.198: practice areas, education and how consultations work.",
     "Rodney Rinaldi, abogado, OAB/SP 417.198: áreas de actuación, formación y cómo funciona la atención.",
   ],
   aboutIntro: [
     "Sou advogado e atuo principalmente na área cível. Acredito que ninguém deveria sair de uma conversa com um advogado sabendo menos do que entrou. Por isso explico antes de decidir e transformo problemas grandes em passos simples.",
-    "I am a lawyer and work mainly in civil law. I believe no one should leave a conversation with a lawyer knowing less than when they came in. That is why I explain before we decide and turn big problems into simple steps.",
+    "I'm a lawyer working mainly in civil law. I believe no one should leave a conversation with a lawyer knowing less than when they came in. That is why I explain before we decide and turn big problems into simple steps.",
     "Soy abogado y actúo principalmente en el área civil. Creo que nadie debería salir de una conversación con un abogado sabiendo menos que al entrar. Por eso explico antes de decidir y convierto problemas grandes en pasos sencillos.",
   ],
   aboutDraft: ["Apresentação em rascunho, a ser escrita pelo autor.", "Draft introduction, to be written by the author.", "Presentación en borrador, a escribir por el autor."],
@@ -525,7 +525,7 @@ export const t = {
       ["Contracts", "review, collection and termination"],
       ["Consumer", "banks, health plans and companies"],
       ["Planning", "wills and organizing your assets"],
-      ["Also", "criminal, labor and social security matters"],
+      ["I also handle", "criminal, labor and social security matters"],
     ],
     [
       ["Sucesiones", "inventarios, particiones y conflictos entre herederos"],
@@ -561,7 +561,7 @@ export const t = {
       ["Posgrado en Gestión de Proyectos y Portafolios", "Universidade Anhembi Morumbi, 2017 a 2018"],
     ],
   ],
-  howItWorks: ["Como funciona o atendimento", "How it works", "Cómo funciona la atención"],
+  howItWorks: ["Como funciona o atendimento", "How consultations work", "Cómo funciona la atención"],
   howSteps: [
     [
       "Você entra em contato pelo WhatsApp, por e-mail ou pelo formulário.",
@@ -570,10 +570,10 @@ export const t = {
       "Se seguirmos juntos, o combinado fica por escrito antes de começar.",
     ],
     [
-      "You get in touch by WhatsApp, e-mail or the form.",
+      "You get in touch by WhatsApp, email or the form.",
       "We talk so I can understand your situation.",
       "I explain the possible paths and what each one involves.",
-      "If we move forward together, what we agree is put in writing before we start.",
+      "If we move forward together, our agreement is put in writing before we start.",
     ],
     [
       "Usted se pone en contacto por WhatsApp, correo o el formulario.",
@@ -584,7 +584,7 @@ export const t = {
   ],
   helpDescription: [
     "WhatsApp, e-mail, telefone ou uma mensagem pelo site. Atendimento presencial em Higienópolis, São Paulo, ou 100% digital.",
-    "WhatsApp, e-mail, phone or a message through the site. In person in Higienópolis, São Paulo, or fully online.",
+    "WhatsApp, email, phone or a message through the site. In-person meetings in Higienópolis, São Paulo, or fully online.",
     "WhatsApp, correo, teléfono o un mensaje por el sitio. Presencial en Higienópolis, São Paulo, o 100% digital.",
   ],
 
@@ -606,14 +606,14 @@ export const t = {
       ["Sigilo profissional", "O que você conta sobre o seu caso é tratado com o sigilo exigido pelo Código de Ética e Disciplina da OAB."],
     ],
     [
-      ["Who looks after the data", "Rodney Rinaldi, attorney at law, OAB/SP 417.198. For any privacy matter, write to"],
-      ["What is collected", "In the contact form, only what you write (name, e-mail, phone and message), when you send it. We use no cookies, trackers, ads or third-party analytics. Your theme choice is saved only in your browser."],
-      ["Visit count", "The site counts visits without identifying anyone: it keeps only the address of the page opened, the date, whether the device is a phone or a computer and the site you came from. We do not store your IP address or use cookies. The count is kept in a database contracted by the office and serves only to know which pages are most useful."],
+      ["Who is responsible for your data", "Rodney Rinaldi, attorney at law, OAB/SP 417.198. For any privacy matter, write to"],
+      ["What is collected", "In the contact form, only what you write (name, email, phone and message), when you send it. We use no cookies, trackers, ads or third-party analytics. Your theme choice is saved only in your browser."],
+      ["Visit count", "The site counts visits without identifying anyone: it keeps only the address of the page opened, the date, whether the device is a phone or a computer and the site you came from. We do not store your IP address or use cookies. The count is kept in a database contracted by the office and is used only to see which pages are most useful."],
       ["What the message is used for", "Only to reply to you and, if you wish, to arrange a meeting. The legal basis is your consent, given by ticking the agreement box."],
-      ["Where the message goes", "The site does not store the message. It is sent once, by e-mail, to the office's professional inbox. For that, the site uses an e-mail delivery service and the hosting company, which only carry the message."],
+      ["Where the message goes", "The site does not store the message. It is sent once, by email, to the office's professional inbox. For that, the site uses an email delivery service and the hosting company, which only carry the message."],
       ["Sharing", "Your data is not sold or shared with anyone, except where required by law or court order."],
-      ["Your rights", "You may ask at any time to know what data of yours exists, to correct it or to delete it. If you feel something was not respected, you may contact Brazil's data protection authority (ANPD)."],
-      ["Professional secrecy", "What you tell me about your case is kept under the secrecy required by the Brazilian Bar's Code of Ethics."],
+      ["Your rights", "You may ask at any time to find out what data about you exists, and to have it corrected or deleted. If you feel something was not respected, you may contact Brazil's data protection authority (ANPD)."],
+      ["Attorney-client confidentiality", "What you tell me about your case is kept confidential, as required by the Brazilian Bar's Code of Ethics."],
     ],
     [
       ["Quién cuida los datos", "Rodney Rinaldi, abogado, OAB/SP 417.198. Para cualquier asunto de privacidad, escriba a"],
@@ -634,7 +634,7 @@ export const t = {
   notFoundStart: ["Ou comece por aqui", "Or start here", "O empiece por aquí"],
   notFoundText: [
     "O endereço pode ter mudado. Comece pelo início, ou me escreva contando o que procurava.",
-    "The address may have changed. Start from the home page, or write to me about what you were looking for.",
+    "The address may have changed. Start from the home page, or write and tell me what you were looking for.",
     "La dirección puede haber cambiado. Empiece por el inicio, o escríbame contando lo que buscaba.",
   ],
 } as const satisfies Record<string, Tr<unknown>>;

@@ -153,7 +153,7 @@ export const products: Product[] = [
         {
           label: "A tool for lawyers",
           title: "Brazilian STJ case law inside your conversation with Claude",
-          lead: "stj-mcp installs a database of rulings and headnotes of the Superior Court of Justice (STJ) on your computer and hands it to the Claude you already use. You ask in plain language and get precedents with a ready citation, without leaving the conversation.",
+          lead: "stj-mcp installs a database of rulings and headnotes of the Superior Court of Justice (STJ) on your computer and makes it available to the Claude you already use. You ask in plain language and get precedents with the citation ready to use, without leaving the conversation.",
           cta: "I want to use stj-mcp",
           howCta: "How it works",
           example: {
@@ -161,7 +161,7 @@ export const products: Product[] = [
             you: "You",
             question: "Search the STJ database for rulings on moral damages for flight delays.",
             who: "Claude, with stj-mcp",
-            answer: "I found this precedent of the Fourth Panel on reviewing the amount awarded for a domestic flight delay:",
+            answer: "I found this precedent from the Fourth Panel on reviewing the amount awarded for a domestic flight delay:",
             citation: "AgInt no AREsp 2280550 · Quarta Turma · Rel. Raul Araújo · 12/06/2023",
             note: "A real citation, returned by the database.",
           },
@@ -172,8 +172,8 @@ export const products: Product[] = [
           steps: {
             heading: "From download to the first question",
             items: [
-              ["Get the package", "For Windows 10 or 11. The rulings database and the search engine come inside."],
-              ["Install with two clicks", "The installer sets everything up and downloads the search model once, about 1.2 GB."],
+              ["Get the package", "For Windows 10 or 11. The rulings database and the search engine are already included."],
+              ["Install with two clicks", "The installer sets everything up and downloads the search model (about 1.2 GB) once."],
               ["Restart Claude", "stj-mcp shows up as a tool in Claude Desktop or Claude Code."],
               ["Ask", "Say \"STJ database\" or \"stj-mcp\" in your question. Claude picks the right search on its own."],
             ],
@@ -190,17 +190,17 @@ export const products: Product[] = [
           trust: {
             heading: "The search runs on your computer",
             items: [
-              ["Local, protected database", "The rulings sit in an encrypted file on your computer, opened read only. No tool changes the data."],
-              ["No cost per search", "A local model, included in the package, understands the question. Search as often as you like: the search goes through no paid service and sends nothing to the internet."],
+              ["Local, protected database", "The rulings sit in an encrypted file on your computer, opened read-only. No tool can change the data."],
+              ["No cost per search", "A local model, included in the package, understands the question. Search as often as you like: searches never go through a paid service or send anything to the internet."],
               ["The source always in view", "Every ruling comes with a ready citation, to check against the official text. Headnotes are treated as data, never as instructions to Claude."],
             ],
-            note: "Your conversation with Claude follows the rules of your account: the question and the rulings it reads go through Anthropic, like any text in the conversation. Do not put confidential client data there that you would not put into Claude anyway.",
+            note: "Your conversation with Claude follows the rules of your account: the question and the rulings it reads go through Anthropic, like any text in the conversation. Don't include confidential client data you wouldn't otherwise put into Claude.",
           },
           access: {
-            heading: "Validate it for free, with no usage limits",
-            lead: "The free version is there for you to try stj-mcp in your own work, calmly and with no commitment. That is why the database it comes with is a sample. The operational databases, for the daily work of a practice, are arranged directly with me.",
+            heading: "Try it for free, with no usage limits",
+            lead: "The free version is there for you to try stj-mcp in your own work, at your own pace and with no commitment. That is why the database it comes with is a sample. The operational databases, for a practice's day-to-day work, are arranged directly with me.",
             items: [
-              ["Free version", "Free download, for validation. Unlimited searches, with every tool. The database covers decisions from June 10 to 15 of each year: a sample large enough to see how the search works on your topics."],
+              ["Free version", "Free download, for evaluation. Unlimited searches, with every tool. The database covers decisions from June 10 to 15 of each year: a sample large enough to see how the search works on your topics."],
               ["Operational databases", "The coverage your work requires, negotiated directly with the lawyer or the firm. The program and the way of searching are the same; the database changes."],
             ],
             cta: "Talk about an operational database",
@@ -217,11 +217,11 @@ export const products: Product[] = [
             heading: "Frequently asked questions",
             items: [
               ["Do I need to install Ollama?", "No. It comes inside the package and does not interfere with an Ollama you may already have."],
-              ["Do I need to keep anything open?", "No. Claude starts stj-mcp when it opens and stops it when it closes. The database turns on when it is used."],
+              ["Do I need to keep anything open?", "No. Claude starts stj-mcp when it opens and stops it when it closes. The database starts up when it is needed."],
               ["Does the free version limit the number of searches?", "No. Search as often as you like. What sets it apart from the operational databases is the coverage of rulings."],
               ["How do I get an operational database?", "By talking to me. The database is arranged directly with the lawyer or the firm, according to the coverage the work requires."],
               ["How much memory does it use?", "About 15 MB with the database off and about 1.2 GB while it is on."],
-              ["Does it need internet?", "Only to download the model during installation and, of course, to talk to Claude. The search itself is local."],
+              ["Does it need an internet connection?", "Only to download the model during installation and, of course, to talk to Claude. The search itself is local."],
               ["How do I uninstall it?", "With the package's uninstaller, which removes the program, the database and the entry in Claude."],
             ],
           },
@@ -341,7 +341,7 @@ export const products: Product[] = [
     slug: "feepilot",
     text: [
       { name: "FeePilot", short: "Honorários pela tabela da OAB, sem planilha." },
-      { name: "FeePilot", short: "Attorney fees by the OAB fee table, without spreadsheets." },
+      { name: "FeePilot", short: "Attorney's fees based on the OAB fee schedule, no spreadsheets needed." },
       { name: "FeePilot", short: "Honorarios según la tabla de la OAB, sin planillas." },
     ],
   },
