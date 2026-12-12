@@ -1,0 +1,93 @@
+{
+  "slug": "stj-mcp-pioneers",
+  "title": "stj-mcp: pesquisa com advogados pioneiros",
+  "description": "Obrigado por participar dos primeiros passos do stj-mcp. São perguntas rápidas sobre como você usa o Claude na advocacia. Ao final, você baixa uma cópia das suas respostas em PDF.",
+  "active": true,
+  "lang": "pt",
+  "pages": ["stj-mcp"],
+  "submitLabel": "Enviar respostas e baixar comprovante",
+  "fields": [
+    {
+      "id": "nome",
+      "type": "text",
+      "variant": "short",
+      "label": "Seu nome",
+      "placeholder": "Nome e sobrenome",
+      "required": true
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "variant": "short",
+      "format": "email",
+      "label": "Seu e-mail",
+      "description": "Para eu avisar você quando o stj-mcp estiver disponível.",
+      "placeholder": "voce@exemplo.com.br",
+      "required": true
+    },
+    {
+      "id": "tempo_claude_desktop",
+      "type": "options",
+      "selection": "single",
+      "label": "Há quanto tempo você usa o Claude Desktop?",
+      "options": ["Ainda não uso", "Menos de 3 meses", "De 3 a 6 meses", "De 6 meses a 1 ano", "Mais de 1 ano"],
+      "required": true
+    },
+    {
+      "id": "frequencia_pesquisa_julgados",
+      "type": "options",
+      "selection": "single",
+      "label": "Com que frequência você usa o Claude para pesquisar julgados?",
+      "options": ["Nunca", "Às vezes", "Frequentemente", "Sempre"],
+      "required": true
+    },
+    {
+      "id": "consumo_tokens",
+      "type": "options",
+      "selection": "single",
+      "label": "Você consome rapidamente os tokens da sua assinatura?",
+      "options": ["Sim", "Às vezes", "Não", "Não sei dizer"],
+      "required": true
+    },
+    {
+      "id": "conhece_mcp",
+      "type": "options",
+      "selection": "single",
+      "label": "Você conhece o conceito de MCP (Model Context Protocol)?",
+      "options": ["Sim, já uso", "Sim, conheço", "Já ouvi falar", "Não"],
+      "required": true
+    },
+    {
+      "id": "julgados_na_maquina",
+      "type": "options",
+      "selection": "single",
+      "label": "Você gostaria de ter todos os julgados do STJ disponíveis no seu computador, sem pesquisa na internet?",
+      "options": ["Sim", "Talvez", "Não"],
+      "required": true
+    },
+    {
+      "id": "julgados_no_claude",
+      "type": "options",
+      "selection": "single",
+      "label": "Você gostaria de ter os julgados do STJ disponíveis nas suas janelas do Claude?",
+      "options": ["Sim", "Talvez", "Não"],
+      "required": true
+    },
+    {
+      "id": "disposicao_pagar",
+      "type": "options",
+      "selection": "single",
+      "label": "Você estaria disposto a pagar por isso? Quanto, por mês?",
+      "options": ["R$ 30 por mês", "R$ 40 por mês", "R$ 50 por mês", "Não pagaria"],
+      "required": true
+    },
+    {
+      "id": "contribui_advocacia",
+      "type": "options",
+      "selection": "single",
+      "label": "Você acha que esta ferramenta contribuiria para a qualidade e a agilidade da sua advocacia?",
+      "options": ["Sim", "Talvez", "Não"],
+      "required": true
+    }
+  ]
+}

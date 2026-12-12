@@ -1,0 +1,165 @@
+/* Questionnaire fold of the B2B product pages (D-055): the site's form look (contact form), in a card.
+   The form is not part of the page's content, so the card is the page's negative (D-057): dark in the
+   light theme, light in the dark one. Inside it the site's tokens point to the card's inverted ones, and
+   the native controls (date picker, radios) take the opposite color scheme too. */
+.fold {
+  scroll-margin-top: var(--space-8);
+}
+.card {
+  --text: var(--fold-text);
+  --text-soft: var(--fold-soft);
+  --line: var(--fold-line);
+  --bg: var(--fold-field);
+  --error: var(--fold-error);
+  --label: var(--fold-label);
+  --accent-warm: var(--fold-focus);
+  --success-bg: var(--fold-success);
+  color-scheme: dark;
+  color: var(--text);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-hover-border);
+  background: var(--fold-card);
+  box-shadow: var(--fold-shadow);
+}
+:global(:root[data-mode="dark"]) .card {
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-mode="light"])) .card {
+    color-scheme: light;
+  }
+}
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.title {
+  margin: 0 0 var(--space-3);
+}
+.lead {
+  margin: 0 0 var(--space-6);
+  color: var(--text-soft);
+}
+.form {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+}
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.label {
+  display: block;
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+.optional {
+  font-weight: 400;
+  color: var(--text-soft);
+}
+.hint {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}
+.field input:not([type="radio"], [type="checkbox"]),
+.field textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.field input.short {
+  max-width: 240px;
+}
+.field input:focus,
+.field textarea:focus,
+.field:focus {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 1px;
+}
+.field input[aria-invalid],
+.field textarea[aria-invalid],
+.field[aria-invalid] .choices {
+  border-color: var(--error);
+}
+.choices {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.choice,
+.consent {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+.choice input,
+.consent input {
+  margin-top: 0.2rem;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--terracotta);
+}
+.consent {
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+.error {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--error);
+}
+.failed {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.sent {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--success-bg);
+  border: 1px solid var(--line);
+}
+.sent strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sent p {
+  margin: 0;
+  color: var(--text-soft);
+}

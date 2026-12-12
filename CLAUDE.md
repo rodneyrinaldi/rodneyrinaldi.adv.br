@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Leia antes: `docs/decisoes.md` (D-001 a D-054) e `docs/requisitos.md`. Next.js 16: as APIs diferem do que você conhece; consulte `node_modules/next/dist/docs/` (middleware se chama `proxy.ts`, `PageProps`/`LayoutProps` são globais gerados por `next typegen`).
+Leia antes: `docs/decisoes.md` (D-001 a D-057) e `docs/requisitos.md`. Next.js 16: as APIs diferem do que você conhece; consulte `node_modules/next/dist/docs/` (middleware se chama `proxy.ts`, `PageProps`/`LayoutProps` são globais gerados por `next typegen`).
 
 ## Foco do site (D-041 a D-047)
 
@@ -11,6 +11,7 @@ Este site representa a marca do advogado. Objetivo: demonstrar autoridade juríd
 - Exclusividade (D-043): cada produto tem uma só landing page oficial. Jurídica mora aqui; tecnológica mora no rodneyrinaldi.dev.br; o rodneyrinaldi.com.br só referencia. Aqui, produto tecnológico aparece no máximo como link para a landing dele no .dev.br, nunca com página própria.
 - Não é portfólio de desenvolvimento: aspecto técnico só aparece quando agrega valor à solução jurídica.
 - B2B (D-044): menu "B2B", painel `/b2b` de advogado para advogado, no modelo da assessoria, com serviços e ferramentas em cartões. Cada ferramenta tem página inteira própria e única em `/b2b/<produto>` (nunca painel), com miniatura própria, aberta pelo cartão e por link direto nas redes sociais. Rascunho abre pelo link mas fica fora do cartão, do sitemap e do Google.
+- Questionários (D-055): só nas páginas de produto do B2B, abertos por `?form=<slug>`. Formulário novo é um arquivo `src/content/forms/<slug>.json` (modelo: `participacao-evento.json`, com os quatro tipos de campo); `npm test` confere o arquivo. Pergunta de pesquisa com valor fica só nesses formulários fechados, nunca no texto aberto da página.
 - Primeira versão (D-045, D-046): só a página do stj-mcp. Os cartões dos outros itens, ferramentas e serviços, levam à página "Em breve" (`/b2b/em-breve`), que apresenta as novidades. Os serviços do B2B são produtos com landing própria no futuro: trabalhos pontuais, diferentes da assessoria mensal (D-032).
 
 ## Regras

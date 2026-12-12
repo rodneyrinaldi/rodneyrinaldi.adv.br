@@ -14,6 +14,7 @@ import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
 import { ProductCard } from "../cards/Cards";
 import { BackToB2b } from "./BackToB2b";
+import { FormFold } from "./FormFold";
 import styles from "./ProductLanding.module.css";
 
 export function ProductLanding({ product, lang }: { product: Product; lang: Locale }) {
@@ -197,6 +198,10 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
           <p className={styles.independence}>{x.independence}</p>
         </div>
       </section>
+
+      {/* Questionnaire opened by a link with ?form=<slug>, at the end: the visitor answers after reading about
+          the product, just before the footer. Renders nothing otherwise (D-055, D-056). */}
+      <FormFold productId={product.id} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
     </div>

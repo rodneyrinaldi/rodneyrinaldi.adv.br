@@ -1,0 +1,68 @@
+{
+  "slug": "participacao-evento",
+  "title": "Confirmação de Participação no Evento",
+  "description": "Preencha os dados abaixo para confirmar sua presença e emitir seu comprovante de inscrição.",
+  "active": false,
+  "lang": "pt",
+  "pages": ["stj-mcp"],
+  "submitLabel": "Confirmar participação e baixar comprovante",
+  "fields": [
+    {
+      "id": "nome_completo",
+      "type": "text",
+      "variant": "short",
+      "label": "Nome completo",
+      "placeholder": "Digite seu nome completo",
+      "required": true
+    },
+    {
+      "id": "email_participante",
+      "type": "text",
+      "variant": "short",
+      "format": "email",
+      "label": "E-mail para contato",
+      "placeholder": "seuemail@exemplo.com.br",
+      "required": true
+    },
+    {
+      "id": "data_preferencial",
+      "type": "date",
+      "label": "Data de participação escolhida",
+      "required": true
+    },
+    {
+      "id": "modalidade_participacao",
+      "type": "options",
+      "selection": "single",
+      "label": "Modalidade de participação",
+      "options": ["Presencial", "Online (Transmissão ao vivo)"],
+      "required": true
+    },
+    {
+      "id": "quantidade_acompanhantes",
+      "type": "number",
+      "label": "Número de acompanhantes",
+      "placeholder": "0",
+      "min": 0,
+      "max": 5,
+      "defaultValue": 0,
+      "required": true
+    },
+    {
+      "id": "sessoes_interesse",
+      "type": "options",
+      "selection": "multiple",
+      "label": "Painéis ou atividades de interesse",
+      "options": ["Abertura e Palestra Magna", "Workshop Prático", "Mesa de Debates", "Networking de Encerramento"],
+      "required": false
+    },
+    {
+      "id": "observacoes_acessibilidade",
+      "type": "text",
+      "variant": "long",
+      "label": "Observações ou necessidades especiais (acessibilidade, restrição alimentar, etc.)",
+      "placeholder": "Opcional",
+      "required": false
+    }
+  ]
+}

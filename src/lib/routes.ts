@@ -164,6 +164,15 @@ export function viewOfOgName(name: string): View | null {
 }
 
 /** Usage numbers for the author (D-024): Portuguese only, not linked, not in the sitemap, not indexed. */
+/** Server addresses the browser calls: the contact form (D-015) and the questionnaires (D-055). */
+export const API = {
+  contact: "/api/contato",
+  form: (slug: string) => `/api/formularios/${encodeURIComponent(slug)}`,
+} as const;
+
+/** The link parameter that opens a questionnaire on a B2B product page: /b2b/stj-mcp?form=<slug> (D-055). */
+export const FORM_PARAM = "form";
+
 export const STATUS_PATH = "/status";
 
 /**

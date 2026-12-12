@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // No Next.js floating button ("N") on screen. Checked before every build (scripts/check-config.ts).
   devIndicators: false,
+  // The questionnaire files are read at request time by their route (D-055).
+  outputFileTracingIncludes: { "/api/formularios/*": ["./src/content/forms/**/*.json"] },
   // 404 for addresses that match no route: the root layout is under [lang] (D-025).
   experimental: { globalNotFound: true },
   async headers() {

@@ -72,6 +72,13 @@ Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.t
   produto não jurídico. **Uma só landing oficial por produto (D-043):** a jurídica mora aqui; a tecnológica,
   no rodneyrinaldi.dev.br; o rodneyrinaldi.com.br só referencia.
 - Aspecto técnico só quando agrega valor à solução jurídica. Sem preço, promessa ou depoimento.
+- **Questionários (D-055 a D-057):** dobra oculta ao fim das páginas de produto, antes do rodapé, em cartão de cores invertidas (o negativo da página), revelada só por `?form=<slug>` de um
+  formulário ativo e permitido naquela página; em qualquer outro caso a página fica como se a dobra não
+  existisse. Arquivos em `src/content/forms/<slug>.json`; campos de texto (curto ou longo, opcionalmente
+  e-mail), número, opções (uma ou várias) e data, com obrigatoriedade e descrição. Envio: um PDF gerado no
+  servidor, anexado ao e-mail de controle (`FORMS_TO`, assunto igual ao título) e devolvido idêntico para o
+  download; reenvio pelo e-mail do visitante se o envio falhar. Sem links na dobra além desse.
+  Formulário ativo: `stj-mcp-pioneers` (`/b2b/stj-mcp?form=stj-mcp-pioneers`).
 
 ## Páginas e painéis
 

@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { validateContact, type ContactErrors } from "@/lib/contact";
 import { pick, type Locale } from "@/lib/i18n";
-import { pathOf } from "@/lib/routes";
+import { API, pathOf } from "@/lib/routes";
 import { site, whatsappUrl } from "@/lib/site";
 import { t } from "@/lib/texts";
 import styles from "./Panel.module.css";
@@ -36,7 +36,7 @@ export function ContactForm({ lang }: { lang: Locale }) {
     if (Object.keys(found).length > 0) return;
     setStatus("sending");
     try {
-      const response = await fetch("/api/contato", { method: "POST", body: form, headers: { Accept: "application/json" } });
+      const response = await fetch(API.contact, { method: "POST", body: form, headers: { Accept: "application/json" } });
       const body = (await response.json()) as { ok: boolean; errors?: ContactErrors };
       if (body.ok) setStatus("sent");
       else {
@@ -68,7 +68,7 @@ export function ContactForm({ lang }: { lang: Locale }) {
     ) : null;
 
   return (
-    <form className={styles.form} action="/api/contato" method="post" onSubmit={onSubmit} noValidate>
+    <form className={styles.form} action={API.contact} method="post" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="lang" value={lang} />
       <div className={styles.two}>
         <div className={styles.field}>

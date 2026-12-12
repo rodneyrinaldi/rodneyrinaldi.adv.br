@@ -86,6 +86,20 @@
   --code-bg: light-dark(#f1f4f4, #0b1b20);
   --code-ink: light-dark(#1f5c6b, #9fd3dc);
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; /* citations: system fonts only */
+  /* Questionnaire card (D-057): the negative of the page, dark in the light theme and light in the dark
+     one, because the form is not part of the page's content. Each value is the opposite theme's, softened:
+     a deep petrol card and a warm sand one instead of the bare page colors. */
+  --fold-card: light-dark(#12303a, #fffaf3);
+  --fold-text: light-dark(#f2ede5, #1c2a30);
+  --fold-soft: light-dark(#b6c3c5, #4e5d63);
+  --fold-line: light-dark(rgba(233, 216, 196, 0.18), rgba(28, 42, 48, 0.15));
+  --fold-field: light-dark(#0c2329, #fbf6ee);
+  --fold-error: light-dark(#f0a58c, #a3412b);
+  --fold-label: light-dark(#8fa98f, #6e8c6e);
+  --fold-focus: light-dark(#d4956a, #b0683a);
+  --fold-success: light-dark(rgba(143, 169, 143, 0.22), rgba(143, 169, 143, 0.2));
+  --fold-shadow: light-dark(0 18px 48px rgba(12, 35, 41, 0.28), 0 18px 48px rgba(0, 0, 0, 0.45));
+
   /* stj-mcp stage (D-047, D-049): the site's deep petrol, the same in both themes, because the product's logos
      (recolored to the site palette: terracotta and light sand) are drawn for a dark background. */
   --stj-bg: #081c21;
