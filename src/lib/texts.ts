@@ -38,7 +38,7 @@ export const t = {
   heroLead: [
     "Herança, família, imóveis, contratos, consumo e mais. Você me conta o que aconteceu, eu explico o que está em jogo e conduzo o caminho com você, do começo ao fim.",
     "Inheritance, family, real estate, contracts, consumer issues and more. You tell me what happened, I explain what is at stake and lead the way alongside you, from start to finish.",
-    "Herencias, familia, inmuebles, contratos, consumo y más. Usted me cuenta lo que pasó, yo le explico lo que está en juego y conduzco el camino con usted, de principio a fin.",
+    "Herencias, familia, inmuebles, contratos, consumo y más. Usted me cuenta lo que pasó, yo le explico lo que está en juego y recorro el camino con usted, de principio a fin.",
   ],
   heroCta: ["Me conte o que aconteceu", "Tell me what happened", "Cuénteme lo que pasó"],
   situationsTitle: ["O que está acontecendo com você?", "What are you going through?", "¿Qué le está pasando?"],
@@ -132,13 +132,13 @@ export const t = {
   helpLead: [
     "Se quiser conversar sobre o seu caso, escolha o canal mais fácil para você. Quem responde sou eu.",
     "If you would like to talk about your case, choose whichever channel is easiest for you. I'll be the one who answers.",
-    "Si quiere hablar sobre su caso, elija el canal más cómodo para usted. Respondo yo mismo.",
+    "Si quiere hablar sobre su caso, elija el canal más cómodo para usted. Le respondo yo mismo.",
   ],
   leaveMessage: ["Prefiro deixar uma mensagem", "I'd rather leave a message", "Prefiero dejar un mensaje"],
 
   // ---------- contact ----------
   waTitle: ["Conversar pelo WhatsApp", "Chat on WhatsApp", "Hablar por WhatsApp"],
-  waSub: ["Abre o WhatsApp com uma mensagem pronta", "Opens WhatsApp with a message ready to send", "Abre WhatsApp con un mensaje listo"],
+  waSub: ["Abre o WhatsApp com uma mensagem pronta", "Opens WhatsApp with a message ready to send", "Abre WhatsApp con un mensaje ya escrito"],
   waMessage: [
     "Olá, Rodney. Vim pelo seu site e gostaria de conversar sobre uma situação.",
     "Hello, Rodney. I came across your website and would like to talk about a situation.",
@@ -179,7 +179,7 @@ export const t = {
   fOk: ["OK", "OK", "OK"],
   fMailSubject: ["Mensagem pelo site rodneyrinaldi.adv.br", "Message through rodneyrinaldi.adv.br", "Mensaje por el sitio rodneyrinaldi.adv.br"],
   errName: ["Escreva o seu nome.", "Please enter your name.", "Escriba su nombre."],
-  errEmail: ["Confira o e-mail; parece faltar alguma coisa.", "Please check your email address; something seems to be missing.", "Revise el correo; parece faltar algo."],
+  errEmail: ["Confira o e-mail; parece faltar alguma coisa.", "Please check your email address; something seems to be missing.", "Revise el correo electrónico; parece que falta algo."],
   errPhone: ["Escreva o telefone com DDD.", "Please enter your phone number with the area code.", "Escriba el teléfono con el código de área."],
   errShort: ["Conte um pouco mais, com as suas palavras.", "Tell me a little more, in your own words.", "Cuénteme un poco más, con sus palabras."],
   errLong: [
@@ -198,7 +198,7 @@ export const t = {
   formConsent: [
     "Concordo que estas respostas sejam enviadas ao escritório Rodney Rinaldi para atender a este formulário. O site não guarda nada: as respostas seguem só no comprovante em PDF e na cópia de controle por e-mail.",
     "I agree that these answers may be sent to Rodney Rinaldi's office to process this form. The site stores nothing: the answers exist only in the PDF receipt and in the record copy sent by email.",
-    "Acepto que estas respuestas se envíen al despacho de Rodney Rinaldi para atender este formulario. El sitio no guarda nada: las respuestas van solo en el comprobante en PDF y en la copia de control por correo.",
+    "Acepto que estas respuestas se envíen al despacho de Rodney Rinaldi para atender este formulario. El sitio no guarda nada: las respuestas quedan solo en el comprobante en PDF y en la copia de control enviada por correo.",
   ],
   formSubmit: ["Enviar e baixar o comprovante", "Send and download the receipt", "Enviar y descargar el comprobante"],
   formSending: ["Enviando...", "Sending...", "Enviando..."],
@@ -235,7 +235,7 @@ export const t = {
   errorPageText: [
     "Pode ter faltado algum campo, ou o envio falhou por um instante. Você pode tentar de novo, ou me chamar direto pelo WhatsApp ou por e-mail.",
     "A field may have been left blank, or the sending failed momentarily. You can try again, or reach me directly on WhatsApp or by email.",
-    "Puede haber faltado algún campo, o el envío falló por un momento. Puede intentarlo de nuevo, o escribirme directamente por WhatsApp o correo.",
+    "Puede haber faltado algún campo, o el envío falló momentáneamente. Puede intentarlo de nuevo, o escribirme directamente por WhatsApp o por correo.",
   ],
   tryAgain: ["Tentar de novo", "Try again", "Intentar de nuevo"],
   backHome: ["Voltar ao início", "Back to home", "Volver al inicio"],
@@ -268,7 +268,7 @@ export const t = {
   situationsDescription: [
     "Doze situações que a pessoa vive, do falecimento de alguém da família a um problema no trânsito, na internet ou no trabalho: o que costuma estar em jogo e como eu conduzo.",
     "Twelve situations people go through, from the death of a family member to a problem in traffic, online or at work: what is usually at stake and how I handle it.",
-    "Doce situaciones que las personas viven, del fallecimiento de un familiar a un problema de tránsito, en internet o en el trabajo: lo que suele estar en juego y cómo lo conduzco.",
+    "Doce situaciones que las personas viven, desde el fallecimiento de un familiar hasta un problema de tránsito, en internet o en el trabajo: lo que suele estar en juego y cómo lo conduzco.",
   ],
   atStake: ["O que costuma estar em jogo", "What is usually at stake", "Lo que suele estar en juego"],
   howIHandle: ["Como eu conduzo", "How I handle it", "Cómo lo conduzco"],
@@ -295,7 +295,7 @@ export const t = {
   advLead: [
     "Para profissionais e pequenos negócios, individual ou em grupo. Em vez de esperar o problema, cuidamos juntos dos contratos, das dúvidas do dia a dia e das reclamações, antes que virem processo.",
     "For professionals and small businesses, individually or as a group. Instead of waiting for problems to arise, we handle contracts, everyday questions and complaints together, before they turn into lawsuits.",
-    "Para profesionales y pequeños negocios, de forma individual o en grupo. En lugar de esperar el problema, cuidamos juntos los contratos, las dudas del día a día y los reclamos, antes de que se conviertan en un proceso.",
+    "Para profesionales y pequeños negocios, de forma individual o en grupo. En lugar de esperar a que surja el problema, cuidamos juntos de los contratos, las dudas del día a día y los reclamos, antes de que se conviertan en un proceso judicial.",
   ],
   advDescription: [
     "Assessoria jurídica mensal para profissionais e pequenos negócios, individual ou em grupo: entregadores, lojistas, empregadores, profissionais do digital e da saúde, cuidadores e prestadores de serviço.",
@@ -306,7 +306,7 @@ export const t = {
   advIndividualText: [
     "Para uma pessoa ou uma empresa. O combinado é montado conforme a sua rotina.",
     "For one person or one business. The arrangement is built around your routine.",
-    "Para una persona o una empresa. El acuerdo se arma según su rutina.",
+    "Para una persona o una empresa. El acuerdo se adapta a su rutina.",
   ],
   advGroup: ["Em grupo", "Group", "En grupo"],
   advGroupText: [
@@ -390,7 +390,7 @@ export const t = {
     "Upcoming tools and consulting services, from lawyer to lawyer.",
     "Las próximas herramientas y consultorías de abogado a abogado.",
   ],
-  soonCta: ["Quero saber quando sair", "Let me know when it launches", "Quiero saber cuándo sale"],
+  soonCta: ["Quero saber quando sair", "Let me know when it launches", "Avíseme cuando esté disponible"],
   soonAvailable: ["Já disponível", "Already available", "Ya disponible"],
 
   // ---------- division simulator (D-028) ----------
@@ -422,7 +422,7 @@ export const t = {
   simCommonHint: [
     "Imóveis, carros, investimentos e saldos, em nome de qualquer um dos dois. De imóvel financiado, conte só o que foi pago durante a união.",
     "Property, cars, investments and balances, in either name. For a financed property, count only what was paid during the union.",
-    "Inmuebles, autos, inversiones y saldos, a nombre de cualquiera de los dos. De un inmueble financiado, cuente solo lo pagado durante la unión.",
+    "Inmuebles, vehículos, inversiones y saldos, a nombre de cualquiera de los dos. De un inmueble financiado, cuente solo lo pagado durante la unión.",
   ],
   simJoint: ["Bens em nome dos dois", "Assets in both names", "Bienes a nombre de los dos"],
   simMine: ["Bens só seus", "Assets that are only yours", "Bienes solo suyos"],
@@ -444,7 +444,7 @@ export const t = {
   simWhy: ["Por quê", "Why", "Por qué"],
   simYou: ["Você", "You", "Usted"],
   simOtherParty: ["A outra parte", "The other party", "La otra parte"],
-  simHalf: ["Meação, metade do que se divide", "Marital share: half of what is divided", "Mitad de lo que se divide"],
+  simHalf: ["Meação, metade do que se divide", "Marital share: half of what is divided", "Su parte: la mitad de lo que se divide"],
   simOwn: ["Bens próprios", "Own assets", "Bienes propios"],
   simReasonParcialShared: [
     "Na comunhão parcial, o que foi comprado durante a união se divide ao meio, não importa em nome de quem está (CC art. 1.658).",
@@ -506,7 +506,7 @@ export const t = {
     "I'm a lawyer working mainly in civil law. I believe no one should leave a conversation with a lawyer knowing less than when they came in. That is why I explain before we decide and turn big problems into simple steps.",
     "Soy abogado y actúo principalmente en el área civil. Creo que nadie debería salir de una conversación con un abogado sabiendo menos que al entrar. Por eso explico antes de decidir y convierto problemas grandes en pasos sencillos.",
   ],
-  aboutDraft: ["Apresentação em rascunho, a ser escrita pelo autor.", "Draft introduction, to be written by the author.", "Presentación en borrador, a escribir por el autor."],
+  aboutDraft: ["Apresentação em rascunho, a ser escrita pelo autor.", "Draft introduction, to be written by the author.", "Presentación en borrador, pendiente de redacción por el autor."],
   practiceAreas: ["Atuação", "Practice areas", "Áreas de actuación"],
   areas: [
     [
@@ -576,7 +576,7 @@ export const t = {
       "If we move forward together, our agreement is put in writing before we start.",
     ],
     [
-      "Usted se pone en contacto por WhatsApp, correo o el formulario.",
+      "Usted se pone en contacto por WhatsApp, por correo o mediante el formulario.",
       "Conversamos para que yo entienda su situación.",
       "Le explico los caminos posibles y lo que implica cada uno.",
       "Si seguimos juntos, lo acordado queda por escrito antes de empezar.",
@@ -616,13 +616,13 @@ export const t = {
       ["Attorney-client confidentiality", "What you tell me about your case is kept confidential, as required by the Brazilian Bar's Code of Ethics."],
     ],
     [
-      ["Quién cuida los datos", "Rodney Rinaldi, abogado, OAB/SP 417.198. Para cualquier asunto de privacidad, escriba a"],
-      ["Qué se recoge", "En el formulario de contacto, solo lo que usted escribe (nombre, correo, teléfono y mensaje), cuando lo envía. No usamos cookies, rastreadores, anuncios ni herramientas de análisis de terceros. Su elección de tema se guarda solo en su navegador."],
+      ["Responsable de los datos", "Rodney Rinaldi, abogado, OAB/SP 417.198. Para cualquier asunto de privacidad, escriba a"],
+      ["Qué datos se recopilan", "En el formulario de contacto, solo lo que usted escribe (nombre, correo, teléfono y mensaje), cuando lo envía. No usamos cookies, rastreadores, anuncios ni herramientas de análisis de terceros. Su elección de tema se guarda solo en su navegador."],
       ["Conteo de visitas", "El sitio cuenta las visitas sin identificar a nadie: guarda solo la dirección de la página abierta, la fecha, si el dispositivo es un celular o una computadora y el sitio del que usted vino. No guardamos su IP ni usamos cookies. El conteo queda en una base de datos contratada por el despacho y sirve solo para saber qué páginas son más útiles."],
-      ["Para qué se usa el mensaje", "Solo para responderle y, si lo desea, acordar la atención. La base es su consentimiento, dado al marcar la casilla de conformidad."],
-      ["Dónde queda el mensaje", "El sitio no guarda el mensaje. Se envía una sola vez, por correo, a la casilla profesional del despacho. Para ese envío, el sitio usa un servicio de entrega de correos y la empresa de alojamiento, que solo transportan el mensaje."],
-      ["Compartición", "Sus datos no se venden ni se comparten con nadie, salvo obligación legal u orden judicial."],
-      ["Sus derechos", "Puede pedir en cualquier momento saber qué datos suyos existen, corregirlos o borrarlos. Si cree que algo no se respetó, puede acudir a la autoridad brasileña de protección de datos (ANPD)."],
+      ["Para qué se usa el mensaje", "Solo para responderle y, si lo desea, concertar una cita. La base legal es su consentimiento, dado al marcar la casilla de conformidad."],
+      ["Dónde queda el mensaje", "El sitio no guarda el mensaje. Se envía una sola vez, por correo, al buzón profesional del despacho. Para ese envío, el sitio usa un servicio de entrega de correos y la empresa de alojamiento, que solo transportan el mensaje."],
+      ["Cesión a terceros", "Sus datos no se venden ni se comparten con nadie, salvo obligación legal u orden judicial."],
+      ["Sus derechos", "Puede solicitar en cualquier momento saber qué datos suyos existen, y pedir que se corrijan o se eliminen. Si cree que algo no se respetó, puede acudir a la autoridad brasileña de protección de datos (ANPD)."],
       ["Secreto profesional", "Lo que usted me cuenta sobre su caso se trata con el secreto exigido por el Código de Ética de la Orden de los Abogados de Brasil."],
     ],
   ],

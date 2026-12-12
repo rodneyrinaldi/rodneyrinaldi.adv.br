@@ -67,7 +67,7 @@ export const products: Product[] = [
     text: [
       { name: "stj-mcp", short: "Julgados e ementas do STJ dentro do Claude, com a pesquisa rodando no seu computador." },
       { name: "stj-mcp", short: "STJ rulings and headnotes inside Claude, with the search running on your own computer." },
-      { name: "stj-mcp", short: "Sentencias y ementas del STJ dentro de Claude, con la búsqueda en su propia computadora." },
+      { name: "stj-mcp", short: "Sentencias y sumarios del STJ dentro de Claude, con la búsqueda en su propia computadora." },
     ],
     landing: {
       os: "Windows 10, Windows 11",
@@ -231,7 +231,7 @@ export const products: Product[] = [
         {
           label: "Herramienta para abogados",
           title: "Jurisprudencia del STJ dentro de su conversación con Claude",
-          lead: "stj-mcp instala en su computadora una base de sentencias y ementas del Superior Tribunal de Justicia de Brasil (STJ) y la entrega al Claude que usted ya usa. Usted pregunta en lenguaje natural y recibe precedentes con la cita lista, sin salir de la conversación.",
+          lead: "stj-mcp instala en su computadora una base de sentencias y sumarios del Superior Tribunal de Justicia de Brasil (STJ) y la pone a disposición del Claude que usted ya usa. Usted pregunta en lenguaje natural y recibe precedentes con la cita lista, sin salir de la conversación.",
           cta: "Quiero usar stj-mcp",
           howCta: "Cómo funciona",
           example: {
@@ -244,7 +244,7 @@ export const products: Product[] = [
             note: "Cita real, devuelta por la base.",
           },
           forWhom: {
-            heading: "Para quien investiga precedentes y ya trabaja con Claude",
+            heading: "Para quien busca precedentes y ya trabaja con Claude",
             text: "Abogados, despachos y departamentos jurídicos que usan Claude Desktop o Claude Code y necesitan encontrar, comparar y citar sentencias del STJ en medio del trabajo.",
           },
           steps: {
@@ -259,9 +259,9 @@ export const products: Product[] = [
           asks: {
             heading: "Búsqueda por significado, contraste y filtros exactos",
             items: [
-              ["¿Qué sentencias del STJ tratan la responsabilidad del banco por fraude cometido por terceros?", "Búsqueda por significado: no hace falta acertar las palabras de la ementa."],
+              ["¿Qué sentencias del STJ tratan la responsabilidad del banco por fraude cometido por terceros?", "Búsqueda por significado: no hace falta acertar las palabras del sumario."],
               ["Sobre la negativa de cobertura de un plan de salud, traiga una sentencia en que el recurso fue acogido y otra en que fue rechazado.", "Modo contraste: los dos lados del mismo tema."],
-              ["Liste las sentencias de la Tercera Sala de 2023 cuya ementa menciona planes de salud.", "Filtro exacto por sala, año, ponente, clase o pasaje."],
+              ["Liste las sentencias de la Tercera Sala de 2023 cuyo sumario menciona planes de salud.", "Filtro exacto por sala, año, ponente, clase o pasaje."],
               ["Encienda stj-mcp. Apague stj-mcp.", "Con la base apagada, el programa casi no usa memoria."],
             ],
           },
@@ -270,15 +270,15 @@ export const products: Product[] = [
             items: [
               ["Base local y protegida", "Las sentencias quedan en un archivo cifrado en su computadora, abierto solo para lectura. Ninguna herramienta altera los datos."],
               ["Búsqueda sin costo por consulta", "Un modelo local, que ya viene en el paquete, entiende la pregunta. Busque cuantas veces quiera: la búsqueda no pasa por ningún servicio pago ni envía nada a internet."],
-              ["El origen siempre a la vista", "Cada sentencia viene con la cita lista, para cotejar con el texto oficial. Las ementas se tratan como datos, nunca como instrucciones a Claude."],
+              ["El origen siempre a la vista", "Cada sentencia viene con la cita lista, para cotejar con el texto oficial. Los sumarios se tratan como datos, nunca como instrucciones a Claude."],
             ],
             note: "La conversación con Claude sigue las reglas de su cuenta: la pregunta y las sentencias que lee pasan por Anthropic, como cualquier texto de la conversación. No incluya datos confidenciales de clientes que no pondría en Claude de todos modos.",
           },
           access: {
-            heading: "Valídelo gratis, sin límite de uso",
+            heading: "Pruébelo gratis, sin límite de uso",
             lead: "La versión gratuita existe para que usted pruebe stj-mcp en su trabajo, con calma y sin compromiso. Por eso la base que la acompaña es una muestra. Las bases operativas, para el día a día del despacho, se acuerdan directamente conmigo.",
             items: [
-              ["Versión gratuita", "Descarga libre, para validación. Búsquedas sin límite de uso, con todas las herramientas. La base cubre las decisiones del 10 al 15 de junio de cada año: una muestra suficiente para ver cómo funciona la búsqueda en sus temas."],
+              ["Versión gratuita", "Descarga libre, para evaluación. Búsquedas sin límite de uso, con todas las herramientas. La base cubre las decisiones del 10 al 15 de junio de cada año: una muestra suficiente para ver cómo funciona la búsqueda en sus temas."],
               ["Bases operativas", "La cobertura que su trabajo requiere, negociada directamente con el abogado o el despacho. El programa y la forma de buscar son los mismos; cambia la base."],
             ],
             cta: "Hablar sobre una base operativa",
@@ -295,11 +295,11 @@ export const products: Product[] = [
             heading: "Preguntas frecuentes",
             items: [
               ["¿Necesito instalar Ollama?", "No. Viene incluido en el paquete y no interfiere con un Ollama que usted ya tenga."],
-              ["¿Necesito dejar algo abierto?", "No. Claude inicia stj-mcp al abrirse y lo cierra al cerrarse. La base se enciende cuando se usa."],
+              ["¿Necesito dejar algo abierto?", "No. Claude inicia stj-mcp al abrirse y lo detiene al cerrarse. La base se activa cuando se necesita."],
               ["¿La versión gratuita limita la cantidad de búsquedas?", "No. Busque cuantas veces quiera. Lo que la distingue de las bases operativas es la cobertura de sentencias."],
               ["¿Cómo obtengo una base operativa?", "Hablando conmigo. La base se acuerda directamente con el abogado o el despacho, según la cobertura que el trabajo requiere."],
               ["¿Cuánta memoria usa?", "Cerca de 15 MB con la base apagada y cerca de 1,2 GB mientras está encendida."],
-              ["¿Necesita internet?", "Solo para descargar el modelo en la instalación y, claro, para conversar con Claude. La búsqueda en sí es local."],
+              ["¿Necesita conexión a internet?", "Solo para descargar el modelo en la instalación y, claro, para conversar con Claude. La búsqueda en sí es local."],
               ["¿Cómo se desinstala?", "Con el desinstalador del paquete, que elimina el programa, la base y el registro en Claude."],
             ],
           },
@@ -318,7 +318,7 @@ export const products: Product[] = [
     text: [
       { name: "enviar.app.br", short: "Coleta segura e temporária de dados e documentos dos seus clientes, por link." },
       { name: "enviar.app.br", short: "Secure, temporary collection of your clients' data and documents, by link." },
-      { name: "enviar.app.br", short: "Recolección segura y temporal de datos y documentos de sus clientes, por enlace." },
+      { name: "enviar.app.br", short: "Recopilación segura y temporal de datos y documentos de sus clientes, por enlace." },
     ],
   },
   {
@@ -342,7 +342,7 @@ export const products: Product[] = [
     text: [
       { name: "FeePilot", short: "Honorários pela tabela da OAB, sem planilha." },
       { name: "FeePilot", short: "Attorney's fees based on the OAB fee schedule, no spreadsheets needed." },
-      { name: "FeePilot", short: "Honorarios según la tabla de la OAB, sin planillas." },
+      { name: "FeePilot", short: "Honorarios según la tabla de la OAB, sin hojas de cálculo." },
     ],
   },
   {
