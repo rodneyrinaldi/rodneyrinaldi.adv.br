@@ -445,12 +445,10 @@
   gap: var(--space-3);
   justify-items: start;
 }
+/* The anti-bot field: display none, because browsers and password managers autofill fields that are only
+   moved off screen, and a filled trap blocks a real person (D-060). Bots reading the HTML still fill it. */
 .trap {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  display: none;
 }
 .sent {
   padding: var(--space-5);

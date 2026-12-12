@@ -32,11 +32,21 @@ export function validateContact(input: ContactInput, lang: Locale): ContactError
   return errors;
 }
 
-export function readContactForm(form: FormData): { input: ContactInput; honeypot: string; startedAt: number } {
+/**
+ * Anti-bot timing (D-059): the browser measures how long the form was open and sends only that duration, so
+ * the visitor's clock never meets the server's (a clock a few seconds ahead made every message "too fast").
+ * Missing or unreadable: not judged.
+ */
+export const DURATION_FIELD = "duracao";
+export function filledTooFast(elapsedMs: number): boolean {
+  return Number.isFinite(elapsedMs) && elapsedMs > 0 && elapsedMs < MIN_FILL_SECONDS * 1000;
+}
+
+export function readContactForm(form: FormData): { input: ContactInput; honeypot: string; elapsedMs: number } {
   const text = (k: string) => String(form.get(k) ?? "");
   return {
     input: { nome: text("nome"), email: text("email"), telefone: text("telefone"), mensagem: text("mensagem"), aceite: form.get("aceite") === "sim" },
     honeypot: text(HONEYPOT),
-    startedAt: Number(text("inicio")) || 0,
+    elapsedMs: Number(text(DURATION_FIELD)) || 0,
   };
 }

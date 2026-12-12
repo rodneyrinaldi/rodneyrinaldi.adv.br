@@ -10,7 +10,7 @@
  * Works with JavaScript (fetch, JSON answer) and without it (form post, redirect to the page in the same language).
  */
 import { NextResponse, type NextRequest } from "next/server";
-import { MIN_FILL_SECONDS, readContactForm, validateContact, type ContactInput } from "@/lib/contact";
+import { filledTooFast, readContactForm, type ContactInput, validateContact } from "@/lib/contact";
 import { DEFAULT_LOCALE, LANGUAGE_NAME, isLocale, type Locale } from "@/lib/i18n";
 import { pathOf } from "@/lib/routes";
 import { site } from "@/lib/site";
@@ -72,11 +72,11 @@ export async function POST(request: NextRequest) {
     wantsJson ? NextResponse.json(body, { status }) : NextResponse.redirect(new URL(pathOf(ok ? "sent" : "failed", lang), request.url), 303);
 
   if (!form) return reply(400, { ok: false, error: "invalid" }, false);
-  const { input, honeypot, startedAt } = readContactForm(form);
+  const { input, honeypot, elapsedMs } = readContactForm(form);
 
   // Bots fill the invisible field or send too fast. Never a fake success (D-058): a person caught here (a
   // browser that autofilled the field) sees the error and can still write by e-mail.
-  const tooFast = startedAt > 0 && Date.now() - startedAt < MIN_FILL_SECONDS * 1000;
+  const tooFast = filledTooFast(elapsedMs);
   if (honeypot || tooFast) {
     console.error(`[contato] Envio barrado pela proteção contra robôs (${honeypot ? "campo invisível" : "rápido demais"}).`);
     return reply(422, { ok: false, error: "blocked" }, false);

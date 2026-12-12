@@ -93,7 +93,7 @@ export function FormFold({ productId }: { productId: string }) {
       const response = await fetch(API.form(form.slug), {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/pdf, application/json" },
-        body: JSON.stringify({ page: productId, answers, consent, [HONEYPOT]: trap, startedAt }),
+        body: JSON.stringify({ page: productId, answers, consent, [HONEYPOT]: trap, elapsedMs: startedAt > 0 ? Date.now() - startedAt : 0 }),
       });
       if (response.ok && response.headers.get("content-type")?.includes("application/pdf")) {
         const blob = await response.blob();
@@ -217,7 +217,7 @@ export function FormFold({ productId }: { productId: string }) {
               <div className={styles.trap} aria-hidden="true">
                 <label>
                   {pick(t.fTrap, lang)}
-                  <input name={HONEYPOT} tabIndex={-1} autoComplete="off" />
+                  <input name={HONEYPOT} tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="" data-bwignore="" data-form-type="other" />
                 </label>
               </div>
               {Object.keys(errors).length > 0 && status === "idle" && (

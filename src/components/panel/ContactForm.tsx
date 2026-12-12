@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowRight, Check } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
-import { HONEYPOT, validateContact, type ContactErrors } from "@/lib/contact";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { DURATION_FIELD, HONEYPOT, validateContact, type ContactErrors } from "@/lib/contact";
 import { pick, type Locale } from "@/lib/i18n";
 import { API, pathOf } from "@/lib/routes";
 import { site } from "@/lib/site";
@@ -14,7 +14,11 @@ import styles from "./Panel.module.css";
  * lands on the "message sent" or "not sent" page of the same language.
  */
 export function ContactForm({ lang }: { lang: Locale }) {
-  const [startedAt] = useState(() => Date.now());
+  // Set in the browser when the form appears, never at build time; only the duration goes to the server (D-059).
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const sentForm = useRef<FormData | null>(null);
@@ -37,6 +41,7 @@ export function ContactForm({ lang }: { lang: Locale }) {
     if (Object.keys(found).length > 0) return;
     setStatus("sending");
     sentForm.current = form;
+    form.set(DURATION_FIELD, String(startedAt.current > 0 ? Date.now() - startedAt.current : 0));
     try {
       const response = await fetch(API.contact, { method: "POST", body: form, headers: { Accept: "application/json" } });
       const body = (await response.json().catch(() => ({ ok: false }))) as { ok: boolean; errors?: ContactErrors };
@@ -116,10 +121,9 @@ export function ContactForm({ lang }: { lang: Locale }) {
       <div className={styles.trap} aria-hidden="true">
         <label>
           {tr("fTrap")}
-          <input name={HONEYPOT} tabIndex={-1} autoComplete="off" />
+          <input name={HONEYPOT} tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="" data-bwignore="" data-form-type="other" />
         </label>
       </div>
-      <input type="hidden" name="inicio" value={startedAt} />
       {status === "failed" && (
         <div className={styles.failed} role="alert">
           <p className={styles.fieldError}>{tr("fFailed")}</p>

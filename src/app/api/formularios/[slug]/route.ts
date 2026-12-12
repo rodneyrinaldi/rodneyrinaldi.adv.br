@@ -3,7 +3,7 @@
  *
  * GET  /api/formularios/<slug>?page=<product id>  the form, only if it exists, is active and may open on
  *      that product page; otherwise 404 with no detail, and the page shows nothing.
- * POST /api/formularios/<slug>  JSON { page, answers, consent, site, startedAt }: checks the answers, builds
+ * POST /api/formularios/<slug>  JSON { page, answers, consent, elapsedMs }: checks the answers, builds
  *      ONE PDF, sends it attached to the control e-mail (subject: the form's exact title) and only then
  *      returns the same bytes for the visitor's download. Nothing is stored and answers are never logged.
  *
@@ -17,7 +17,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { buildFormPdf } from "@/lib/form-pdf";
 import { answerText, formatFilledAt, pdfFileName, publicForm, validateAnswers, type FormAnswers, type FormConfig } from "@/lib/forms";
 import { formFor } from "@/lib/forms-store";
-import { HONEYPOT, MIN_FILL_SECONDS } from "@/lib/contact";
+import { HONEYPOT, filledTooFast } from "@/lib/contact";
 import { pick } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
@@ -108,7 +108,7 @@ async function sendControlCopy(form: FormConfig, answers: FormAnswers, page: str
 export async function POST(request: NextRequest, ctx: RouteContext<"/api/formularios/[slug]">) {
   const { slug } = await ctx.params;
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return NextResponse.json({ ok: false, error: "invalid" }, { status: 413, headers: NO_STORE });
-  const body = (await request.json().catch(() => null)) as ({ page?: unknown; answers?: unknown; consent?: unknown; startedAt?: unknown } & Record<string, unknown>) | null;
+  const body = (await request.json().catch(() => null)) as ({ page?: unknown; answers?: unknown; consent?: unknown; elapsedMs?: unknown } & Record<string, unknown>) | null;
   if (!body) return NextResponse.json({ ok: false, error: "invalid" }, { status: 400, headers: NO_STORE });
   const productId = typeof body.page === "string" ? body.page : "";
   const form = formFor(slug, productId);
@@ -134,9 +134,9 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/formula
   };
 
   // Bots fill the invisible field or send too fast. Never a fake success (D-058): the visitor sees the error.
-  const startedAt = Number(body.startedAt) || 0;
+  const elapsedMs = Number(body.elapsedMs) || 0;
   const trapped = typeof body[HONEYPOT] === "string" && body[HONEYPOT] !== "";
-  if (trapped || (startedAt > 0 && Date.now() - startedAt < MIN_FILL_SECONDS * 1000)) {
+  if (trapped || filledTooFast(elapsedMs)) {
     console.error(`[formularios] Envio barrado pela proteção contra robôs (${trapped ? "campo invisível" : "rápido demais"}).`);
     return NextResponse.json({ ok: false, error: "blocked" }, { status: 422, headers: NO_STORE });
   }
