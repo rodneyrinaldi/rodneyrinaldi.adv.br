@@ -22,6 +22,7 @@ Copie `.env.example` para `.env.local` com os valores reais (cópia guardada for
 | Variável | Para quê |
 |---|---|
 | `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO` | E-mail do formulário de contato (Resend) |
+| `FORMS_TO` | E-mail de controle dos questionários das páginas de produto (D-055); vazio: vai para `CONTACT_TO` |
 | `SUPABASE_URL` | Endereço do projeto no Supabase (contagem anônima de acessos, D-024) |
 | `SUPABASE_SECRET_KEY` | Chave secreta do Supabase, só no servidor |
 | `SUPABASE_SCHEMA` | Schema do projeto no banco: `advogadorodneyrinaldi` |
@@ -37,6 +38,26 @@ e do Google).
 
 Para ligar: rodar `supabase/migracoes/001_acessos.sql` no SQL Editor do Supabase, acrescentar `advogadorodneyrinaldi` em
 Settings > API > Exposed schemas e cadastrar as três variáveis na Vercel.
+
+## Páginas de produto (B2B) e questionários
+
+Cada produto do B2B com página própria (D-044) abre pelo endereço sem parâmetro. Com `?form=<slug>` de um
+questionário ativo e permitido naquela página, a mesma página mostra a dobra do questionário no fim, antes do
+rodapé (D-055 a D-057). Um questionário desligado (`"active": false`) ou de outra página não aparece: a página
+fica como se o link não tivesse parâmetro. `npm test` confere que esta lista acompanha os produtos e os
+questionários.
+
+| Produto | Página (sem formulário) | Com formulário |
+|---|---|---|
+| stj-mcp | [pt](https://rodneyrinaldi.adv.br/b2b/stj-mcp) · [en](https://rodneyrinaldi.adv.br/en/b2b/stj-mcp) · [es](https://rodneyrinaldi.adv.br/es/b2b/stj-mcp) | [stj-mcp-pioneers](https://rodneyrinaldi.adv.br/b2b/stj-mcp?form=stj-mcp-pioneers) (pt, ativo) |
+
+Questionários desligados, guardados como modelo:
+
+| Questionário | Página permitida | Link, quando for ligado |
+|---|---|---|
+| `participacao-evento` | stj-mcp | https://rodneyrinaldi.adv.br/b2b/stj-mcp?form=participacao-evento |
+
+Em desenvolvimento, troque `https://rodneyrinaldi.adv.br` por `http://localhost:3000`.
 
 ## Onde fica cada coisa
 

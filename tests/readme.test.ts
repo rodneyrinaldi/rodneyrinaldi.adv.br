@@ -1,0 +1,23 @@
+/** The README lists every B2B product page and every questionnaire link (D-055), so the list stays current. */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { loadForms } from "../src/lib/forms-store";
+import { LOCALES } from "../src/lib/i18n";
+import { landingProducts } from "../src/lib/products";
+import { FORM_PARAM, pathOf } from "../src/lib/routes";
+import { site } from "../src/lib/site";
+
+const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+
+test("README links every product page in every language", () => {
+  for (const p of landingProducts()) for (const lang of LOCALES) assert.ok(readme.includes(`${site.url}${pathOf(`product:${p.id}`, lang)})`), `${p.id} ${lang}`);
+});
+
+test("README links every questionnaire on every page it may open on", () => {
+  for (const f of loadForms())
+    for (const page of f.pages) {
+      const link = `${site.url}${pathOf(`product:${page}`, f.lang)}?${FORM_PARAM}=${f.slug}`;
+      assert.ok(readme.includes(link), link);
+    }
+});

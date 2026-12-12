@@ -12,6 +12,9 @@ export type ContactErrors = Partial<Record<keyof ContactInput, string>>;
 export const MIN_FILL_SECONDS = 3;
 export const MAX_MESSAGE = 3000;
 
+/** Name of the invisible anti-bot field: not a name browsers autofill (D-058). */
+export const HONEYPOT = "hp_extra";
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validateContact(input: ContactInput, lang: Locale): ContactErrors {
@@ -33,7 +36,7 @@ export function readContactForm(form: FormData): { input: ContactInput; honeypot
   const text = (k: string) => String(form.get(k) ?? "");
   return {
     input: { nome: text("nome"), email: text("email"), telefone: text("telefone"), mensagem: text("mensagem"), aceite: form.get("aceite") === "sim" },
-    honeypot: text("site"),
+    honeypot: text(HONEYPOT),
     startedAt: Number(text("inicio")) || 0,
   };
 }

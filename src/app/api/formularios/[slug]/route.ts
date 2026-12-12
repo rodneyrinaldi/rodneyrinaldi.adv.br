@@ -17,7 +17,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { buildFormPdf } from "@/lib/form-pdf";
 import { answerText, formatFilledAt, pdfFileName, publicForm, validateAnswers, type FormAnswers, type FormConfig } from "@/lib/forms";
 import { formFor } from "@/lib/forms-store";
-import { MIN_FILL_SECONDS } from "@/lib/contact";
+import { HONEYPOT, MIN_FILL_SECONDS } from "@/lib/contact";
 import { pick } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
@@ -95,18 +95,20 @@ async function sendControlCopy(form: FormConfig, answers: FormAnswers, page: str
       attachments: [{ filename: fileName, content: Buffer.from(pdf).toString("base64") }],
     }),
   });
-  if (!response.ok) {
+  // Sent only when the service accepts it and gives the message an id (D-058).
+  const result = (await response.json().catch(() => ({}))) as { id?: string; name?: string; message?: string };
+  if (!response.ok || !result.id) {
     // Only the service's status and error type: never the visitor's answers.
-    const error = (await response.json().catch(() => ({}))) as { name?: string; message?: string };
-    console.error(`[formularios] Resend recusou o envio: ${response.status} ${error.name ?? ""} ${error.message ?? ""}`);
+    console.error(`[formularios] Resend recusou o envio: ${response.status} ${result.name ?? ""} ${result.message ?? ""}`);
+    return false;
   }
-  return response.ok;
+  return true;
 }
 
 export async function POST(request: NextRequest, ctx: RouteContext<"/api/formularios/[slug]">) {
   const { slug } = await ctx.params;
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return NextResponse.json({ ok: false, error: "invalid" }, { status: 413, headers: NO_STORE });
-  const body = (await request.json().catch(() => null)) as { page?: unknown; answers?: unknown; consent?: unknown; site?: unknown; startedAt?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as ({ page?: unknown; answers?: unknown; consent?: unknown; startedAt?: unknown } & Record<string, unknown>) | null;
   if (!body) return NextResponse.json({ ok: false, error: "invalid" }, { status: 400, headers: NO_STORE });
   const productId = typeof body.page === "string" ? body.page : "";
   const form = formFor(slug, productId);
@@ -114,18 +116,16 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/formula
 
   const answers = readAnswers(form, body.answers);
   const filledAt = new Date();
-  const pdfReply = async (send: boolean) => {
+  const pdfReply = async () => {
     const pdf = await buildFormPdf(publicForm(form), answers, filledAt);
     const fileName = pdfFileName(form.slug, filledAt);
     const sha256 = createHash("sha256").update(pdf).digest("hex");
-    if (send) {
-      try {
-        const page = new URL(request.headers.get("referer") ?? site.url).pathname;
-        if (!(await sendControlCopy(form, answers, page, filledAt, pdf, fileName, sha256))) return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503, headers: NO_STORE });
-      } catch (error) {
-        console.error(`[formularios] Falha de rede ao chamar o Resend: ${(error as Error).message}`);
-        return NextResponse.json({ ok: false, error: "send" }, { status: 502, headers: NO_STORE });
-      }
+    try {
+      const page = new URL(request.headers.get("referer") ?? site.url).pathname;
+      if (!(await sendControlCopy(form, answers, page, filledAt, pdf, fileName, sha256))) return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503, headers: NO_STORE });
+    } catch (error) {
+      console.error(`[formularios] Falha de rede ao chamar o Resend: ${(error as Error).message}`);
+      return NextResponse.json({ ok: false, error: "send" }, { status: 502, headers: NO_STORE });
     }
     return new NextResponse(Buffer.from(pdf), {
       status: 200,
@@ -133,9 +133,13 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/formula
     });
   };
 
-  // Bots: fill the invisible field or send too fast. Pretend success, send nothing.
+  // Bots fill the invisible field or send too fast. Never a fake success (D-058): the visitor sees the error.
   const startedAt = Number(body.startedAt) || 0;
-  if ((typeof body.site === "string" && body.site !== "") || (startedAt > 0 && Date.now() - startedAt < MIN_FILL_SECONDS * 1000)) return pdfReply(false);
+  const trapped = typeof body[HONEYPOT] === "string" && body[HONEYPOT] !== "";
+  if (trapped || (startedAt > 0 && Date.now() - startedAt < MIN_FILL_SECONDS * 1000)) {
+    console.error(`[formularios] Envio barrado pela proteção contra robôs (${trapped ? "campo invisível" : "rápido demais"}).`);
+    return NextResponse.json({ ok: false, error: "blocked" }, { status: 422, headers: NO_STORE });
+  }
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "rate" }, { status: 429, headers: NO_STORE });
@@ -144,5 +148,5 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/formula
   if (body.consent !== true) errors.consent = pick(t.formErrConsent, form.lang);
   if (Object.keys(errors).length > 0) return NextResponse.json({ ok: false, errors }, { status: 422, headers: NO_STORE });
 
-  return pdfReply(true);
+  return pdfReply();
 }

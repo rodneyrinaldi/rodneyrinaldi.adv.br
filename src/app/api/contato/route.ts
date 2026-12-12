@@ -53,12 +53,14 @@ async function sendEmail(input: ContactInput, lang: Locale): Promise<boolean> {
       html: `<p>${lines.map(escapeHtml).join("<br>")}</p>`,
     }),
   });
-  if (!response.ok) {
+  // Sent only when the service accepts it and gives the message an id (D-058).
+  const result = (await response.json().catch(() => ({}))) as { id?: string; name?: string; message?: string };
+  if (!response.ok || !result.id) {
     // Only the service's status and error type: never the visitor's message or data.
-    const error = (await response.json().catch(() => ({}))) as { name?: string; message?: string };
-    console.error(`[contato] Resend recusou o envio: ${response.status} ${error.name ?? ""} ${error.message ?? ""}`);
+    console.error(`[contato] Resend recusou o envio: ${response.status} ${result.name ?? ""} ${result.message ?? ""}`);
+    return false;
   }
-  return response.ok;
+  return true;
 }
 
 export async function POST(request: NextRequest) {
@@ -72,9 +74,13 @@ export async function POST(request: NextRequest) {
   if (!form) return reply(400, { ok: false, error: "invalid" }, false);
   const { input, honeypot, startedAt } = readContactForm(form);
 
-  // Bots: fill the invisible field or send too fast. Pretend success, send nothing.
+  // Bots fill the invisible field or send too fast. Never a fake success (D-058): a person caught here (a
+  // browser that autofilled the field) sees the error and can still write by e-mail.
   const tooFast = startedAt > 0 && Date.now() - startedAt < MIN_FILL_SECONDS * 1000;
-  if (honeypot || tooFast) return reply(200, { ok: true }, true);
+  if (honeypot || tooFast) {
+    console.error(`[contato] Envio barrado pela proteção contra robôs (${honeypot ? "campo invisível" : "rápido demais"}).`);
+    return reply(422, { ok: false, error: "blocked" }, false);
+  }
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (rateLimited(ip)) return reply(429, { ok: false, error: "rate" }, false);

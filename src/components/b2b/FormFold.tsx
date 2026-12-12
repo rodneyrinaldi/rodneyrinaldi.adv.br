@@ -6,6 +6,7 @@ import { answerText, formatFilledAt, validateAnswers, type FormAnswers, type For
 import { pick } from "@/lib/i18n";
 import { API, FORM_PARAM } from "@/lib/routes";
 import { site } from "@/lib/site";
+import { HONEYPOT } from "@/lib/contact";
 import { t } from "@/lib/texts";
 import styles from "./FormFold.module.css";
 
@@ -87,12 +88,12 @@ export function FormFold({ productId }: { productId: string }) {
       return;
     }
     setStatus("sending");
-    const trap = (event.currentTarget.elements.namedItem("site") as HTMLInputElement | null)?.value ?? "";
+    const trap = (event.currentTarget.elements.namedItem(HONEYPOT) as HTMLInputElement | null)?.value ?? "";
     try {
       const response = await fetch(API.form(form.slug), {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/pdf, application/json" },
-        body: JSON.stringify({ page: productId, answers, consent, site: trap, startedAt }),
+        body: JSON.stringify({ page: productId, answers, consent, [HONEYPOT]: trap, startedAt }),
       });
       if (response.ok && response.headers.get("content-type")?.includes("application/pdf")) {
         const blob = await response.blob();
@@ -216,7 +217,7 @@ export function FormFold({ productId }: { productId: string }) {
               <div className={styles.trap} aria-hidden="true">
                 <label>
                   {pick(t.fTrap, lang)}
-                  <input name="site" tabIndex={-1} autoComplete="off" />
+                  <input name={HONEYPOT} tabIndex={-1} autoComplete="off" />
                 </label>
               </div>
               {Object.keys(errors).length > 0 && status === "idle" && (
@@ -228,9 +229,9 @@ export function FormFold({ productId }: { productId: string }) {
                 <div className={styles.failed} role="alert">
                   <p className={styles.error}>{tr("formFailed")}</p>
                   {/* The visitor's own e-mail app, with the subject and the answers written in (D-055). */}
-                  <a className="btn" href={mailto()}>
-                    <Mail aria-hidden="true" /> {tr("formMail")}
-                  </a>
+                  <button type="button" className="btn" onClick={() => (window.location.href = mailto())}>
+                    <Mail aria-hidden="true" /> {pick(t.fOk, lang)}
+                  </button>
                 </div>
               )}
               <button className="btn btn-main" type="submit" disabled={status === "sending"}>

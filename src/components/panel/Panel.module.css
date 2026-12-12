@@ -440,6 +440,11 @@
   flex: none;
   accent-color: var(--terracotta);
 }
+.failed {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
 .trap {
   position: absolute;
   left: -10000px;

@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowRight, Check } from "lucide-react";
-import { useState, type FormEvent } from "react";
-import { validateContact, type ContactErrors } from "@/lib/contact";
+import { useRef, useState, type FormEvent } from "react";
+import { HONEYPOT, validateContact, type ContactErrors } from "@/lib/contact";
 import { pick, type Locale } from "@/lib/i18n";
 import { API, pathOf } from "@/lib/routes";
-import { site, whatsappUrl } from "@/lib/site";
+import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
 import styles from "./Panel.module.css";
 
@@ -17,6 +17,7 @@ export function ContactForm({ lang }: { lang: Locale }) {
   const [startedAt] = useState(() => Date.now());
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const sentForm = useRef<FormData | null>(null);
   const tr = (k: keyof typeof t) => pick(t[k] as readonly [string, string, string], lang);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -35,10 +36,12 @@ export function ContactForm({ lang }: { lang: Locale }) {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     setStatus("sending");
+    sentForm.current = form;
     try {
       const response = await fetch(API.contact, { method: "POST", body: form, headers: { Accept: "application/json" } });
-      const body = (await response.json()) as { ok: boolean; errors?: ContactErrors };
-      if (body.ok) setStatus("sent");
+      const body = (await response.json().catch(() => ({ ok: false }))) as { ok: boolean; errors?: ContactErrors };
+      // "Sent" only when the server confirms the e-mail went out (D-058).
+      if (response.ok && body.ok === true) setStatus("sent");
       else {
         setErrors(body.errors ?? {});
         setStatus(body.errors ? "idle" : "failed");
@@ -47,6 +50,15 @@ export function ContactForm({ lang }: { lang: Locale }) {
       setStatus("failed");
     }
   }
+
+  // When the site cannot send: the visitor's own e-mail app, addressed to the office, with the message written in.
+  const mailto = () => {
+    const f = sentForm.current;
+    const v = (k: string) => String(f?.get(k) ?? "").trim();
+    const subject = `${pick(t.fMailSubject, lang)}: ${v("nome")}`;
+    const body = [`${tr("fName")}: ${v("nome")}`, `${tr("fEmail")}: ${v("email")}`, `${tr("fPhone")}: ${v("telefone")}`, "", v("mensagem")].join("\n");
+    return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   if (status === "sent") {
     return (
@@ -104,14 +116,17 @@ export function ContactForm({ lang }: { lang: Locale }) {
       <div className={styles.trap} aria-hidden="true">
         <label>
           {tr("fTrap")}
-          <input name="site" tabIndex={-1} autoComplete="off" />
+          <input name={HONEYPOT} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       <input type="hidden" name="inicio" value={startedAt} />
       {status === "failed" && (
-        <p className={styles.fieldError} role="alert">
-          {tr("fFailedA")} <a href={whatsappUrl(lang)}>WhatsApp</a> {tr("fFailedB")} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
-        </p>
+        <div className={styles.failed} role="alert">
+          <p className={styles.fieldError}>{tr("fFailed")}</p>
+          <button type="button" className="btn" onClick={() => (window.location.href = mailto())}>
+            {tr("fOk")}
+          </button>
+        </div>
       )}
       <button className="btn btn-main" type="submit" disabled={status === "sending"}>
         {status === "sending" ? tr("fSending") : tr("fSend")} <ArrowRight aria-hidden="true" />
