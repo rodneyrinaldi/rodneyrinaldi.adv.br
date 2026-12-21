@@ -15,6 +15,7 @@ import { t } from "@/lib/texts";
 import { ProductCard } from "../cards/Cards";
 import { BackToB2b } from "./BackToB2b";
 import { FormFold } from "./FormFold";
+import { InClaude } from "./InClaude";
 import styles from "./ProductLanding.module.css";
 
 export function ProductLanding({ product, lang }: { product: Product; lang: Locale }) {
@@ -105,6 +106,8 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
           </ol>
         </div>
       </section>
+
+      {product.screens && <InClaude x={x.inClaude} screens={product.screens} />}
 
       <section className={`band ${styles.band}`}>
         <div className="container">

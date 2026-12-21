@@ -15,6 +15,23 @@ export type LegalAudience = "lawyers" | "firms" | "legal-departments" | "complia
 
 export type ProductText = { name: string; short: string };
 
+/** The product inside Claude, told with real screens (D-061). */
+export type InClaudeText = {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  flow: readonly (readonly [string, string])[];
+  find: { heading: string; items: readonly string[]; alt: string };
+  ask: { heading: string; text: string; alt: string };
+  answer: {
+    heading: string;
+    text: string;
+    zoom: string;
+    sides: readonly { label: string; what: string; citation: string; alt: string }[];
+    note: string;
+  };
+};
+
 export type LandingText = {
   label: string;
   title: string;
@@ -24,6 +41,7 @@ export type LandingText = {
   example: { heading: string; you: string; question: string; who: string; answer: string; citation: string; note: string };
   forWhom: { heading: string; text: string };
   steps: { heading: string; items: readonly (readonly [string, string])[] };
+  inClaude: InClaudeText;
   asks: { heading: string; items: readonly (readonly [string, string])[] };
   trust: { heading: string; items: readonly (readonly [string, string])[]; note: string };
   /** Free version for validation and the operational databases negotiated with each lawyer (D-048). */
@@ -32,6 +50,15 @@ export type LandingText = {
   faq: { heading: string; items: readonly (readonly [string, string])[] };
   final: string;
   independence: string;
+};
+
+/** Cuts of real screens, under public/brand/<product>/telas (D-061). `sides` follows `inClaude.answer.sides`. */
+export type ProductScreens = {
+  plugins: string;
+  pluginRow: string;
+  question: string;
+  used: string;
+  sides: readonly { src: string; height: number }[];
 };
 
 export type ProductBrand = { stacked: string; lockup: string; alt: string };
@@ -45,6 +72,7 @@ export type Product = {
   slug: string;
   text: Tr<ProductText>;
   brand?: ProductBrand;
+  screens?: ProductScreens;
   landing?: {
     draft?: boolean;
     /** Operating system, for the structured data. */
@@ -64,6 +92,16 @@ export const products: Product[] = [
     audience: ["lawyers", "firms", "legal-departments"],
     slug: "stj-mcp",
     brand: { stacked: "/brand/stj-mcp/stacked.png", lockup: "/brand/stj-mcp/lockup.png", alt: "STJ-MCP" },
+    screens: {
+      plugins: "/brand/stj-mcp/telas/plugins.webp",
+      pluginRow: "/brand/stj-mcp/telas/plugins-stj-mcp.webp",
+      question: "/brand/stj-mcp/telas/pergunta.webp",
+      used: "/brand/stj-mcp/telas/usou-stj-mcp.webp",
+      sides: [
+        { src: "/brand/stj-mcp/telas/consumidor.webp", height: 180 },
+        { src: "/brand/stj-mcp/telas/banco.webp", height: 194 },
+      ],
+    },
     text: [
       { name: "stj-mcp", short: "Julgados e ementas do STJ dentro do Claude, com a pesquisa rodando no seu computador." },
       { name: "stj-mcp", short: "STJ rulings and headnotes inside Claude, with the search running on your own computer." },
@@ -99,6 +137,50 @@ export const products: Product[] = [
               ["Reinicie o Claude", "O stj-mcp aparece como ferramenta do Claude Desktop ou do Claude Code."],
               ["Pergunte", "Diga \"base do STJ\" ou \"stj-mcp\" na pergunta. O Claude escolhe a busca certa sozinho."],
             ],
+          },
+          inClaude: {
+            eyebrow: "No seu Claude",
+            heading: "O STJ entra na conversa que você já tem aberta",
+            lead: "Não há programa novo para aprender. Depois de instalado, o stj-mcp fica dentro do Claude Desktop e responde quando você precisa de precedentes. Estas são telas reais do meu Claude.",
+            flow: [
+              ["Base de julgados", "Guardada no seu computador"],
+              ["stj-mcp", "Faz a busca e devolve a citação"],
+              ["Seu Claude", "Lê os julgados e responde a você"],
+            ],
+            find: {
+              heading: "Veja se ele está ativo",
+              items: [
+                "Abra o Claude Desktop, clique no seu nome, no canto inferior esquerdo, e escolha Configurações.",
+                "No menu lateral, entre em Plugins.",
+                "Em Ativos, procure stj-mcp, marcado como Servidor MCP local. Se ele está ali, já pode perguntar.",
+              ],
+              alt: "Configurações do Claude Desktop, em Plugins: o stj-mcp aparece entre os ativos, como Servidor MCP local.",
+            },
+            ask: {
+              heading: "Pergunte como falaria com um colega",
+              text: "Aqui eu pedi julgados opostos sobre o golpe do Pix e a responsabilidade do banco. O aviso \"Usou Stj-mcp\" mostra que a resposta veio de uma busca na base, e não só da memória do Claude.",
+              alt: "Conversa no Claude: a pergunta sobre julgados opostos no golpe do Pix, o aviso \"Usou Stj-mcp\" e o início da resposta.",
+            },
+            answer: {
+              heading: "Receba os dois lados do mesmo tema",
+              text: "O Claude separa as correntes e diz em que cada julgado se apoia. A citação vem junto, para você conferir no texto oficial antes de usar.",
+              zoom: "Ampliar",
+              sides: [
+                {
+                  label: "A favor do consumidor",
+                  what: "Fraude ligada ao risco da atividade bancária é fortuito interno. O STJ não condenou o banco: anulou o acórdão e mandou julgar de novo.",
+                  citation: "AREsp 2785776 · Quarta Turma · Rel. Raul Araújo · 16/12/2025",
+                  alt: "Trecho da resposta do Claude com o julgado a favor do consumidor e os seus fundamentos.",
+                },
+                {
+                  label: "A favor do banco",
+                  what: "Golpe por engenharia social, com senha e dispositivo do próprio consumidor, é fortuito externo e afasta a responsabilidade.",
+                  citation: "REsp 2238532 · Quarta Turma · Rel. João Otávio de Noronha · 09/03/2026",
+                  alt: "Trecho da resposta do Claude com o julgado a favor do banco e a tese fixada.",
+                },
+              ],
+              note: "Consulta feita numa base com cobertura maior que a da versão gratuita: na sua, os julgados podem ser outros. O resumo é escrito pelo Claude e pode conter erros. Leia a decisão antes de citar.",
+            },
           },
           asks: {
             heading: "Pesquisa por significado, contraste e recortes exatos",
@@ -178,6 +260,50 @@ export const products: Product[] = [
               ["Ask", "Say \"STJ database\" or \"stj-mcp\" in your question. Claude picks the right search on its own."],
             ],
           },
+          inClaude: {
+            eyebrow: "In your Claude",
+            heading: "The STJ joins the conversation you already have open",
+            lead: "There is no new program to learn. Once installed, stj-mcp lives inside Claude Desktop and answers when you need precedents. These are real screens from my own Claude, in Portuguese.",
+            flow: [
+              ["Rulings database", "Stored on your computer"],
+              ["stj-mcp", "Runs the search and returns the citation"],
+              ["Your Claude", "Reads the rulings and answers you"],
+            ],
+            find: {
+              heading: "Check that it is active",
+              items: [
+                "Open Claude Desktop, click your name in the bottom left corner and choose Settings.",
+                "In the side menu, go to Plugins.",
+                "Under Active, look for stj-mcp, marked as a local MCP server. If it is there, you can start asking.",
+              ],
+              alt: "Claude Desktop settings, under Plugins: stj-mcp is listed among the active ones, as a local MCP server.",
+            },
+            ask: {
+              heading: "Ask the way you would ask a colleague",
+              text: "Here I asked for opposing rulings on Pix (instant payment) scams and the bank's liability. The \"Usou Stj-mcp\" (used stj-mcp) mark shows that the answer came from a search in the database, not just from Claude's memory.",
+              alt: "Conversation in Claude: the question about opposing rulings on Pix scams, the \"Usou Stj-mcp\" mark and the start of the answer.",
+            },
+            answer: {
+              heading: "Get both sides of the same issue",
+              text: "Claude separates the two lines of case law and explains what each ruling relies on. The citation comes with it, so you can check the official text before using it.",
+              zoom: "Enlarge",
+              sides: [
+                {
+                  label: "For the consumer",
+                  what: "Fraud that is part of the risk of banking is the bank's responsibility. The STJ did not rule against the bank itself: it set the decision aside and ordered a new judgment.",
+                  citation: "AREsp 2785776 · Quarta Turma · Rel. Raul Araújo · 16/12/2025",
+                  alt: "Part of Claude's answer with the ruling for the consumer and its grounds.",
+                },
+                {
+                  label: "For the bank",
+                  what: "A social engineering scam carried out with the consumer's own password and device is outside the bank's control and rules out its liability.",
+                  citation: "REsp 2238532 · Quarta Turma · Rel. João Otávio de Noronha · 09/03/2026",
+                  alt: "Part of Claude's answer with the ruling for the bank and the thesis it set.",
+                },
+              ],
+              note: "This search used a database with broader coverage than the free version: yours may return other rulings. The summary is written by Claude and may contain errors. Read the decision before citing it.",
+            },
+          },
           asks: {
             heading: "Search by meaning, contrast and exact filters",
             items: [
@@ -255,6 +381,50 @@ export const products: Product[] = [
               ["Reinicie Claude", "stj-mcp aparece como herramienta de Claude Desktop o de Claude Code."],
               ["Pregunte", "Diga \"base del STJ\" o \"stj-mcp\" en la pregunta. Claude elige solo la búsqueda correcta."],
             ],
+          },
+          inClaude: {
+            eyebrow: "En su Claude",
+            heading: "El STJ entra en la conversación que usted ya tiene abierta",
+            lead: "No hay un programa nuevo que aprender. Una vez instalado, el stj-mcp queda dentro de Claude Desktop y responde cuando usted necesita precedentes. Estas son pantallas reales de mi Claude, en portugués.",
+            flow: [
+              ["Base de sentencias", "Guardada en su computadora"],
+              ["stj-mcp", "Hace la búsqueda y devuelve la cita"],
+              ["Su Claude", "Lee las sentencias y le responde"],
+            ],
+            find: {
+              heading: "Compruebe que está activo",
+              items: [
+                "Abra Claude Desktop, haga clic en su nombre, en la esquina inferior izquierda, y elija Configuración.",
+                "En el menú lateral, entre en Plugins.",
+                "En Activos, busque stj-mcp, marcado como servidor MCP local. Si está ahí, ya puede preguntar.",
+              ],
+              alt: "Configuración de Claude Desktop, en Plugins: el stj-mcp aparece entre los activos, como servidor MCP local.",
+            },
+            ask: {
+              heading: "Pregunte como le hablaría a un colega",
+              text: "Aquí pedí sentencias opuestas sobre la estafa del Pix (pago instantáneo) y la responsabilidad del banco. El aviso \"Usou Stj-mcp\" (usó stj-mcp) muestra que la respuesta vino de una búsqueda en la base, y no solo de la memoria de Claude.",
+              alt: "Conversación en Claude: la pregunta sobre sentencias opuestas en la estafa del Pix, el aviso \"Usou Stj-mcp\" y el inicio de la respuesta.",
+            },
+            answer: {
+              heading: "Reciba los dos lados del mismo tema",
+              text: "Claude separa las corrientes y dice en qué se apoya cada sentencia. La cita viene incluida, para que usted la verifique en el texto oficial antes de usarla.",
+              zoom: "Ampliar",
+              sides: [
+                {
+                  label: "A favor del consumidor",
+                  what: "El fraude ligado al riesgo de la actividad bancaria es responsabilidad del banco. El STJ no condenó al banco: anuló la decisión y ordenó juzgar de nuevo.",
+                  citation: "AREsp 2785776 · Quarta Turma · Rel. Raul Araújo · 16/12/2025",
+                  alt: "Fragmento de la respuesta de Claude con la sentencia a favor del consumidor y sus fundamentos.",
+                },
+                {
+                  label: "A favor del banco",
+                  what: "La estafa por ingeniería social, con la contraseña y el dispositivo del propio consumidor, es ajena al banco y excluye su responsabilidad.",
+                  citation: "REsp 2238532 · Quarta Turma · Rel. João Otávio de Noronha · 09/03/2026",
+                  alt: "Fragmento de la respuesta de Claude con la sentencia a favor del banco y la tesis fijada.",
+                },
+              ],
+              note: "Consulta hecha en una base con cobertura mayor que la de la versión gratuita: en la suya, las sentencias pueden ser otras. El resumen lo escribe Claude y puede contener errores. Lea la decisión antes de citarla.",
+            },
           },
           asks: {
             heading: "Búsqueda por significado, contraste y filtros exactos",

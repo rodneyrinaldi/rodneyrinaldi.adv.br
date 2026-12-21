@@ -111,6 +111,10 @@
   --stj-glow: rgba(212, 149, 106, 0.14);
   --stj-bubble: rgba(242, 237, 229, 0.08);
   --stj-code: rgba(0, 0, 0, 0.32);
+  /* Claude's screens on that stage (D-061): the screen's own background and the depth of the layers. */
+  --stj-screen: #191919;
+  --stj-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --stj-shadow-lifted: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 149, 106, 0.22);
 
   /* ---------- type ---------- */
   --font-display: "Manrope", system-ui, sans-serif;

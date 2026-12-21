@@ -62,6 +62,9 @@ Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.t
   de uso e base recortada (10 a 15 de junho de cada ano), que explica a cobertura limitada; bases
   operacionais com a cobertura que o trabalho pede, negociadas diretamente com o advogado ou o escritório.
   Sem preço na página.
+- **Seção "No seu Claude" do stj-mcp (D-061):** telas reais recortadas, com a parte importante erguida sobre
+  a tela; citações e pontos principais também em texto, nos três idiomas. Componente `src/components/b2b/InClaude.tsx`,
+  textos em `inClaude` e imagens em `screens`, no `src/lib/products.ts`.
 - **Página do stj-mcp (D-047, D-049):** logos do produto na paleta do site (terracota e areia claro) sobre
   o petróleo profundo, nos dois temas: logo com texto abaixo na abertura e na miniatura, logo com texto ao lado no exemplo de conversa e
   no fechamento. Seções: abertura, para quem e exemplo real, como funciona, o que dá para pedir, segurança e
