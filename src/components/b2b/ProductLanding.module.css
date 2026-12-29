@@ -254,6 +254,9 @@
 .accessActions {
   margin-top: var(--space-5);
 }
+.installNote {
+  margin: var(--space-3) 0 0;
+}
 
 /* Limits, said plainly. */
 .limits {

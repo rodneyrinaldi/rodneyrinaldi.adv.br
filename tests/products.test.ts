@@ -53,6 +53,19 @@ test("product pages and coming soon are full pages under /b2b, the B2B list is a
   assert.equal(resolvePath("/b2b/enviar"), null, "no page of its own yet (D-045)");
 });
 
+test("install pages are https links outside this site (D-063)", () => {
+  for (const p of products) {
+    const install = p.landing?.install;
+    if (!install) continue;
+    for (const url of [install.download, install.guide]) {
+      const u = new URL(url);
+      assert.equal(u.protocol, "https:", url);
+      assert.notEqual(u.hostname, "rodneyrinaldi.adv.br", url);
+    }
+  }
+  assert.ok(products.find((p) => p.id === "stj-mcp")?.landing?.install, "stj-mcp has its download and guide");
+});
+
 test("only published product pages are indexed", () => {
   for (const p of landingProducts()) assert.equal(isIndexed(`product:${p.id}`), isLive(p), p.id);
   assert.ok(isIndexed("b2b"));

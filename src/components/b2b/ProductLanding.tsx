@@ -24,6 +24,10 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
   const brand = product.brand;
   const name = pick(product.text, lang).name;
   const contact = pathOf("help", lang);
+  // The product's own download and guide pages (D-063), in Portuguese only; without them the main button
+  // asks for contact, as before.
+  const install = product.landing?.install;
+  const main = install ? { href: install.download, label: x.install.download } : { href: contact, label: x.cta };
   const structured = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -32,6 +36,7 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
     url: `${site.url}${pathOf(`product:${product.id}`, lang)}`,
     applicationCategory: "BusinessApplication",
     operatingSystem: product.landing?.os,
+    ...(install && { downloadUrl: install.download, installUrl: install.guide }),
     inLanguage: lang,
     author: { "@type": "Person", name: site.author.name, url: site.url },
   };
@@ -47,9 +52,14 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
             </h1>
             <p className={styles.lead}>{x.lead}</p>
             <div className="actions">
-              <a className="btn btn-main" href={contact}>
-                {x.cta}
+              <a className="btn btn-main" href={main.href} hrefLang={install && "pt-BR"}>
+                {main.label}
               </a>
+              {install && (
+                <a className={`btn ${styles.onStage}`} href={install.guide} hrefLang="pt-BR">
+                  {x.install.guide}
+                </a>
+              )}
               <a className={`btn ${styles.onStage}`} href="#como-funciona">
                 {x.howCta}
               </a>
@@ -104,6 +114,19 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
               </li>
             ))}
           </ol>
+          {install && (
+            <>
+              <div className={`actions ${styles.accessActions}`}>
+                <a className="btn btn-main" href={install.download} hrefLang="pt-BR">
+                  {x.install.download}
+                </a>
+                <a className="btn" href={install.guide} hrefLang="pt-BR">
+                  {x.install.guide}
+                </a>
+              </div>
+              <p className={`note ${styles.installNote}`}>{x.install.note}</p>
+            </>
+          )}
         </div>
       </section>
 
@@ -151,6 +174,11 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
             ))}
           </ul>
           <div className={`actions ${styles.accessActions}`}>
+            {install && (
+              <a className="btn btn-main" href={install.download} hrefLang="pt-BR">
+                {x.install.free}
+              </a>
+            )}
             <a className="btn" href={contact}>
               {x.access.cta}
             </a>
@@ -191,8 +219,8 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
           )}
           <h2 className={styles.finalTitle}>{x.final}</h2>
           <div className={`actions ${styles.center}`}>
-            <a className="btn btn-main" href={contact}>
-              {x.cta}
+            <a className="btn btn-main" href={main.href} hrefLang={install && "pt-BR"}>
+              {main.label}
             </a>
             <BackToB2b className={`btn ${styles.onStage}`} href={pathOf("b2b", lang)}>
               {pick(t.b2bBack, lang)}

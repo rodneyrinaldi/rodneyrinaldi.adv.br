@@ -55,11 +55,11 @@ Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.t
   STJ. A busca por significado usa um modelo local (bge-m3 num Ollama embutido, só para entender a
   pergunta); a base é criptografada e aberta só para leitura; o servidor não envia nada para a internet;
   todo resultado traz a citação pronta. A busca em si não tem limite nem custo por consulta; os julgados que
-  o Claude lê entram na conversa como qualquer texto. Limites que aparecem: cobertura atual só de 10 a 15
-  de junho de cada ano; classificações automáticas não são oficiais; projeto independente, sem vínculo com
+  o Claude lê entram na conversa como qualquer texto. Limites que aparecem: a versão gratuita traz um recorte
+  reduzido, sem período fixo no texto (D-062); classificações automáticas não são oficiais; projeto independente, sem vínculo com
   o Superior Tribunal de Justiça.
 - **Acesso ao stj-mcp (D-048):** versão gratuita, de download livre para validação, com pesquisas sem limite
-  de uso e base recortada (10 a 15 de junho de cada ano), que explica a cobertura limitada; bases
+  de uso e base recortada (recorte reduzido, sem período fixo; D-062), que explica a cobertura limitada; bases
   operacionais com a cobertura que o trabalho pede, negociadas diretamente com o advogado ou o escritório.
   Sem preço na página.
 - **Seção "No seu Claude" do stj-mcp (D-061):** telas reais recortadas, com a parte importante erguida sobre

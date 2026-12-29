@@ -38,6 +38,8 @@ export type LandingText = {
   lead: string;
   cta: string;
   howCta: string;
+  /** Buttons to the product's own install pages (D-063), when it has them. */
+  install: { download: string; guide: string; free: string; note: string };
   example: { heading: string; you: string; question: string; who: string; answer: string; citation: string; note: string };
   forWhom: { heading: string; text: string };
   steps: { heading: string; items: readonly (readonly [string, string])[] };
@@ -77,6 +79,8 @@ export type Product = {
     draft?: boolean;
     /** Operating system, for the structured data. */
     os: string;
+    /** The product's own pages, outside this site (D-063): the download and the installation guide. */
+    install?: { download: string; guide: string };
     text: Tr<LandingText>;
   };
 };
@@ -109,6 +113,10 @@ export const products: Product[] = [
     ],
     landing: {
       os: "Windows 10, Windows 11",
+      install: {
+        download: "https://rodneyrinaldi.github.io/stj-mcp-install",
+        guide: "https://rodneyrinaldi.github.io/stj-mcp-install/guia.html",
+      },
       text: [
         {
           label: "Ferramenta para advogados",
@@ -116,6 +124,12 @@ export const products: Product[] = [
           lead: "O stj-mcp instala no seu computador uma base de julgados e ementas do STJ e a entrega ao Claude que você já usa. Você pergunta em linguagem natural e recebe precedentes com a citação pronta, sem sair da conversa.",
           cta: "Quero usar o stj-mcp",
           howCta: "Como funciona",
+          install: {
+            download: "Baixar o stj-mcp",
+            guide: "Guia de instalação",
+            free: "Baixar a versão gratuita",
+            note: "O download e o guia de instalação abrem nas páginas próprias do stj-mcp.",
+          },
           example: {
             heading: "Na prática",
             you: "Você",
@@ -204,7 +218,7 @@ export const products: Product[] = [
             heading: "Valide de graça, sem limite de uso",
             lead: "A versão gratuita existe para você testar o stj-mcp no seu trabalho, com calma e sem compromisso. Por isso a base que vem com ela é um recorte. As bases operacionais, para o dia a dia do escritório, são combinadas diretamente comigo.",
             items: [
-              ["Versão gratuita", "Download livre, para validação. Pesquisas sem limite de uso, com todas as ferramentas. A base cobre as decisões de 10 a 15 de junho de cada ano: um recorte suficiente para ver como a pesquisa funciona nos seus temas."],
+              ["Versão gratuita", "Download livre, para validação. Pesquisas sem limite de uso, com todas as ferramentas. A base é um recorte reduzido da jurisprudência, suficiente para ver como a pesquisa funciona nos seus temas. O período e a quantidade de julgados aparecem quando você pergunta ao Claude qual o status do stj-mcp."],
               ["Bases operacionais", "A cobertura que o seu trabalho pede, negociada diretamente com o advogado ou o escritório. O programa e a forma de pesquisar são os mesmos; muda a base."],
             ],
             cta: "Conversar sobre a base operacional",
@@ -212,7 +226,7 @@ export const products: Product[] = [
           limits: {
             heading: "O que você precisa saber antes de usar",
             items: [
-              "Na versão gratuita, a base cobre só decisões de 10 a 15 de junho de cada ano. Resultado vazio não prova que não exista jurisprudência sobre o assunto.",
+              "Na versão gratuita, a base é um recorte reduzido; o período e a quantidade de julgados aparecem no status do stj-mcp. Resultado vazio não prova que não exista jurisprudência sobre o assunto.",
               "\"Favorável\", \"desfavorável\" e o tema são classificações automáticas, não oficiais. Confira quem recorreu e leia a decisão.",
               "Precisa de Windows 10 ou 11 e do Claude Desktop ou do Claude Code. Não funciona no navegador nem no celular.",
             ],
@@ -238,6 +252,12 @@ export const products: Product[] = [
           lead: "stj-mcp installs a database of rulings and headnotes of the Superior Court of Justice (STJ) on your computer and makes it available to the Claude you already use. You ask in plain language and get precedents with the citation ready to use, without leaving the conversation.",
           cta: "I want to use stj-mcp",
           howCta: "How it works",
+          install: {
+            download: "Download stj-mcp",
+            guide: "Installation guide",
+            free: "Download the free version",
+            note: "The download and the installation guide open on stj-mcp's own pages, in Portuguese.",
+          },
           example: {
             heading: "In practice",
             you: "You",
@@ -326,7 +346,7 @@ export const products: Product[] = [
             heading: "Try it for free, with no usage limits",
             lead: "The free version is there for you to try stj-mcp in your own work, at your own pace and with no commitment. That is why the database it comes with is a sample. The operational databases, for a practice's day-to-day work, are arranged directly with me.",
             items: [
-              ["Free version", "Free download, for evaluation. Unlimited searches, with every tool. The database covers decisions from June 10 to 15 of each year: a sample large enough to see how the search works on your topics."],
+              ["Free version", "Free download, for evaluation. Unlimited searches, with every tool. The database is a small sample of the case law, large enough to see how the search works on your topics. The period and number of decisions appear when you ask Claude for the status of stj-mcp."],
               ["Operational databases", "The coverage your work requires, negotiated directly with the lawyer or the firm. The program and the way of searching are the same; the database changes."],
             ],
             cta: "Talk about an operational database",
@@ -334,7 +354,7 @@ export const products: Product[] = [
           limits: {
             heading: "What you need to know before using it",
             items: [
-              "In the free version, the database covers only decisions from June 10 to 15 of each year. An empty result does not prove there is no case law on the subject.",
+              "In the free version, the database is a small sample; the period and number of decisions appear in the stj-mcp status. An empty result does not prove there is no case law on the subject.",
               "\"Favorable\", \"unfavorable\" and the topic are automatic classifications, not official ones. Check who appealed and read the decision.",
               "It needs Windows 10 or 11 and Claude Desktop or Claude Code. It does not work in the browser or on phones.",
             ],
@@ -360,6 +380,12 @@ export const products: Product[] = [
           lead: "stj-mcp instala en su computadora una base de sentencias y sumarios del Superior Tribunal de Justicia de Brasil (STJ) y la pone a disposición del Claude que usted ya usa. Usted pregunta en lenguaje natural y recibe precedentes con la cita lista, sin salir de la conversación.",
           cta: "Quiero usar stj-mcp",
           howCta: "Cómo funciona",
+          install: {
+            download: "Descargar stj-mcp",
+            guide: "Guía de instalación",
+            free: "Descargar la versión gratuita",
+            note: "La descarga y la guía de instalación se abren en las páginas propias de stj-mcp, en portugués.",
+          },
           example: {
             heading: "En la práctica",
             you: "Usted",
@@ -448,7 +474,7 @@ export const products: Product[] = [
             heading: "Pruébelo gratis, sin límite de uso",
             lead: "La versión gratuita existe para que usted pruebe stj-mcp en su trabajo, con calma y sin compromiso. Por eso la base que la acompaña es una muestra. Las bases operativas, para el día a día del despacho, se acuerdan directamente conmigo.",
             items: [
-              ["Versión gratuita", "Descarga libre, para evaluación. Búsquedas sin límite de uso, con todas las herramientas. La base cubre las decisiones del 10 al 15 de junio de cada año: una muestra suficiente para ver cómo funciona la búsqueda en sus temas."],
+              ["Versión gratuita", "Descarga libre, para evaluación. Búsquedas sin límite de uso, con todas las herramientas. La base es una muestra reducida de la jurisprudencia, suficiente para ver cómo funciona la búsqueda en sus temas. El período y la cantidad de decisiones aparecen cuando usted le pregunta a Claude por el estado del stj-mcp."],
               ["Bases operativas", "La cobertura que su trabajo requiere, negociada directamente con el abogado o el despacho. El programa y la forma de buscar son los mismos; cambia la base."],
             ],
             cta: "Hablar sobre una base operativa",
@@ -456,7 +482,7 @@ export const products: Product[] = [
           limits: {
             heading: "Lo que necesita saber antes de usarlo",
             items: [
-              "En la versión gratuita, la base cubre solo decisiones del 10 al 15 de junio de cada año. Un resultado vacío no prueba que no exista jurisprudencia sobre el tema.",
+              "En la versión gratuita, la base es una muestra reducida; el período y la cantidad de decisiones aparecen en el estado del stj-mcp. Un resultado vacío no prueba que no exista jurisprudencia sobre el tema.",
               "\"Favorable\", \"desfavorable\" y el tema son clasificaciones automáticas, no oficiales. Verifique quién recurrió y lea la decisión.",
               "Requiere Windows 10 u 11 y Claude Desktop o Claude Code. No funciona en el navegador ni en el celular.",
             ],
