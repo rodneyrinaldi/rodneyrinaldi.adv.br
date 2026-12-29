@@ -1,4 +1,4 @@
-/** The README lists every B2B product page and every questionnaire link (D-055), so the list stays current. */
+/** The README lists every B2B product page, its install pages (D-063) and every questionnaire link (D-055), so the list stays current. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -12,6 +12,15 @@ const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 
 test("README links every product page in every language", () => {
   for (const p of landingProducts()) for (const lang of LOCALES) assert.ok(readme.includes(`${site.url}${pathOf(`product:${p.id}`, lang)})`), `${p.id} ${lang}`);
+});
+
+test("README lists every product's download and installation guide (D-063)", () => {
+  for (const p of landingProducts()) {
+    const install = p.landing?.install;
+    if (!install) continue;
+    assert.ok(readme.includes(install.download), `${p.id} download`);
+    assert.ok(readme.includes(install.guide), `${p.id} guide`);
+  }
 });
 
 test("README links every questionnaire on every page it may open on", () => {

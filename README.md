@@ -59,6 +59,13 @@ Questionários desligados, guardados como modelo:
 
 Em desenvolvimento, troque `https://rodneyrinaldi.adv.br` por `http://localhost:3000`.
 
+Páginas próprias de instalação, fora deste site, para onde a página do produto leva (D-063). Os endereços
+ficam em `install` do produto, em `src/lib/products.ts`; são só em português.
+
+| Produto | Download e instalação | Guia de instalação |
+|---|---|---|
+| stj-mcp | https://rodneyrinaldi.github.io/stj-mcp-install | https://rodneyrinaldi.github.io/stj-mcp-install/guia.html |
+
 ## Onde fica cada coisa
 
 - `src/lib/texts.ts`: todos os textos da interface, em `[pt, en, es]`.
