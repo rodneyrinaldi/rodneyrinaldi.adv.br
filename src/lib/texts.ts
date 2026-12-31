@@ -377,6 +377,30 @@ export const t = {
   b2bSoon: ["Em breve", "Coming soon", "Próximamente"],
   b2bTalk: ["Conversar sobre o B2B", "Talk about B2B", "Hablar sobre B2B"],
   b2bBack: ["Voltar ao B2B", "Back to B2B", "Volver a B2B"],
+
+  // ---------- services menu and representation (D-065) ----------
+  navServices: ["Serviços", "Services", "Servicios"],
+  navRepresentation: ["Representação", "Representation", "Representación"],
+  navB2bLawyers: ["B2B para advogados", "B2B for lawyers", "B2B para abogados"],
+  repEyebrow: ["Representação", "Representation", "Representación"],
+  repTitle: ["Casos que pedem um caminho próprio", "Cases that need a path of their own", "Casos que requieren un camino propio"],
+  repLead: [
+    "Quando o seu caso tem uma circunstância particular, ele ganha uma página própria: o que está em jogo, o que dá para fazer e como começamos. Escolha o seu caso.",
+    "When your case has a particular circumstance, it gets a page of its own: what is at stake, what can be done and how we begin. Choose your case.",
+    "Cuando su caso tiene una circunstancia particular, recibe una página propia: lo que está en juego, lo que se puede hacer y cómo empezamos. Elija su caso.",
+  ],
+  repDescription: [
+    "Casos com circunstâncias particulares, cada um com página própria: o que está em jogo, o que dá para fazer e como começamos.",
+    "Cases with particular circumstances, each with a page of its own: what is at stake, what can be done and how we begin.",
+    "Casos con circunstancias particulares, cada uno con una página propia: lo que está en juego, lo que se puede hacer y cómo empezamos.",
+  ],
+  repEmpty: [
+    "As páginas de cada caso estão sendo preparadas. Enquanto isso, conte o seu caso: eu respondo pessoalmente.",
+    "The pages for each case are being prepared. In the meantime, tell me about your case: I reply personally.",
+    "Las páginas de cada caso se están preparando. Mientras tanto, cuénteme su caso: le respondo personalmente.",
+  ],
+  repTalk: ["Contar o meu caso", "Tell me about my case", "Contarme su caso"],
+  repBack: ["Voltar a Representação", "Back to Representation", "Volver a Representación"],
   b2bToolLabel: ["Ferramenta para advogados", "A tool for lawyers", "Herramienta para abogados"],
   soonEyebrow: ["B2B · Novidades", "B2B · What's next", "B2B · Novedades"],
   soonTitle: ["Em breve", "Coming soon", "Próximamente"],

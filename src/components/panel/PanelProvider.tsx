@@ -22,27 +22,31 @@ type PanelState = { panelDepth?: number; panelBase?: string } | null;
 const depthOf = () => Number((window.history.state as PanelState)?.panelDepth ?? 0);
 
 /**
- * The pages opened from the B2B in this tab (D-054): the B2B address (panel or page) and then each page
- * reached from it by a link inside the site, in order. Lost on a reload or when the visitor goes elsewhere.
+ * The pages opened from a list of pages in this tab (D-054, D-065): the address of the B2B or of
+ * Representation (panel or page) and then each page reached from it by a link inside the site, in order.
+ * Lost on a reload or when the visitor goes elsewhere.
  */
-let b2bTrail: string[] | null = null;
+export type TrailStart = "b2b" | "representation";
+const TRAIL_STARTS: readonly string[] = ["b2b", "representation"] satisfies TrailStart[];
+let trail: string[] | null = null;
 
-/** How many history steps lead back to the B2B from the current page; 0 when it was not opened from there. */
-export function stepsBackToB2b(): number {
-  const at = b2bTrail ? b2bTrail.lastIndexOf(window.location.pathname) : -1;
+/** How many history steps lead back to that list from the current page; 0 when it was not opened from there. */
+export function stepsBackTo(start: TrailStart): number {
+  if (!trail || resolvePath(trail[0])?.view !== start) return 0;
+  const at = trail.lastIndexOf(window.location.pathname);
   return at > 0 ? at : 0;
 }
 
 function followTrail(from: string, to: string) {
-  const at = b2bTrail ? b2bTrail.lastIndexOf(from) : -1;
-  if (resolvePath(from)?.view === "b2b") b2bTrail = [from, to];
-  else if (b2bTrail && at > 0) b2bTrail = [...b2bTrail.slice(0, at + 1), to];
-  else b2bTrail = null;
+  const at = trail ? trail.lastIndexOf(from) : -1;
+  if (TRAIL_STARTS.includes(resolvePath(from)?.view ?? "")) trail = [from, to];
+  else if (trail && at > 0) trail = [...trail.slice(0, at + 1), to];
+  else trail = null;
 }
 
 /** Browser Back and Forward walk along the trail; a page off the trail ends it. */
 function syncTrail() {
-  if (b2bTrail && !b2bTrail.includes(window.location.pathname)) b2bTrail = null;
+  if (trail && !trail.includes(window.location.pathname)) trail = null;
 }
 
 export function PanelProvider({ children }: { children: ReactNode }) {

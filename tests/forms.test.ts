@@ -6,18 +6,18 @@ import { PDFDocument } from "pdf-lib";
 import { buildFormPdf } from "../src/lib/form-pdf";
 import { answerText, parseForm, pdfFileName, publicForm, validateAnswers, type FormConfig } from "../src/lib/forms";
 import { FORMS_DIR, isFormPage, loadForms } from "../src/lib/forms-store";
-import { productById } from "../src/lib/products";
+import { formPageView } from "../src/lib/routes";
 
 const files = readdirSync(FORMS_DIR).filter((f) => f.endsWith(".json"));
 
-test("every form file is valid, named after its slug, and only for B2B product pages", () => {
+test("every form file is valid, named after its slug, and only for B2B product or service pages", () => {
   assert.ok(files.length > 0);
   for (const file of files) {
     const raw = JSON.parse(readFileSync(join(FORMS_DIR, file), "utf8"));
     const { form, problems } = parseForm(raw);
     assert.deepEqual(problems, [], `${file}: ${problems.join("; ")}`);
     assert.equal(`${form!.slug}.json`, file);
-    for (const page of form!.pages) assert.ok(productById(page)?.landing, `${file}: "${page}" is not a B2B product page`);
+    for (const page of form!.pages) assert.ok(formPageView(page), `${file}: "${page}" is not a B2B product or service page`);
     // House rule: no en or em dashes in visitor texts.
     assert.doesNotMatch(JSON.stringify(raw), /[–—]/, `${file}: dash in a visitor text`);
   }
@@ -67,8 +67,9 @@ test("the browser gets the form without its switches", () => {
   assert.equal("pages" in pub, false);
 });
 
-test("forms open only on B2B product pages", () => {
+test("forms open only on B2B product and service pages", () => {
   assert.equal(isFormPage("stj-mcp"), true);
+  assert.equal(isFormPage("heranca-no-brasil"), true);
   assert.equal(isFormPage("enviar"), false);
   assert.equal(isFormPage("b2b"), false);
 });

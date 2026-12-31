@@ -1,0 +1,157 @@
+{
+  "slug": "inheritance-in-brazil",
+  "title": "First review",
+  "description": "Tell me what you know about the family and the property. You do not need to be sure of everything: answer what you know. Your answers reach only me and are not stored on the site. At the end, you download a copy of your answers as a PDF.",
+  "active": true,
+  "lang": "en",
+  "pages": [
+    "heranca-no-brasil"
+  ],
+  "submitLabel": "Send for a first review",
+  "fields": [
+    {
+      "id": "nome",
+      "type": "text",
+      "variant": "short",
+      "label": "Your name",
+      "required": true
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "variant": "short",
+      "format": "email",
+      "label": "Your e-mail",
+      "required": true
+    },
+    {
+      "id": "pais",
+      "type": "text",
+      "variant": "short",
+      "label": "Country where you live",
+      "required": true
+    },
+    {
+      "id": "idioma_resposta",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Portuguese",
+        "English",
+        "Spanish"
+      ],
+      "label": "Which language do you prefer for the reply?",
+      "required": true
+    },
+    {
+      "id": "falecido",
+      "type": "text",
+      "variant": "short",
+      "label": "Name of the person who left property in Brazil",
+      "required": true
+    },
+    {
+      "id": "parentesco",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Son or daughter",
+        "Grandchild",
+        "Great-grandchild",
+        "Spouse",
+        "Other"
+      ],
+      "label": "Your relationship to this person",
+      "required": true
+    },
+    {
+      "id": "ano_falecimento",
+      "type": "number",
+      "min": 1900,
+      "max": 2026,
+      "step": 1,
+      "label": "Approximate year of death",
+      "required": false
+    },
+    {
+      "id": "ultimo_endereco",
+      "type": "text",
+      "variant": "short",
+      "label": "Last city and state in Brazil, if you know",
+      "required": false
+    },
+    {
+      "id": "geracoes",
+      "type": "text",
+      "variant": "long",
+      "label": "Who in the family, between you and this person, has died, and when? For example: my father died in 2015, after my grandfather.",
+      "required": true
+    },
+    {
+      "id": "bens",
+      "type": "options",
+      "selection": "multiple",
+      "options": [
+        "House or apartment",
+        "Land or rural property",
+        "Bank account or investment",
+        "Vehicle",
+        "Other",
+        "I do not know"
+      ],
+      "label": "What you know or believe exists",
+      "required": true
+    },
+    {
+      "id": "bens_detalhe",
+      "type": "text",
+      "variant": "long",
+      "label": "Tell me what you know about the property",
+      "required": false
+    },
+    {
+      "id": "familia_no_brasil",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Yes",
+        "No",
+        "I do not know"
+      ],
+      "label": "Are there relatives in Brazil looking after the property or living in it?",
+      "required": true
+    },
+    {
+      "id": "inventario_aberto",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Yes",
+        "No",
+        "I do not know"
+      ],
+      "label": "Has any probate already been opened?",
+      "required": true
+    },
+    {
+      "id": "documentos",
+      "type": "options",
+      "selection": "multiple",
+      "options": [
+        "Death certificate",
+        "Family birth or marriage certificates",
+        "Property deed or registry record",
+        "None yet"
+      ],
+      "label": "Which documents do you already have?",
+      "required": false
+    },
+    {
+      "id": "observacoes",
+      "type": "text",
+      "variant": "long",
+      "label": "Anything else I should know?",
+      "required": false
+    }
+  ]
+}

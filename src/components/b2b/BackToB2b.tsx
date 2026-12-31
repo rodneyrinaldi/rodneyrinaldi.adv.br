@@ -2,18 +2,19 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { stepsBackToB2b } from "../panel/PanelProvider";
+import { stepsBackTo, type TrailStart } from "../panel/PanelProvider";
 
 /**
- * "Back to B2B" on the B2B full pages (D-050 to D-054). It shows only when the page was opened from the B2B
- * (its panel or its page) in this tab, and then goes back through the history to where the visitor was,
+ * "Back to B2B" on the B2B full pages (D-050 to D-054), and "Back to Representation" on the service pages
+ * (D-065, `from="representation"`). It shows only when the page was opened from that list (its panel or its
+ * page) in this tab, and then goes back through the history to where the visitor was,
  * with the page under the panel still alive (D-052). A page opened directly, such as from a post on social
  * media, offers no way back: there is nothing to go back to.
  */
-export function BackToB2b({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+export function BackToB2b({ href, className, children, from = "b2b" }: { href: string; className?: string; children: ReactNode; from?: TrailStart }) {
   const pathname = usePathname();
   const [steps, setSteps] = useState(0);
-  useEffect(() => setSteps(stepsBackToB2b()), [pathname]);
+  useEffect(() => setSteps(stepsBackTo(from)), [pathname, from]);
   if (!steps) return null;
   return (
     <a

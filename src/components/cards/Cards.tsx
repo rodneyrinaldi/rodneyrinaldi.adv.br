@@ -2,12 +2,13 @@
  * Cards of the home page and the panels: situations, readings (both open panels) and support
  * resources (not clickable: same look and hover, plain pointer).
  */
-import type { LucideIcon } from "lucide-react";
+import { Globe, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { situationById, type AdvisoryProfile, type Reading, type Situation } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { isLive, type Product } from "@/lib/products";
 import { pathOf } from "@/lib/routes";
+import type { Service } from "@/lib/services";
 import { t } from "@/lib/texts";
 import { advisoryIcons, productIcons, situationIcons } from "../icons";
 import { Motif } from "../Motif";
@@ -60,6 +61,19 @@ export function ProductCard({ product, lang, plain = false }: { product: Product
   return (
     <Link className={styles.card} href={pathOf(live ? `product:${product.id}` : "soon", lang)}>
       {inner}
+    </Link>
+  );
+}
+
+/** A service of the Representation panel (D-065); only published services get a card. */
+export function ServiceCard({ service, lang }: { service: Service; lang: Locale }) {
+  const text = pick(service.text, lang).card;
+  return (
+    <Link className={styles.card} href={pathOf(`service:${service.id}`, lang)}>
+      <Motif seed={`service-${service.id}`} className={styles.motif} />
+      <Globe className={styles.icon} aria-hidden="true" strokeWidth={1.8} />
+      <b className={styles.title}>{text.name}</b>
+      <small className={styles.productText}>{text.short}</small>
     </Link>
   );
 }

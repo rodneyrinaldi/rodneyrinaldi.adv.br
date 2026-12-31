@@ -1,12 +1,12 @@
 /**
  * Reads the form files in src/content/forms (D-055). Server only: the browser never sees the list of
- * forms, only the one its link names, and only while it is active and allowed on that product page.
+ * forms, only the one its link names, and only while it is active and allowed on that page.
  * Files are read on each request, so a form switched on or off in the repository needs no code change.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parseForm, type FormConfig } from "./forms";
-import { productById } from "./products";
+import { formPageView } from "./routes";
 
 // The files are shipped with the route by outputFileTracingIncludes in next.config.ts, so the bundler is told
 // not to trace these reads (it would otherwise pull the whole project into the server code).
@@ -33,14 +33,14 @@ export function loadForms(dir = FORMS_DIR): FormConfig[] {
   return forms;
 }
 
-/** Whether a B2B product id has a page of its own, the only pages where a form can open. */
-export function isFormPage(productId: string): boolean {
-  return !!productById(productId)?.landing;
+/** Whether an id is a B2B product with a page of its own or a service (D-064), the only pages where a form can open. */
+export function isFormPage(pageId: string): boolean {
+  return formPageView(pageId) !== null;
 }
 
-/** The form a link names, if it exists, is active and may open on this product page; otherwise null. */
-export function formFor(slug: string, productId: string): FormConfig | null {
-  if (!isFormPage(productId)) return null;
+/** The form a link names, if it exists, is active and may open on this page; otherwise null. */
+export function formFor(slug: string, pageId: string): FormConfig | null {
+  if (!isFormPage(pageId)) return null;
   const form = loadForms().find((f) => f.slug === slug);
-  return form && form.active && form.pages.includes(productId) ? form : null;
+  return form && form.active && form.pages.includes(pageId) ? form : null;
 }

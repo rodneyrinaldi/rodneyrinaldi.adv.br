@@ -7,6 +7,7 @@
  */
 import { advisoryProfiles, readings, situations } from "./content";
 import { SOON_SLUG, isLive, landingProducts, productById } from "./products";
+import { isLiveService, serviceById, services } from "./services";
 import { DEFAULT_LOCALE, LOCALES, isLocale, pick, prefix, type Locale, type Tr } from "./i18n";
 
 const SECTIONS = {
@@ -15,6 +16,8 @@ const SECTIONS = {
   simulator: ["simulador-de-partilha", "division-simulator", "simulador-de-particion"],
   advisory: ["assessoria", "advisory", "asesoria"],
   b2b: ["b2b", "b2b", "b2b"],
+  /** The services for clients: a panel with a card per service, each opening its own page below it (D-065). */
+  representation: ["representacao", "representation", "representacion"],
   about: ["quem-sou", "about", "quien-soy"],
   help: ["como-posso-ajudar", "how-can-i-help", "como-puedo-ayudar"],
   privacy: ["privacidade", "privacy", "privacidad"],
@@ -23,11 +26,22 @@ const SECTIONS = {
 } as const satisfies Record<string, Tr>;
 
 type Section = keyof typeof SECTIONS;
-/** "soon" and "product:<id>" live under /b2b and are full pages, never panels (D-044, D-045). */
-export type View = "home" | Section | "soon" | `situation:${string}` | `reading:${string}` | `advisory:${string}` | `product:${string}`;
+/**
+ * "soon" and "product:<id>" live under /b2b and are full pages, never panels (D-044, D-045); "service:<id>"
+ * lives under /representacao and is a full page too (D-064, D-065).
+ */
+export type View =
+  | "home"
+  | Section
+  | "soon"
+  | `situation:${string}`
+  | `reading:${string}`
+  | `advisory:${string}`
+  | `product:${string}`
+  | `service:${string}`;
 
 /** Views that open as panels over the page (D-007). "sent" and "failed" are plain pages (no JavaScript). */
-export const PANEL_SECTIONS: Section[] = ["situations", "advisory", "b2b", "readings", "simulator", "about", "help", "privacy"];
+export const PANEL_SECTIONS: Section[] = ["situations", "advisory", "representation", "b2b", "readings", "simulator", "about", "help", "privacy"];
 
 /** Every view, in sitemap order. */
 export function allViews(): View[] {
@@ -38,6 +52,8 @@ export function allViews(): View[] {
     "simulator",
     "advisory",
     ...advisoryProfiles.map((p) => `advisory:${p.id}` as View),
+    "representation",
+    ...services.map((s) => `service:${s.id}` as View),
     "b2b",
     ...landingProducts().map((p) => `product:${p.id}` as View),
     "soon",
@@ -68,6 +84,10 @@ export function segmentsOf(view: View, lang: Locale): string[] {
     const p = productById(id);
     return p?.landing ? [pick(SECTIONS.b2b, lang), p.slug] : [];
   }
+  if (kind === "service") {
+    const s = serviceById(id);
+    return s ? [pick(SECTIONS.representation, lang), pick(s.slug, lang)] : [];
+  }
   if (kind === "advisory" && id) {
     const p = advisoryProfiles.find((x) => x.id === id);
     return p ? [pick(SECTIONS.advisory, lang), pick(p.slug, lang)] : [];
@@ -89,6 +109,10 @@ export function viewOf(lang: Locale, segments: string[]): View | null {
   const section = (Object.keys(SECTIONS) as Section[]).find((k) => pick(SECTIONS[k], lang) === first);
   if (!section) return null;
   if (second === undefined) return section;
+  if (section === "representation") {
+    const s = services.find((x) => pick(x.slug, lang) === second);
+    return s ? `service:${s.id}` : null;
+  }
   if (section === "situations") {
     const s = situations.find((x) => pick(x.slug, lang) === second);
     return s ? `situation:${s.id}` : null;
@@ -128,7 +152,7 @@ export function isPanelPath(pathname: string): boolean {
   return !!found && isPanelView(found.view);
 }
 
-/** Whether a view is in the sitemap and open to search engines: not the after-sending pages, not draft product pages. */
+/** Whether a view is in the sitemap and open to search engines: not the after-sending pages, not drafts. */
 export function isIndexed(view: View): boolean {
   if (view === "sent" || view === "failed") return false;
   const [kind, id] = view.split(":");
@@ -136,7 +160,31 @@ export function isIndexed(view: View): boolean {
     const p = productById(id);
     return !!p && isLive(p);
   }
+  if (kind === "service") {
+    const s = serviceById(id);
+    return !!s && isLiveService(s);
+  }
   return true;
+}
+
+/** Full pages of their own, never a panel frame: B2B products, "coming soon" and services. */
+export function isFullPageView(view: View): boolean {
+  return view === "soon" || view.startsWith("product:") || view.startsWith("service:");
+}
+
+/**
+ * Language search engines offer to visitors whose language is none of the three (x-default): Portuguese,
+ * except on service pages for people abroad, where it is English (D-064).
+ */
+export function defaultLocaleOf(view: View): Locale {
+  return view.startsWith("service:") ? "en" : DEFAULT_LOCALE;
+}
+
+/** The page a questionnaire may open on (D-055): a B2B product with a page, or a service (D-064). */
+export function formPageView(id: string): View | null {
+  if (productById(id)?.landing) return `product:${id}`;
+  if (serviceById(id)) return `service:${id}`;
+  return null;
 }
 
 /** The same view in every language (hreflang and the language menu). */
@@ -170,7 +218,7 @@ export const API = {
   form: (slug: string) => `/api/formularios/${encodeURIComponent(slug)}`,
 } as const;
 
-/** The link parameter that opens a questionnaire on a B2B product page: /b2b/stj-mcp?form=<slug> (D-055). */
+/** The link parameter that opens a questionnaire on a B2B product or service page: /b2b/stj-mcp?form=<slug> (D-055, D-064). */
 export const FORM_PARAM = "form";
 
 export const STATUS_PATH = "/status";

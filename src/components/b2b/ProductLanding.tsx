@@ -232,7 +232,7 @@ export function ProductLanding({ product, lang }: { product: Product; lang: Loca
 
       {/* Questionnaire opened by a link with ?form=<slug>, at the end: the visitor answers after reading about
           the product, just before the footer. Renders nothing otherwise (D-055, D-056). */}
-      <FormFold productId={product.id} />
+      <FormFold pageId={product.id} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
     </div>

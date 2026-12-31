@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amostra · Herança no Brasil para famílias no exterior</title>
+<!--
+  Amostra para aprovação (D-064): página do serviço "Herança no Brasil para famílias que vivem no exterior",
+  nos três idiomas, com o questionário de primeira análise (?form=), a linha na situação de herança e as entradas
+  do herdei.adv.br. Arquivo único, sem nada de fora. Fontes finais: Manrope e Nunito Sans (empacotadas no
+  site); aqui valem as do sistema. Cores e medidas vêm de src/styles/tokens.css e do prototipo/b2b.html.
+  Textos: docs/textos/heranca-no-brasil.md. "Quem herda na sua família" é uma proposta nova desta amostra.
+-->
+<script>
+  try { const m = localStorage.getItem("rr-mode"); if (m) document.documentElement.dataset.mode = m; } catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --petrol: #1f5c6b; --terracotta: #d4956a; --sand: #e9d8c4; --sage: #8fa98f; --teal: #3a8e9e;
+  --bg: light-dark(#fbfaf7, #0a1418);
+  --bg-alt: light-dark(#f3efe8, #0e1c21);
+  --surface: light-dark(#ffffff, #12252c);
+  --surface-glass: light-dark(rgba(255,255,255,.96), rgba(18,37,44,.95));
+  --line: light-dark(rgba(28,42,48,.12), rgba(233,216,196,.13));
+  --text: light-dark(#1c2a30, #f2ede5);
+  --text-soft: light-dark(#4e5d63, #a9b8bb);
+  --accent-ink: light-dark(#1f5c6b, #e9d8c4);
+  --accent-warm: light-dark(#b0683a, #d4956a);
+  --label: light-dark(#6e8c6e, #8fa98f);
+  --hover: light-dark(rgba(28,42,48,.06), rgba(255,255,255,.07));
+  --advisory-line: light-dark(rgba(31,92,107,.2), rgba(233,216,196,.2));
+  --shadow-color: light-dark(rgba(28,42,48,.12), rgba(0,0,0,.4));
+  --shadow-card: 0 14px 30px var(--shadow-color);
+  --stage-from: #1f5c6b; --stage-to: #0c252b; --on-stage: #f2ede5; --on-stage-soft: #c9d6d6;
+  --heir-bg: light-dark(rgba(212,149,106,.16), rgba(212,149,106,.18));
+  --heir-line: light-dark(#b0683a, #d4956a);
+  --gone-bg: light-dark(rgba(28,42,48,.05), rgba(255,255,255,.05));
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Nunito Sans", system-ui, sans-serif;
+  --radius-sm: 12px; --radius-lg: 18px;
+  --width-page: 1240px; --gutter: max(5vw, 16px);
+  --tap: 44px;
+}
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--font-text); }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; font-weight: 600; margin: 0 0 12px; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.01em; max-width: 22ch; }
+h3 { font-size: 18px; }
+.wrap { max-width: var(--width-page); margin: 0 auto; padding: 0 var(--gutter); }
+.lead { font-size: 19px; color: var(--text-soft); max-width: 62ch; }
+.note { font-size: 14px; color: var(--text-soft); }
+.eyebrow { font: 700 13px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--label); margin: 0 0 12px; }
+.band { padding: clamp(56px, 8vw, 96px) 0; }
+.band.alt { background: var(--bg-alt); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: transparent; color: inherit; text-decoration: none; font: 700 16px/1 var(--font-text); cursor: pointer; }
+.btn.main { background: var(--terracotta); border-color: var(--terracotta); color: #1b1410; }
+.btn:hover { box-shadow: var(--shadow-card); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* sample switcher (only in the prototype) */
+.sample { position: fixed; z-index: 90; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: var(--radius-sm); background: var(--surface-glass); border: 1px solid var(--line); box-shadow: var(--shadow-card); font-size: 13px; max-width: calc(100vw - 20px); overflow-x: auto; }
+.sample button { padding: 8px 11px; border-radius: 9px; border: 0; background: transparent; color: var(--text-soft); white-space: nowrap; font: inherit; cursor: pointer; }
+.sample button[aria-pressed="true"] { background: var(--petrol); color: #fff; }
+
+/* site header, lean (as on the B2B pages) */
+.top { position: sticky; top: 0; z-index: 20; background: var(--surface-glass); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+.top .wrap { display: flex; align-items: center; gap: 14px; height: 68px; }
+.seal { width: 40px; height: 40px; border-radius: 50%; background: var(--petrol); color: #fff; display: grid; place-items: center; font: 700 17px/1 var(--font-display); text-decoration: none; flex: none; }
+.who { line-height: 1.2; font-size: 14px; }
+.who b { display: block; font-family: var(--font-display); font-size: 16px; }
+.who span { color: var(--text-soft); }
+.prefs { margin-left: auto; display: flex; gap: 6px; }
+.pref { min-width: var(--tap); height: var(--tap); padding: 0 10px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; font: 700 14px/1 var(--font-text); }
+.lean { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 15px; }
+.lean:hover { background: var(--hover); }
+.lean.help { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.langs { display: flex; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.langs button { height: calc(var(--tap) - 2px); padding: 0 11px; border: 0; background: transparent; color: var(--text-soft); font: 700 14px/1 var(--font-text); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+
+/* hero on the petrol stage */
+.stage { margin-top: 28px; border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, var(--stage-from), var(--stage-to)); color: var(--on-stage); padding: clamp(32px, 6vw, 80px); }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); letter-spacing: -.01em; }
+.hero .label { font: 700 13px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 18px; }
+.hero p.lead { color: var(--on-stage-soft); }
+.stage .btn:not(.main) { border-color: rgba(242,237,229,.35); color: var(--on-stage); }
+.globe { width: 100%; max-width: 380px; justify-self: center; }
+.globe .arc { fill: none; stroke: var(--terracotta); stroke-width: 2; stroke-dasharray: 6 8; animation: dash 18s linear infinite; }
+.globe .ring { fill: none; stroke: rgba(242,237,229,.28); stroke-width: 1.4; }
+.globe .dot { fill: var(--sand); }
+.globe .home-dot { fill: var(--terracotta); }
+.globe text { fill: var(--on-stage-soft); font: 600 13px var(--font-text); }
+@keyframes dash { to { stroke-dashoffset: -280; } }
+@media (prefers-reduced-motion: reduce) { .globe .arc { animation: none; } }
+
+/* cards */
+.grid { display: grid; gap: 16px; margin-top: 28px; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.card { padding: 22px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--advisory-line); }
+.card h3 { margin-bottom: 6px; }
+.card p { margin: 0; font-size: 15px; color: var(--text-soft); }
+.card .shape { width: 34px; height: 34px; margin-bottom: 12px; color: var(--accent-warm); }
+
+/* who inherits, interactive */
+.tree-box { margin-top: 30px; padding: clamp(18px, 3vw, 30px); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--advisory-line); }
+.tree-box h3 { font-size: 20px; }
+.choice { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+.choice button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 15px/1 var(--font-text); cursor: pointer; }
+.choice button[aria-pressed="true"] { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.tree { display: grid; gap: 10px; justify-items: center; }
+.gen { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.person { min-width: 150px; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); text-align: center; background: var(--bg); transition: background .3s, border-color .3s; }
+.person b { display: block; font-family: var(--font-display); }
+.person small { color: var(--text-soft); font-size: 13px; }
+.person.gone { background: var(--gone-bg); }
+.person.gone b::after { content: " \271D"; font-weight: 400; color: var(--text-soft); }
+.person.heir { background: var(--heir-bg); border-color: var(--heir-line); }
+.link-v { width: 2px; height: 18px; background: var(--line); }
+.tree-say { margin: 20px auto 0; max-width: 64ch; text-align: center; font-size: 16px; }
+.tree-say strong { color: var(--accent-warm); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; padding: 22px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--petrol); color: #fff; font: 700 15px/1 var(--font-display); margin-bottom: 12px; }
+.steps b { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 4px; }
+.steps span { font-size: 15px; color: var(--text-soft); }
+
+/* risks */
+.risks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.risks li { padding: 18px 18px 18px 20px; border-left: 3px solid var(--sage); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.risks b { display: block; font-family: var(--font-display); margin-bottom: 4px; }
+.risks span { font-size: 15px; color: var(--text-soft); }
+
+/* bring */
+.bring { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.checks li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 6px; border: 2px solid var(--sage); }
+
+/* words */
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px; margin: 26px 0 0; }
+.words div { padding: 14px 0; border-top: 1px solid var(--line); }
+.words dt { font: 700 17px/1.3 var(--font-display); color: var(--accent-warm); margin-bottom: 4px; }
+.words dd { margin: 0; font-size: 15px; color: var(--text-soft); }
+
+/* faq */
+.faq { margin-top: 24px; max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 18px 0; font: 600 18px/1.3 var(--font-display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; color: var(--accent-warm); font-size: 22px; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: 0 0 18px; color: var(--text-soft); max-width: 70ch; }
+.limits { margin: 22px 0 0; padding-left: 20px; max-width: 70ch; }
+.limits li { margin-bottom: 8px; }
+
+/* final */
+.final { text-align: center; margin-bottom: 40px; }
+.final h2 { margin: 0 auto 8px; max-width: 24ch; }
+.final .actions { justify-content: center; }
+.final .oab { margin: 22px 0 0; color: var(--on-stage-soft); font-size: 15px; }
+
+/* questionnaire fold */
+.fold { display: none; }
+.fold.open { display: block; }
+.form { max-width: 760px; display: grid; gap: 18px; margin-top: 24px; }
+.field label, .field legend { display: block; font-weight: 700; margin-bottom: 6px; }
+.field small { font-weight: 400; color: var(--text-soft); }
+.field input, .field textarea { width: 100%; min-height: var(--tap); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
+.field textarea { min-height: 96px; resize: vertical; }
+fieldset.field { border: 0; padding: 0; margin: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; margin: 0; }
+.opts input { width: auto; min-height: 0; margin: 0; accent-color: var(--petrol); }
+.sent { padding: 18px 20px; border-radius: var(--radius-lg); background: var(--heir-bg); border: 1px solid var(--heir-line); }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); padding: 34px 0 90px; font-size: 14px; color: var(--text-soft); }
+
+/* other views of the sample */
+.view { display: none; }
+.view.on { display: block; }
+.mock { max-width: 760px; margin: 40px auto; }
+.mock .panel { border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 28px; }
+.mock .tag { font-size: 13px; color: var(--text-soft); margin-bottom: 12px; }
+.mock ul { margin: 0 0 18px; padding-left: 20px; }
+.mock .tie { margin-top: 18px; padding: 16px 18px; border-radius: var(--radius-sm); background: var(--heir-bg); border: 1px solid var(--heir-line); }
+.mock .tie a { font-weight: 700; color: var(--accent-ink); }
+.mock.wide { max-width: 980px; }
+.mock .tag { margin-top: 34px; }
+.h-band { display: grid; grid-template-columns: 1.4fr .6fr; gap: 28px; align-items: center; border-radius: var(--radius-lg); padding: 32px; background: light-dark(#f5efe6, #15221f); border: 1px solid var(--line); }
+.h-band h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.h-globe { width: 100%; max-width: 200px; color: var(--accent-ink); justify-self: center; }
+.h-theme { border-radius: var(--radius-lg); padding: 28px; background: var(--surface); border: 1px solid var(--line); }
+.h-list { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: a; }
+.h-list li { counter-increment: a; display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font: 600 17px/1.35 var(--font-display); }
+.h-list li::before { content: counter(a); color: var(--accent-warm); font-size: 15px; }
+.h-end { margin: 18px 0 0; font-size: 15px; }
+.h-end a, .h-note a { color: var(--accent-ink); font-weight: 700; }
+.h-note { padding: 16px 18px; border-left: 3px solid var(--terracotta); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.herdei { border-radius: var(--radius-lg); padding: 28px; background: light-dark(#f5efe6, #15221f); border: 1px solid var(--line); }
+.herdei h3 { font-size: 22px; }
+.explain { max-width: 760px; margin: 0 auto; color: var(--text-soft); font-size: 15px; }
+
+@media (max-width: 900px) {
+  .hero, .bring { grid-template-columns: 1fr; }
+  .globe { max-width: 260px; order: -1; }
+  .grid.three, .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid.three, .grid.two, .steps, .h-band { grid-template-columns: 1fr; }
+  .who { font-size: 12px; }
+  .who b { font-size: 15px; }
+  .langs button { padding: 0 8px; }
+  .lean { display: none; }
+  .stage { border-radius: 20px; margin-top: 16px; }
+  .person { min-width: 120px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="seal" href="#" aria-label="Rodney Rinaldi">rr</a>
+    <div class="who"><b>Rodney Rinaldi</b><span data-t="role"></span></div>
+    <div class="prefs">
+      <a class="lean" href="#" data-goto="situation" data-t="back"></a>
+      <a class="lean help" href="#" data-t="help"></a>
+      <div class="langs" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt">PT</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <button class="pref" type="button" id="mode" aria-label="Tema">&#9681;</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ the service page ============ -->
+<main class="view on" id="v-page">
+  <section class="wrap">
+    <div class="stage hero">
+      <div>
+        <p class="label" data-t="label"></p>
+        <h1 data-t="title"></h1>
+        <p class="lead" data-t="lead"></p>
+        <div class="actions">
+          <a class="btn main" href="#primeira-analise" data-open-form data-t="cta"></a>
+          <a class="btn" href="#como-funciona" data-t="how"></a>
+        </div>
+      </div>
+      <svg class="globe" viewBox="0 0 320 320" aria-hidden="true">
+        <circle class="ring" cx="160" cy="160" r="140"/>
+        <ellipse class="ring" cx="160" cy="160" rx="140" ry="54"/>
+        <ellipse class="ring" cx="160" cy="160" rx="62" ry="140"/>
+        <path class="arc" d="M196 222 C 150 120, 110 90, 70 84"/>
+        <path class="arc" d="M196 222 C 230 140, 250 110, 262 96"/>
+        <path class="arc" d="M196 222 C 170 170, 120 160, 88 176"/>
+        <circle class="dot" cx="70" cy="84" r="6"/>
+        <circle class="dot" cx="262" cy="96" r="6"/>
+        <circle class="dot" cx="88" cy="176" r="6"/>
+        <circle class="home-dot" cx="196" cy="222" r="9"/>
+        <text x="206" y="250" data-t="brazil"></text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow" data-t="caseEyebrow"></p>
+      <h2 data-t="caseHeading"></h2>
+      <div class="grid three" id="cases"></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2 data-t="whoHeading"></h2>
+      <div class="grid two" id="who"></div>
+      <div class="tree-box">
+        <h3 data-t="treeHeading"></h3>
+        <p class="note" data-t="treeLead"></p>
+        <div class="choice" id="choice" role="group"></div>
+        <div class="tree" id="tree" aria-live="polite"></div>
+        <p class="tree-say" id="tree-say"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 data-t="farHeading"></h2>
+      <div class="grid three" id="far"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="como-funciona">
+    <div class="wrap">
+      <p class="eyebrow" data-t="how"></p>
+      <h2 data-t="stepsHeading"></h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 data-t="timeHeading"></h2>
+      <p class="lead" data-t="timeLead"></p>
+      <ul class="risks" id="risks"></ul>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap bring">
+      <div>
+        <h2 data-t="bringHeading"></h2>
+        <p class="lead" data-t="bringNote"></p>
+        <div class="actions"><a class="btn main" href="#primeira-analise" data-open-form data-t="cta"></a></div>
+      </div>
+      <ul class="checks" id="bring"></ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 data-t="wordsHeading"></h2>
+      <dl class="words" id="words"></dl>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2 data-t="faqHeading"></h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 data-t="limitsHeading"></h2>
+      <ul class="limits" id="limits"></ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="stage final">
+      <h2 data-t="final"></h2>
+      <div class="actions">
+        <a class="btn main" href="#primeira-analise" data-open-form data-t="cta"></a>
+        <a class="btn" href="#" data-t="talk"></a>
+      </div>
+      <p class="oab">Rodney Rinaldi · <span data-t="roleShort"></span> · OAB/SP 417.198</p>
+    </div>
+  </section>
+
+  <!-- questionnaire, only with ?form=<slug> (D-055) -->
+  <section class="band alt fold" id="primeira-analise">
+    <div class="wrap">
+      <p class="eyebrow" data-t="formEyebrow"></p>
+      <h2 data-t="formTitle"></h2>
+      <p class="lead" data-t="formLead"></p>
+      <form class="form" id="form" novalidate></form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ situation panel with the new line ============ -->
+<main class="view" id="v-situation">
+  <div class="wrap mock">
+    <p class="explain" data-t="explainSituation"></p>
+    <div class="panel">
+      <p class="tag" data-t="sitGroup"></p>
+      <h2 data-t="sitTitle"></h2>
+      <p class="lead" data-t="sitHeadline"></p>
+      <ul id="sit-stake"></ul>
+      <p class="note" data-t="sitDots"></p>
+      <div class="tie"><a href="#" data-goto="page" data-t="sitLink"></a></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ herdei.adv.br: band on the home, new theme, note in the guide ============ -->
+<main class="view" id="v-herdei">
+  <div class="wrap mock wide">
+    <p class="explain" data-t="explainHerdei"></p>
+
+    <p class="tag">herdei.adv.br · <span data-t="hHomeTag"></span></p>
+    <div class="h-band">
+      <div>
+        <h3 data-t="herdeiTitle"></h3>
+        <p data-t="herdeiText"></p>
+        <div class="actions">
+          <a class="btn main" href="#tema" data-t="herdeiRead"></a>
+          <a class="btn" href="#" data-goto="page" data-t="herdeiCta"></a>
+        </div>
+      </div>
+      <svg class="h-globe" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.4"/>
+        <ellipse cx="100" cy="100" rx="86" ry="33" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.4"/>
+        <path d="M122 138 C 95 75, 70 58, 44 54" fill="none" stroke="#d4956a" stroke-width="2" stroke-dasharray="5 6"/>
+        <path d="M122 138 C 140 90, 152 70, 162 60" fill="none" stroke="#d4956a" stroke-width="2" stroke-dasharray="5 6"/>
+        <circle cx="44" cy="54" r="5" fill="currentColor"/><circle cx="162" cy="60" r="5" fill="currentColor"/>
+        <circle cx="122" cy="138" r="7" fill="#d4956a"/>
+      </svg>
+    </div>
+
+    <p class="tag" id="tema">herdei.adv.br · <span data-t="hThemeTag"></span></p>
+    <div class="h-theme">
+      <h3 data-t="themeTitle"></h3>
+      <ol class="h-list" id="theme"></ol>
+      <p class="h-end"><a href="#" data-goto="page" data-t="themeEnd"></a></p>
+    </div>
+
+    <p class="tag">herdei.adv.br · <span data-t="hGuideTag"></span></p>
+    <div class="h-note"><a href="#tema" data-t="guideNote"></a></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Rodney Rinaldi · <span data-t="roleShort"></span> · OAB/SP 417.198 · São Paulo, SP</div>
+</footer>
+
+<nav class="sample" aria-label="Amostra">
+  <button type="button" data-view="page" aria-pressed="true">Página</button>
+  <button type="button" data-view="form">Com ?form=</button>
+  <button type="button" data-view="situation">Situação de herança</button>
+  <button type="button" data-view="herdei">No herdei</button>
+</nav>
+
+<script>
+const T = {
+pt: {
+  role: "Advogado · OAB/SP 417.198", roleShort: "Advogado", brazil: "Brasil",
+  label: "Inventário com herdeiros no exterior",
+  title: "Herança no Brasil para famílias que vivem no exterior",
+  lead: "Seus pais, avós ou bisavós deixaram bens no Brasil e a família hoje vive em outro país? O inventário desses bens precisa ser feito aqui, pela lei brasileira. Explico quem herda e o que dá para fazer de longe, e conduzo o processo do começo ao registro, em regra sem que você precise viajar.",
+  cta: "Começar pela primeira análise", how: "Como funciona", talk: "Falar comigo",
+  caseEyebrow: "Para quem é", caseHeading: "É o seu caso?",
+  cases: [
+    ["Os avós moravam no Brasil e a família foi embora", "Os bens ficaram aqui: uma casa, um terreno, uma conta. Os filhos ou os netos vivem hoje em outro país e o inventário nunca foi feito."],
+    ["Um filho faleceu antes dos pais", "Quando um filho falece antes do pai ou da mãe, os filhos dele herdam no lugar dele. Netos e bisnetos podem ser herdeiros diretos dos avós."],
+    ["Um filho faleceu depois, no exterior", "Se o filho ainda estava vivo quando o avô faleceu, ele chegou a herdar. A parte dele passa aos herdeiros dele, e são dois inventários a resolver, muitas vezes juntos."],
+    ["Ninguém sabe ao certo o que existe", "Às vezes resta só um nome, uma cidade e uma lembrança. A busca começa pelo último endereço no Brasil e pelos registros públicos."],
+    ["Parentes no Brasil estão com o imóvel", "Primos ou tios podem estar morando nele ou cuidando dele. O inventário põe no papel a parte que é sua, de preferência por acordo."],
+    ["Você nunca veio ao Brasil", "Não é preciso conhecer o país nem falar português para receber o que é seu por herança."],
+  ],
+  whoHeading: "Quem herda, quando a família atravessou fronteiras",
+  who: [
+    ["Os bens no Brasil se resolvem no Brasil", "A lei brasileira dá à Justiça e aos cartórios do Brasil a competência para o inventário de bens situados aqui, mesmo que os herdeiros morem fora. Uma decisão de outro país não basta para transferir um imóvel brasileiro."],
+    ["Filhos herdam diretamente", "Se o filho ou a filha está vivo quando o pai ou a mãe falece, é ele quem herda, diretamente, mesmo morando fora do Brasil. Os netos só entram depois, pela herança do próprio filho."],
+    ["Netos no lugar do filho", "Se o filho faleceu antes do avô, os netos recebem juntos a parte que seria dele. Isso vale também para os bisnetos, quando o neto também já faleceu."],
+    ["Heranças em sequência", "Se o filho faleceu depois do avô, a herança passou por ele. A parte dele no Brasil também precisa de inventário aqui, e as duas sucessões podem ser tratadas juntas quando os herdeiros são os mesmos."],
+    ["Regras de outro país", "Quando um dos falecidos morava fora, as regras do país dele podem influir em quem herda a parte dele. Esse ponto é analisado caso a caso, com os documentos de cada país."],
+  ],
+  treeHeading: "Quem herda na sua família?", treeLead: "Escolha o que aconteceu com o filho ou a filha dos avós. É uma ilustração simples: o seu caso real sai da primeira análise.",
+  treeChoices: ["Está vivo", "Faleceu antes do avô", "Faleceu depois do avô"],
+  people: { grand: "Avô ou avó", grandSub: "deixou bens no Brasil", child: "Filho ou filha", childSub: ["vivo", "faleceu antes", "faleceu depois"], kid: "Neto ou neta", kidSub: "você, no exterior" },
+  treeSay: [
+    "O filho herda diretamente. Os netos só entram mais tarde, pela herança do próprio filho.",
+    "<strong>Os netos herdam no lugar do filho</strong>, por representação, direto no inventário dos avós.",
+    "<strong>São dois inventários em sequência</strong>: o filho chegou a herdar, e a parte dele passa aos netos. No Brasil, os dois podem andar juntos.",
+  ],
+  farHeading: "O que dá para fazer de onde você está",
+  far: [
+    ["Procuração", "Você assina uma procuração no consulado brasileiro ou num tabelião do seu país, e eu represento você aqui."],
+    ["Apostila e tradução", "Documentos estrangeiros recebem a apostila da Convenção de Haia (ou a legalização consular, nos países que não a adotam) e tradução juramentada no Brasil. Eu indico exatamente quais documentos e em que ordem."],
+    ["CPF", "O herdeiro estrangeiro precisa de CPF, o cadastro de pessoa física. Ele é feito pelo consulado ou pelos canais da Receita Federal, sem viagem."],
+    ["Conversas por vídeo", "As reuniões são por videochamada, no seu fuso horário, em português, inglês ou espanhol."],
+    ["Documentos do Brasil", "Certidões de nascimento, casamento e óbito dos avós, matrículas de imóveis e outros registros brasileiros eu busco daqui."],
+  ],
+  stepsHeading: "Do primeiro contato ao bem registrado",
+  steps: [
+    ["Primeira análise", "Você responde a um questionário curto sobre a família e os bens. Com ele, digo se há caminho e o que ainda falta saber."],
+    ["Mapa da família", "Montamos a árvore dos herdeiros com as certidões de cada geração, no Brasil e fora."],
+    ["Busca dos bens", "Imóveis, contas, veículos e outros bens são procurados nos registros públicos a partir dos dados que existem."],
+    ["Cartório ou Justiça", "Com todos de acordo, o inventário costuma ser feito em cartório, em geral de forma mais simples. Sem acordo, ou quando a lei exige, vai à Justiça. Explico qual caminho cabe no seu caso."],
+    ["Imposto e registro", "O imposto sobre a herança (ITCMD) é pago ao estado brasileiro, conforme as regras de cada um, e a partilha é registrada no cartório de imóveis."],
+    ["Depois da partilha", "Com o bem no seu nome, você decide: manter, alugar ou vender. Na venda, há imposto sobre o ganho e regras para enviar o dinheiro ao exterior, e o caminho é planejado antes."],
+  ],
+  timeHeading: "Por que vale olhar agora, sem pressa e sem susto",
+  timeLead: "Não existe prazo que impeça abrir um inventário anos depois. Mas o tempo parado traz custos e riscos que é melhor conhecer.",
+  risks: [
+    ["Multa no imposto", "Os estados cobram multa quando o inventário começa depois do prazo legal de dois meses do falecimento."],
+    ["Dívidas do imóvel", "IPTU e taxas em atraso podem levar o imóvel a leilão."],
+    ["Ocupação", "Quem ocupa um imóvel por muitos anos como dono pode pedir a usucapião."],
+    ["Herança sem herdeiro conhecido", "Quando ninguém se apresenta, a lei prevê que a herança pode, com o tempo, passar ao município."],
+    ["Inventário feito sem você", "Se outros parentes fizeram o inventário sem incluir a sua parte, há caminho para reclamá-la, mas com prazo contado desde o falecimento."],
+  ],
+  bringHeading: "O que ajuda a começar", bringNote: "Não precisa ter tudo. A primeira análise serve justamente para descobrir o que falta.",
+  bring: ["Nome completo dos avós e, se souber, as datas de nascimento e de falecimento", "A última cidade ou o último endereço deles no Brasil", "Quem são os filhos, netos e bisnetos, e em que países vivem", "Certidões, escrituras, cartas ou fotos que a família guardou", "O que se sabe ou se lembra sobre os bens"],
+  faqHeading: "Perguntas frequentes",
+  faq: [
+    ["Preciso falar português?", "Não. Esta página, a primeira análise e as conversas podem ser em inglês ou espanhol. Só os documentos do processo precisam de tradução juramentada."],
+    ["Não falo português e não conheço ninguém no Brasil. Por onde começo?", "Pela primeira análise, no seu idioma. Você conta o que sabe, e eu digo o que é possível fazer e quais são os próximos passos. Não precisa de ninguém no Brasil para começar."],
+    ["Preciso viajar ao Brasil?", "Em regra, não. Com procuração e documentos apostilados, todo o processo pode ser conduzido daqui."],
+    ["Os avós faleceram há muitos anos. Ainda dá?", "Sim. O inventário pode ser aberto a qualquer tempo. O atraso costuma gerar multa no imposto, e alguns riscos crescem com o tempo; por isso vale começar a análise."],
+    ["Sou bisneto. Também posso herdar?", "Pode, se as gerações entre você e o seu bisavô faleceram antes dele, ou se a herança chegou a passar por elas. A árvore da família mostra o seu lugar."],
+    ["Meus parentes no Brasil precisam concordar?", "Para o inventário em cartório, sim: todos os herdeiros precisam estar de acordo. Sem acordo, o caminho é a Justiça, que decide a partilha."],
+    ["E se houver testamento?", "O testamento não impede o inventário. Ele é levado ao processo e, conforme o caso, o cartório continua possível."],
+    ["Posso receber o valor no exterior?", "Sim. Depois da partilha, a venda do bem e o envio do dinheiro seguem as regras de câmbio e o imposto do Brasil sobre o ganho. Isso é planejado com você antes da venda."],
+    ["Como sei que estou falando com um advogado registrado no Brasil?", "Todo advogado brasileiro tem inscrição pública na OAB, a Ordem dos Advogados do Brasil. Você pode conferir a minha no Cadastro Nacional dos Advogados (cna.oab.org.br), pelo nome Rodney Rinaldi ou pela inscrição OAB/SP 417.198."],
+    ["Quanto custa?", "Os honorários dependem do caso e são combinados por escrito depois da primeira análise, antes de qualquer etapa. O imposto, as certidões, as traduções e as taxas de cartório são custos à parte, que eu explico com antecedência."],
+  ],
+  limitsHeading: "O que esta página não faz",
+  limits: ["Este texto explica em linhas gerais. Cada família tem uma história, e o caminho certo depende dos documentos e das leis de cada país envolvido.", "Não há promessa de resultado nem de prazo: cada inventário depende dos herdeiros, dos documentos e dos órgãos envolvidos.", "Questões de imposto no seu país de residência devem ser vistas com um profissional de lá."],
+  final: "A herança da sua família no Brasil tem caminho, mesmo de longe",
+  formEyebrow: "Questionário", formTitle: "Primeira análise",
+  formLead: "Conte o que você sabe sobre a família e os bens. Não precisa ter certeza de tudo: responda o que souber. As respostas chegam só a mim e não ficam guardadas no site.",
+  submit: "Enviar para a primeira análise", optional: "opcional",
+  sent: "Recebi as suas respostas. Vou ler com atenção e responder no idioma que você escolheu. (Na amostra, nada é enviado.)",
+  fields: [
+    ["text", "Seu nome"], ["email", "Seu e-mail"], ["text", "País onde você mora"],
+    ["one", "Em que idioma prefere a resposta?", ["Português", "Inglês", "Espanhol"]],
+    ["text", "Nome de quem deixou os bens no Brasil"],
+    ["one", "Seu parentesco com essa pessoa", ["Filho ou filha", "Neto ou neta", "Bisneto ou bisneta", "Cônjuge", "Outro"]],
+    ["number", "Ano aproximado do falecimento", null, true], ["text", "Última cidade e estado no Brasil, se souber", null, true],
+    ["long", "Quem da família, entre você e essa pessoa, já faleceu, e quando? Por exemplo: meu pai faleceu em 2015, depois do meu avô."],
+    ["many", "O que você sabe ou imagina que existe", ["Casa ou apartamento", "Terreno ou imóvel rural", "Conta ou aplicação no banco", "Veículo", "Outro", "Não sei"]],
+    ["long", "Conte o que souber sobre os bens", null, true],
+    ["one", "Há parentes no Brasil cuidando dos bens ou morando no imóvel?", ["Sim", "Não", "Não sei"]],
+    ["one", "Algum inventário já foi aberto?", ["Sim", "Não", "Não sei"]],
+    ["many", "Quais documentos você já tem?", ["Certidão de óbito", "Certidões de nascimento ou casamento da família", "Escritura ou matrícula de imóvel", "Nenhum ainda"], true],
+    ["long", "Algo mais que eu deva saber?", null, true],
+  ],
+  sitGroup: "Sucessões", sitTitle: "Alguém da família faleceu", sitHeadline: "Quando alguém da família falece, sobram a saudade e uma lista de providências.",
+  sitStake: ["Inventário em cartório ou na Justiça", "Prazo de 60 dias e o imposto (ITCMD)", "Bens, dívidas, contas e veículos", "Acordo entre os herdeiros"],
+  sitDots: "Como posso ajudar · O que levar · Leituras relacionadas",
+  sitLink: "Mora fora do Brasil e tem uma herança aqui? Veja como funciona o inventário à distância.",
+  explainSituation: "Amostra: o painel da situação \"Alguém da família faleceu\" como já existe, resumido, com a linha nova no fim. A linha fala com quem mora fora; nas versões em inglês e espanhol do site, é por aqui que o estrangeiro chega à página.",
+  herdeiTitle: "Você mora fora do Brasil e tem uma herança aqui?",
+  herdeiText: "Netos e bisnetos de quem emigrou, brasileiros que vivem em outro país, herdeiros que nunca vieram ao Brasil: o inventário dos bens que ficaram aqui pode ser feito de longe, com procuração e documentos do seu país. Leia as dúvidas mais comuns ou veja como posso conduzir o seu caso.",
+  herdeiRead: "Ler as dúvidas", herdeiCta: "Ver como posso ajudar",
+  hHomeTag: "faixa na home, entre a jornada e o \"Comece por aqui\"", hThemeTag: "tema novo em \"Além do inventário\"", hGuideTag: "nota na parte \"Primeiros passos\" do Guia",
+  themeTitle: "Mora fora do Brasil e tem herança aqui",
+  theme: ["Moro fora: posso herdar no Brasil?", "Meu pai faleceu antes do meu avô: eu herdo?", "Preciso ir ao Brasil para assinar?", "Os documentos do meu país valem no Brasil?", "Como confirmar que um advogado brasileiro é registrado?"],
+  themeEnd: "O seu caso tem herdeiros fora do Brasil? Veja como conduzo o inventário à distância.",
+  guideNote: "Se você mora fora do Brasil, o caminho tem cuidados próprios. Veja as dúvidas de quem herda à distância.",
+  explainHerdei: "Amostra: as três entradas no herdei.adv.br, no visual de lá, todas falando com o herdeiro que vive fora. Os artigos explicam; o serviço fica na página oficial, no mesmo idioma.",
+  help: "Como posso ajudar?", back: "Voltar",
+  wordsHeading: "Palavras que você vai ouvir",
+  words: [["Inventário", "O processo que reúne os bens de quem faleceu e os divide entre os herdeiros."], ["Partilha", "A divisão dos bens entre os herdeiros, no fim do inventário."], ["Cartório", "O tabelionato de notas, onde o inventário é feito quando todos estão de acordo, e o registro de imóveis, onde a partilha é registrada."], ["Matrícula", "O registro do imóvel no cartório, com a história de quem foi dono."], ["CPF", "O número de cadastro de pessoa física na Receita Federal, exigido de todo herdeiro, brasileiro ou não."], ["ITCMD", "O imposto estadual sobre a herança."], ["Apostila", "O selo da Convenção de Haia que faz um documento estrangeiro valer no Brasil."]],
+},
+en: {
+  role: "Lawyer · OAB/SP 417.198", roleShort: "Lawyer", brazil: "Brazil",
+  label: "Probate with heirs abroad",
+  title: "Inheriting property in Brazil when your family lives abroad",
+  lead: "Did your parents, grandparents or great-grandparents leave property in Brazil while the family now lives in another country? Those assets must go through probate here, under Brazilian law. I explain who inherits and what can be done from a distance, and I handle the process from start to registration, as a rule without you having to travel.",
+  cta: "Start with a first review", how: "How it works", talk: "Talk to me",
+  caseEyebrow: "Who it is for", caseHeading: "Is this your situation?",
+  cases: [
+    ["Your grandparents lived in Brazil and the family moved away", "The property stayed here: a house, a plot of land, a bank account. The children or grandchildren now live in another country, and probate was never done."],
+    ["A son or daughter died before their parents", "When a son or daughter dies before their father or mother, their own children inherit in their place. Grandchildren and great-grandchildren can be direct heirs of their grandparents."],
+    ["A son or daughter died later, abroad", "If they were still alive when the grandparent died, they did inherit. Their share passes to their own heirs, which means two estates to settle, often together."],
+    ["No one knows for sure what exists", "Sometimes all that is left is a name, a city and a memory. The search starts from the last address in Brazil and the public records."],
+    ["Relatives in Brazil have the property", "Cousins, aunts or uncles may be living in it or looking after it. Probate puts your share on paper, ideally by agreement."],
+    ["You have never been to Brazil", "You do not need to know the country or speak Portuguese to receive what is yours by inheritance."],
+  ],
+  whoHeading: "Who inherits when the family has crossed borders",
+  who: [
+    ["Property in Brazil is settled in Brazil", "Brazilian law gives Brazilian courts and notary offices jurisdiction over the probate of property located here, even when the heirs live abroad. A decision from another country is not enough to transfer a Brazilian property."],
+    ["Children inherit directly", "If the son or daughter is alive when their father or mother dies, they are the heir, directly, even if they live outside Brazil. The grandchildren come in only later, through their parent's own estate."],
+    ["Grandchildren in their parent's place", "If a son or daughter died before the grandparent, the grandchildren share the portion that would have been theirs. The same applies to great-grandchildren when the grandchild has also died."],
+    ["One inheritance after another", "If the son or daughter died after the grandparent, the inheritance passed through them. Their share in Brazil also needs probate here, and both estates can be handled together when the heirs are the same."],
+    ["Rules from another country", "When one of the deceased lived abroad, the rules of that country may affect who inherits their share. This point is reviewed case by case, with the documents from each country."],
+  ],
+  treeHeading: "Who inherits in your family?", treeLead: "Choose what happened to the grandparents' son or daughter. This is a simple illustration: your real case comes from the first review.",
+  treeChoices: ["Is alive", "Died before the grandparent", "Died after the grandparent"],
+  people: { grand: "Grandparent", grandSub: "left property in Brazil", child: "Son or daughter", childSub: ["alive", "died before", "died after"], kid: "Grandchild", kidSub: "you, abroad" },
+  treeSay: [
+    "The son or daughter inherits directly. The grandchildren come in later, through their parent's own estate.",
+    "<strong>The grandchildren inherit in their parent's place</strong>, by representation, directly in the grandparents' probate.",
+    "<strong>There are two estates in sequence</strong>: the son or daughter did inherit, and their share passes to the grandchildren. In Brazil, both can move forward together.",
+  ],
+  farHeading: "What can be done from where you are",
+  far: [
+    ["Power of attorney", "You sign a power of attorney at a Brazilian consulate or before a notary in your country, and I represent you here."],
+    ["Apostille and translation", "Foreign documents receive the Hague Convention apostille (or consular legalization in countries that have not adopted it) and a sworn translation in Brazil. I tell you exactly which documents are needed and in what order."],
+    ["CPF", "A foreign heir needs a CPF, the Brazilian individual taxpayer number. It can be obtained through the consulate or the Federal Revenue Service channels, with no travel."],
+    ["Video calls", "Meetings take place by video call, in your time zone, in Portuguese, English or Spanish."],
+    ["Brazilian records", "I obtain from here the grandparents' birth, marriage and death certificates, property records and other Brazilian documents."],
+  ],
+  stepsHeading: "From the first contact to the registered property",
+  steps: [
+    ["First review", "You answer a short questionnaire about the family and the property. With it, I tell you whether there is a way forward and what is still missing."],
+    ["Family map", "We build the tree of heirs with the certificates of each generation, in Brazil and abroad."],
+    ["Asset search", "Real estate, accounts, vehicles and other assets are searched in public records, based on the information available."],
+    ["Notary office or court", "When everyone agrees, probate is usually done at a notary office, which is generally simpler. Without agreement, or where the law requires it, it goes to court. I explain which path fits your case."],
+    ["Tax and registration", "The inheritance tax (ITCMD) is paid to the Brazilian state, under each state's rules, and the division is registered at the real estate registry."],
+    ["After the division", "Once the property is in your name, you decide whether to keep, rent or sell it. A sale involves tax on the gain and rules for sending the money abroad, and the path is planned in advance."],
+  ],
+  timeHeading: "Why it is worth looking at it now, without rush or alarm",
+  timeLead: "No deadline prevents probate from being opened years later. But time standing still brings costs and risks that are better known.",
+  risks: [
+    ["Tax penalty", "States charge a penalty when probate starts after the legal deadline of two months from the death."],
+    ["Property debts", "Unpaid property tax (IPTU) and fees can lead to the property being auctioned."],
+    ["Occupation", "Someone who occupies a property for many years as its owner may claim it by adverse possession (usucapião)."],
+    ["Inheritance with no known heir", "When no one comes forward, the law provides that, over time, the inheritance may pass to the municipality."],
+    ["Probate done without you", "If other relatives completed probate without including your share, there is a way to claim it, but within a time limit counted from the death."],
+  ],
+  bringHeading: "What helps to get started", bringNote: "You do not need to have everything. The first review exists precisely to find out what is missing.",
+  bring: ["The grandparents' full names and, if you know them, their dates of birth and death", "Their last city or address in Brazil", "Who the children, grandchildren and great-grandchildren are, and which countries they live in", "Certificates, deeds, letters or photos the family has kept", "What is known or remembered about the property"],
+  faqHeading: "Frequently asked questions",
+  faq: [
+    ["Do I need to speak Portuguese?", "No. This page, the first review and our conversations can be in English or Spanish. Only the documents for the process need a sworn translation."],
+    ["I do not speak Portuguese and I do not know anyone in Brazil. Where do I start?", "With the first review, in your language. You tell me what you know, and I tell you what can be done and what the next steps are. You do not need anyone in Brazil to get started."],
+    ["Do I need to travel to Brazil?", "As a rule, no. With a power of attorney and apostilled documents, the whole process can be handled from here."],
+    ["My grandparents died many years ago. Is it still possible?", "Yes. Probate can be opened at any time. The delay usually brings a tax penalty, and some risks grow over time, so it is worth starting the review."],
+    ["I am a great-grandchild. Can I inherit too?", "You can, if the generations between you and your great-grandparent died before them, or if the inheritance passed through them. The family tree shows where you stand."],
+    ["Do my relatives in Brazil need to agree?", "For probate at a notary office, yes: all heirs must agree. Without agreement, the path is the court, which decides the division."],
+    ["What if there is a will?", "A will does not prevent probate. It is brought into the process and, depending on the case, the notary office may still be possible."],
+    ["Can I receive the money abroad?", "Yes. After the division, selling the property and sending the money follow the foreign exchange rules and Brazil's tax on the gain. This is planned with you before the sale."],
+    ["How do I know I am talking to a lawyer registered in Brazil?", "Every Brazilian lawyer has a public registration with the OAB, the Brazilian Bar Association. You can check mine in the National Registry of Lawyers (cna.oab.org.br), by the name Rodney Rinaldi or the registration number OAB/SP 417.198."],
+    ["How much does it cost?", "Fees depend on the case and are agreed in writing after the first review, before any step. Tax, certificates, translations and notary fees are separate costs, which I explain in advance."],
+  ],
+  limitsHeading: "What this page does not do",
+  limits: ["This text explains things in general terms. Every family has its own story, and the right path depends on the documents and on the laws of each country involved.", "There is no promise of result or timeline: each probate depends on the heirs, the documents and the offices involved.", "Tax matters in your country of residence should be reviewed by a professional there."],
+  final: "Your family's inheritance in Brazil has a way forward, even from far away",
+  formEyebrow: "Questionnaire", formTitle: "First review",
+  formLead: "Tell me what you know about the family and the property. You do not need to be sure of everything: answer what you know. Your answers reach only me and are not stored on the site.",
+  submit: "Send for a first review", optional: "optional",
+  sent: "I have received your answers. I will read them carefully and reply in the language you chose. (In this sample, nothing is sent.)",
+  fields: [
+    ["text", "Your name"], ["email", "Your e-mail"], ["text", "Country where you live"],
+    ["one", "Which language do you prefer for the reply?", ["Portuguese", "English", "Spanish"]],
+    ["text", "Name of the person who left property in Brazil"],
+    ["one", "Your relationship to this person", ["Son or daughter", "Grandchild", "Great-grandchild", "Spouse", "Other"]],
+    ["number", "Approximate year of death", null, true], ["text", "Last city and state in Brazil, if you know", null, true],
+    ["long", "Who in the family, between you and this person, has died, and when? For example: my father died in 2015, after my grandfather."],
+    ["many", "What you know or believe exists", ["House or apartment", "Land or rural property", "Bank account or investment", "Vehicle", "Other", "I do not know"]],
+    ["long", "Tell me what you know about the property", null, true],
+    ["one", "Are there relatives in Brazil looking after the property or living in it?", ["Yes", "No", "I do not know"]],
+    ["one", "Has any probate already been opened?", ["Yes", "No", "I do not know"]],
+    ["many", "Which documents do you already have?", ["Death certificate", "Family birth or marriage certificates", "Property deed or registry record", "None yet"], true],
+    ["long", "Anything else I should know?", null, true],
+  ],
+  sitGroup: "Inheritance", sitTitle: "A family member has passed away", sitHeadline: "When someone in the family passes away, you are left missing them, and with a list of things to take care of.",
+  sitStake: ["Probate at a notary office or in court", "The 60-day deadline and the inheritance tax (ITCMD)", "Assets, debts, accounts and vehicles", "Agreement among the heirs"],
+  sitDots: "How I can help · What to bring · Related readings",
+  sitLink: "Do you live outside Brazil and have an inheritance here? See how probate works from a distance.",
+  explainSituation: "Sample: the panel of the situation \"A family member has passed away\" as it already exists, shortened, with the new line at the end, speaking to those who live abroad.",
+  herdeiTitle: "Do you live outside Brazil and have an inheritance here?",
+  herdeiText: "Grandchildren and great-grandchildren of those who emigrated, Brazilians living in another country, heirs who have never been to Brazil: the probate of property left here can be handled from a distance, with a power of attorney and documents from your country. Read the most common questions or see how I can handle your case.",
+  herdeiRead: "Read the questions", herdeiCta: "See how I can help",
+  hHomeTag: "band on the home page", hThemeTag: "new theme in \"Beyond probate\"", hGuideTag: "note in the guide",
+  themeTitle: "Living abroad with an inheritance in Brazil",
+  theme: ["I live abroad: can I inherit in Brazil?", "My father died before my grandfather: do I inherit?", "Do I need to go to Brazil to sign?", "Are documents from my country valid in Brazil?", "How can I confirm that a Brazilian lawyer is registered?"],
+  themeEnd: "Does your case involve heirs outside Brazil? See how I handle probate from a distance.",
+  guideNote: "If you live outside Brazil, the path needs special care. See the questions of those who inherit from a distance.",
+  explainHerdei: "Sample: the three entries on herdei.adv.br, all speaking to the heir who lives abroad. The articles explain; the service stays on the official page, in the same language.",
+  help: "How can I help?", back: "Back",
+  wordsHeading: "Words you will hear",
+  words: [["Inventário (probate)", "The process that gathers the assets of the person who died and divides them among the heirs."], ["Partilha (division)", "The division of the assets among the heirs, at the end of probate."], ["Cartório", "The notary office, where probate is done when everyone agrees, and the real estate registry, where the division is registered."], ["Matrícula", "The property's record at the registry, with the history of its owners."], ["CPF", "The individual taxpayer number at the Federal Revenue Service, required of every heir, Brazilian or not."], ["ITCMD", "The state inheritance tax."], ["Apostille", "The Hague Convention seal that makes a foreign document valid in Brazil."]],
+},
+es: {
+  role: "Abogado · OAB/SP 417.198", roleShort: "Abogado", brazil: "Brasil",
+  label: "Sucesión con herederos en el exterior",
+  title: "Herencia en Brasil para familias que viven en el exterior",
+  lead: "¿Sus padres, abuelos o bisabuelos dejaron bienes en Brasil y hoy la familia vive en otro país? La sucesión de esos bienes debe hacerse aquí, según la ley brasileña. Le explico quién hereda y qué se puede hacer a distancia, y conduzco el proceso de principio a fin, hasta el registro, por regla general sin que usted tenga que viajar.",
+  cta: "Empezar por un primer análisis", how: "Cómo funciona", talk: "Hablar conmigo",
+  caseEyebrow: "Para quién es", caseHeading: "¿Es su caso?",
+  cases: [
+    ["Los abuelos vivían en Brasil y la familia se fue", "Los bienes quedaron aquí: una casa, un terreno, una cuenta. Los hijos o los nietos viven hoy en otro país y nunca se hizo el inventario."],
+    ["Un hijo falleció antes que sus padres", "Cuando un hijo fallece antes que su padre o su madre, los hijos de él heredan en su lugar. Nietos y bisnietos pueden ser herederos directos de los abuelos."],
+    ["Un hijo falleció después, en el exterior", "Si el hijo aún vivía cuando falleció el abuelo, llegó a heredar. Su parte pasa a sus propios herederos, y son dos sucesiones por resolver, muchas veces juntas."],
+    ["Nadie sabe con certeza qué existe", "A veces solo queda un nombre, una ciudad y un recuerdo. La búsqueda empieza por el último domicilio en Brasil y por los registros públicos."],
+    ["Parientes en Brasil tienen el inmueble", "Primos o tíos pueden estar viviendo en él o cuidándolo. El inventario deja por escrito la parte que le corresponde, de preferencia por acuerdo."],
+    ["Usted nunca estuvo en Brasil", "No es necesario conocer el país ni hablar portugués para recibir lo que le corresponde por herencia."],
+  ],
+  whoHeading: "Quién hereda cuando la familia cruzó fronteras",
+  who: [
+    ["Los bienes en Brasil se resuelven en Brasil", "La ley brasileña da a los jueces y a las notarías de Brasil la competencia sobre la sucesión de bienes situados aquí, aunque los herederos vivan fuera. Una decisión de otro país no basta para transferir un inmueble brasileño."],
+    ["Los hijos heredan directamente", "Si el hijo o la hija vive cuando fallece su padre o su madre, es él quien hereda, directamente, aunque viva fuera de Brasil. Los nietos entran solo después, por la herencia del propio hijo."],
+    ["Nietos en lugar del hijo", "Si el hijo falleció antes que el abuelo, los nietos reciben juntos la parte que le habría correspondido. Lo mismo vale para los bisnietos cuando el nieto también falleció."],
+    ["Herencias en cadena", "Si el hijo falleció después del abuelo, la herencia pasó por él. Su parte en Brasil también necesita inventario aquí, y las dos sucesiones pueden tramitarse juntas cuando los herederos son los mismos."],
+    ["Normas de otro país", "Cuando uno de los fallecidos vivía fuera, las normas de ese país pueden influir en quién hereda su parte. Este punto se analiza caso por caso, con los documentos de cada país."],
+  ],
+  treeHeading: "¿Quién hereda en su familia?", treeLead: "Elija qué pasó con el hijo o la hija de los abuelos. Es una ilustración simple: su caso real surge del primer análisis.",
+  treeChoices: ["Está vivo", "Falleció antes que el abuelo", "Falleció después del abuelo"],
+  people: { grand: "Abuelo o abuela", grandSub: "dejó bienes en Brasil", child: "Hijo o hija", childSub: ["vivo", "falleció antes", "falleció después"], kid: "Nieto o nieta", kidSub: "usted, en el exterior" },
+  treeSay: [
+    "El hijo hereda directamente. Los nietos entran más tarde, por la herencia del propio hijo.",
+    "<strong>Los nietos heredan en lugar del hijo</strong>, por representación, directamente en la sucesión de los abuelos.",
+    "<strong>Son dos sucesiones en cadena</strong>: el hijo llegó a heredar, y su parte pasa a los nietos. En Brasil, las dos pueden avanzar juntas.",
+  ],
+  farHeading: "Lo que se puede hacer desde donde usted está",
+  far: [
+    ["Poder", "Usted firma un poder en el consulado de Brasil o ante un notario de su país, y yo lo represento aquí."],
+    ["Apostilla y traducción", "Los documentos extranjeros reciben la apostilla del Convenio de La Haya (o la legalización consular, en los países que no lo adoptaron) y una traducción jurada en Brasil. Le indico exactamente qué documentos hacen falta y en qué orden."],
+    ["CPF", "El heredero extranjero necesita un CPF, el registro de persona física de Brasil. Se obtiene por el consulado o por los canales de la Receita Federal, sin viajar."],
+    ["Videollamadas", "Las reuniones son por videollamada, en su huso horario, en portugués, inglés o español."],
+    ["Registros de Brasil", "Las partidas de nacimiento, matrimonio y defunción de los abuelos, las matrículas de los inmuebles y otros registros brasileños los obtengo yo desde aquí."],
+  ],
+  stepsHeading: "Del primer contacto al bien registrado",
+  steps: [
+    ["Primer análisis", "Usted responde un cuestionario breve sobre la familia y los bienes. Con él, le digo si hay camino y qué falta saber."],
+    ["Mapa de la familia", "Armamos el árbol de los herederos con las partidas de cada generación, en Brasil y en el exterior."],
+    ["Búsqueda de bienes", "Inmuebles, cuentas, vehículos y otros bienes se buscan en los registros públicos a partir de los datos que existen."],
+    ["Notaría o juzgado", "Si todos están de acuerdo, el inventario suele hacerse en notaría, en general de forma más simple. Sin acuerdo, o cuando la ley lo exige, va al juzgado. Le explico qué camino corresponde a su caso."],
+    ["Impuesto y registro", "El impuesto sobre la herencia (ITCMD) se paga al estado brasileño, según las reglas de cada uno, y la partición se inscribe en el registro de inmuebles."],
+    ["Después de la partición", "Con el bien a su nombre, usted decide: conservarlo, alquilarlo o venderlo. En la venta hay impuesto sobre la ganancia y reglas para enviar el dinero al exterior, y el camino se planifica antes."],
+  ],
+  timeHeading: "Por qué conviene mirarlo ahora, sin prisa y sin alarma",
+  timeLead: "No hay plazo que impida abrir un inventario años después. Pero el tiempo detenido trae costos y riesgos que conviene conocer.",
+  risks: [
+    ["Multa en el impuesto", "Los estados cobran una multa cuando el inventario empieza después del plazo legal de dos meses desde el fallecimiento."],
+    ["Deudas del inmueble", "El impuesto inmobiliario (IPTU) y las tasas atrasadas pueden llevar el inmueble a remate."],
+    ["Ocupación", "Quien ocupa un inmueble durante muchos años como dueño puede pedir la usucapión."],
+    ["Herencia sin heredero conocido", "Cuando nadie se presenta, la ley prevé que, con el tiempo, la herencia puede pasar al municipio."],
+    ["Inventario hecho sin usted", "Si otros parientes hicieron el inventario sin incluir su parte, hay camino para reclamarla, pero con un plazo contado desde el fallecimiento."],
+  ],
+  bringHeading: "Lo que ayuda a empezar", bringNote: "No hace falta tenerlo todo. El primer análisis sirve justamente para descubrir lo que falta.",
+  bring: ["El nombre completo de los abuelos y, si las sabe, las fechas de nacimiento y de fallecimiento", "La última ciudad o el último domicilio de ellos en Brasil", "Quiénes son los hijos, nietos y bisnietos, y en qué países viven", "Partidas, escrituras, cartas o fotos que la familia guardó", "Lo que se sabe o se recuerda sobre los bienes"],
+  faqHeading: "Preguntas frecuentes",
+  faq: [
+    ["¿Necesito hablar portugués?", "No. Esta página, el primer análisis y las conversaciones pueden ser en español o en inglés. Solo los documentos del proceso necesitan traducción jurada."],
+    ["No hablo portugués y no conozco a nadie en Brasil. ¿Por dónde empiezo?", "Por el primer análisis, en su idioma. Usted me cuenta lo que sabe, y yo le digo qué se puede hacer y cuáles son los próximos pasos. No necesita a nadie en Brasil para empezar."],
+    ["¿Tengo que viajar a Brasil?", "Por regla general, no. Con un poder y documentos apostillados, todo el proceso puede conducirse desde aquí."],
+    ["Mis abuelos fallecieron hace muchos años. ¿Todavía se puede?", "Sí. El inventario puede abrirse en cualquier momento. El retraso suele generar una multa en el impuesto, y algunos riesgos crecen con el tiempo; por eso conviene empezar el análisis."],
+    ["Soy bisnieto. ¿También puedo heredar?", "Puede, si las generaciones entre usted y su bisabuelo fallecieron antes que él, o si la herencia llegó a pasar por ellas. El árbol de la familia muestra su lugar."],
+    ["¿Mis parientes en Brasil tienen que estar de acuerdo?", "Para el inventario en notaría, sí: todos los herederos deben estar de acuerdo. Sin acuerdo, el camino es el juzgado, que decide la partición."],
+    ["¿Y si hay testamento?", "El testamento no impide el inventario. Se incorpora al proceso y, según el caso, la notaría sigue siendo posible."],
+    ["¿Puedo recibir el dinero en el exterior?", "Sí. Después de la partición, la venta del bien y el envío del dinero siguen las reglas de cambio y el impuesto de Brasil sobre la ganancia. Esto se planifica con usted antes de la venta."],
+    ["¿Cómo sé que hablo con un abogado registrado en Brasil?", "Todo abogado brasileño tiene una inscripción pública en la OAB, el Colegio de Abogados de Brasil. Usted puede verificar la mía en el Registro Nacional de Abogados (cna.oab.org.br), por el nombre Rodney Rinaldi o por la inscripción OAB/SP 417.198."],
+    ["¿Cuánto cuesta?", "Los honorarios dependen del caso y se acuerdan por escrito después del primer análisis, antes de cualquier etapa. El impuesto, las partidas, las traducciones y las tasas notariales son costos aparte, que le explico de antemano."],
+  ],
+  limitsHeading: "Lo que esta página no hace",
+  limits: ["Este texto explica en términos generales. Cada familia tiene su historia, y el camino correcto depende de los documentos y de las leyes de cada país involucrado.", "No hay promesa de resultado ni de plazo: cada inventario depende de los herederos, de los documentos y de los organismos involucrados.", "Las cuestiones fiscales en su país de residencia deben verse con un profesional de allí."],
+  final: "La herencia de su familia en Brasil tiene camino, incluso desde lejos",
+  formEyebrow: "Cuestionario", formTitle: "Primer análisis",
+  formLead: "Cuénteme lo que sabe sobre la familia y los bienes. No hace falta estar seguro de todo: responda lo que sepa. Las respuestas me llegan solo a mí y no quedan guardadas en el sitio.",
+  submit: "Enviar para el primer análisis", optional: "opcional",
+  sent: "Recibí sus respuestas. Las leeré con atención y le responderé en el idioma que eligió. (En la muestra, no se envía nada.)",
+  fields: [
+    ["text", "Su nombre"], ["email", "Su correo electrónico"], ["text", "País donde vive"],
+    ["one", "¿En qué idioma prefiere la respuesta?", ["Portugués", "Inglés", "Español"]],
+    ["text", "Nombre de quien dejó los bienes en Brasil"],
+    ["one", "Su parentesco con esa persona", ["Hijo o hija", "Nieto o nieta", "Bisnieto o bisnieta", "Cónyuge", "Otro"]],
+    ["number", "Año aproximado del fallecimiento", null, true], ["text", "Última ciudad y estado en Brasil, si lo sabe", null, true],
+    ["long", "¿Quién de la familia, entre usted y esa persona, ya falleció, y cuándo? Por ejemplo: mi padre falleció en 2015, después de mi abuelo."],
+    ["many", "Lo que sabe o cree que existe", ["Casa o departamento", "Terreno o inmueble rural", "Cuenta o inversión en el banco", "Vehículo", "Otro", "No sé"]],
+    ["long", "Cuénteme lo que sepa sobre los bienes", null, true],
+    ["one", "¿Hay parientes en Brasil cuidando los bienes o viviendo en el inmueble?", ["Sí", "No", "No sé"]],
+    ["one", "¿Ya se abrió algún inventario?", ["Sí", "No", "No sé"]],
+    ["many", "¿Qué documentos ya tiene?", ["Partida de defunción", "Partidas de nacimiento o matrimonio de la familia", "Escritura o matrícula del inmueble", "Ninguno todavía"], true],
+    ["long", "¿Algo más que deba saber?", null, true],
+  ],
+  sitGroup: "Sucesiones", sitTitle: "Falleció alguien de la familia", sitHeadline: "Cuando fallece alguien de la familia, quedan la nostalgia y una lista de trámites.",
+  sitStake: ["Sucesión en notaría o en el juzgado", "Plazo de 60 días y el impuesto (ITCMD)", "Bienes, deudas, cuentas y vehículos", "Acuerdo entre los herederos"],
+  sitDots: "Cómo puedo ayudar · Qué llevar · Lecturas relacionadas",
+  sitLink: "¿Vive fuera de Brasil y tiene una herencia aquí? Vea cómo funciona la sucesión a distancia.",
+  explainSituation: "Muestra: el panel de la situación \"Falleció alguien de la familia\" tal como ya existe, resumido, con la línea nueva al final, dirigida a quien vive fuera.",
+  herdeiTitle: "¿Vive fuera de Brasil y tiene una herencia aquí?",
+  herdeiText: "Nietos y bisnietos de quienes emigraron, brasileños que viven en otro país, herederos que nunca estuvieron en Brasil: la sucesión de los bienes que quedaron aquí puede hacerse a distancia, con un poder y documentos de su país. Lea las dudas más comunes o vea cómo puedo conducir su caso.",
+  herdeiRead: "Leer las dudas", herdeiCta: "Ver cómo puedo ayudar",
+  hHomeTag: "franja en la página de inicio", hThemeTag: "tema nuevo en \"Más allá del inventario\"", hGuideTag: "nota en la guía",
+  themeTitle: "Vive fuera de Brasil y tiene una herencia aquí",
+  theme: ["Vivo fuera: ¿puedo heredar en Brasil?", "Mi padre falleció antes que mi abuelo: ¿heredo yo?", "¿Tengo que ir a Brasil para firmar?", "¿Los documentos de mi país valen en Brasil?", "¿Cómo confirmar que un abogado brasileño está registrado?"],
+  themeEnd: "¿Su caso tiene herederos fuera de Brasil? Vea cómo conduzco la sucesión a distancia.",
+  guideNote: "Si usted vive fuera de Brasil, el camino requiere cuidados propios. Vea las dudas de quienes heredan a distancia.",
+  explainHerdei: "Muestra: las tres entradas en herdei.adv.br, todas dirigidas al heredero que vive fuera. Los artículos explican; el servicio queda en la página oficial, en el mismo idioma.",
+  help: "¿Cómo puedo ayudar?", back: "Volver",
+  wordsHeading: "Palabras que usted va a oír",
+  words: [["Inventário (inventario)", "El proceso que reúne los bienes de quien falleció y los divide entre los herederos."], ["Partilha (partición)", "La división de los bienes entre los herederos, al final del inventario."], ["Cartório", "La notaría, donde se hace el inventario cuando todos están de acuerdo, y el registro de inmuebles, donde se inscribe la partición."], ["Matrícula", "El registro del inmueble, con la historia de sus dueños."], ["CPF", "El número de registro de persona física en la Receita Federal, exigido a todo heredero, brasileño o no."], ["ITCMD", "El impuesto estatal sobre la herencia."], ["Apostilla", "El sello del Convenio de La Haya que hace valer en Brasil un documento extranjero."]],
+},
+};
+
+const shapes = [
+  '<svg class="shape" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  '<svg class="shape" viewBox="0 0 34 34"><path d="M17 4 30 29H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  '<svg class="shape" viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+];
+let lang = "pt", tree = 1, view = "page";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const cards = (rows, withShape) => rows.map(([h, p], i) => `<div class="card">${withShape ? shapes[i % 3] : ""}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+
+function drawTree() {
+  const x = T[lang], p = x.people;
+  const childGone = tree !== 0;
+  const childHeir = tree === 0 || tree === 2;
+  const kidHeir = tree !== 0;
+  $("#choice").innerHTML = x.treeChoices.map((c, i) => `<button type="button" data-tree="${i}" aria-pressed="${i === tree}">${esc(c)}</button>`).join("");
+  $("#tree").innerHTML = `
+    <div class="gen"><div class="person gone"><b>${esc(p.grand)}</b><small>${esc(p.grandSub)}</small></div></div>
+    <div class="link-v"></div>
+    <div class="gen"><div class="person${childGone ? " gone" : ""}${childHeir ? " heir" : ""}"><b>${esc(p.child)}</b><small>${esc(p.childSub[tree])}</small></div></div>
+    <div class="link-v"></div>
+    <div class="gen"><div class="person${kidHeir ? " heir" : ""}"><b>${esc(p.kid)}</b><small>${esc(p.kidSub)}</small></div><div class="person${kidHeir ? " heir" : ""}"><b>${esc(p.kid)}</b><small>${esc(p.kidSub)}</small></div></div>`;
+  $("#tree-say").innerHTML = x.treeSay[tree];
+}
+
+function drawForm() {
+  const x = T[lang];
+  $("#form").innerHTML = x.fields.map(([type, label, opts, optional], i) => {
+    const tag = optional ? ` <small>(${x.optional})</small>` : "";
+    const id = "f" + i;
+    if (type === "one" || type === "many") {
+      const t = type === "one" ? "radio" : "checkbox";
+      return `<fieldset class="field"><legend>${esc(label)}${tag}</legend><div class="opts">${opts.map((o) => `<label><input type="${t}" name="${id}">${esc(o)}</label>`).join("")}</div></fieldset>`;
+    }
+    const input = type === "long" ? `<textarea id="${id}"></textarea>` : `<input id="${id}" type="${type === "email" ? "email" : type === "number" ? "number" : "text"}"${type === "number" ? ' min="1900" max="2026"' : ""}>`;
+    return `<div class="field"><label for="${id}">${esc(label)}${tag}</label>${input}</div>`;
+  }).join("") + `<div><button class="btn main" type="submit">${esc(x.submit)}</button></div>`;
+}
+
+function render() {
+  const x = T[lang];
+  document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es" }[lang];
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = x[el.dataset.t]; });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("#cases").innerHTML = cards(x.cases, true);
+  $("#who").innerHTML = cards(x.who);
+  $("#far").innerHTML = cards(x.far, true);
+  $("#steps").innerHTML = x.steps.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+  $("#risks").innerHTML = x.risks.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+  $("#bring").innerHTML = x.bring.map((s) => `<li>${esc(s)}</li>`).join("");
+  $("#faq").innerHTML = x.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  $("#limits").innerHTML = x.limits.map((s) => `<li>${esc(s)}</li>`).join("");
+  $("#words").innerHTML = x.words.map(([w, d]) => `<div><dt>${esc(w)}</dt><dd>${esc(d)}</dd></div>`).join("");
+  $("#theme").innerHTML = x.theme.map((a) => `<li>${esc(a)}</li>`).join("");
+  $("#sit-stake").innerHTML = x.sitStake.map((s) => `<li>${esc(s)}</li>`).join("");
+  drawTree();
+  drawForm();
+}
+
+function show(v) {
+  view = v;
+  document.querySelectorAll(".sample button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === v));
+  const page = v === "page" || v === "form";
+  $("#v-page").classList.toggle("on", page);
+  $("#v-situation").classList.toggle("on", v === "situation");
+  $("#v-herdei").classList.toggle("on", v === "herdei");
+  $("#primeira-analise").classList.toggle("open", v === "form");
+  if (v === "form") $("#primeira-analise").scrollIntoView();
+  else window.scrollTo(0, 0);
+  document.querySelectorAll(".lean").forEach((a) => { a.hidden = !page; });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  if (t.dataset.lang) { lang = t.dataset.lang; render(); }
+  else if (t.dataset.tree) { tree = +t.dataset.tree; drawTree(); }
+  else if (t.dataset.view) show(t.dataset.view);
+  else if (t.dataset.goto) { e.preventDefault(); show(t.dataset.goto); }
+  else if ("openForm" in t.dataset) { e.preventDefault(); show("form"); }
+  else if (t.id === "mode") {
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const cur = document.documentElement.dataset.mode || (dark ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.mode = next;
+    try { localStorage.setItem("rr-mode", next); } catch (err) {}
+  }
+});
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  e.target.outerHTML = `<p class="sent">${esc(T[lang].sent)}</p>`;
+});
+render();
+</script>
+</body>
+</html>

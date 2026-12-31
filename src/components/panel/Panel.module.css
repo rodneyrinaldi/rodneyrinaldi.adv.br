@@ -275,6 +275,18 @@
 .more {
   margin-top: var(--space-6);
 }
+/* The line that leads to a service page of the situation (D-064). */
+.serviceLine {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--heir-line);
+  background: var(--heir-bg);
+}
+.serviceLine a {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
 .relatedTitle {
   margin-top: var(--space-7);
 }

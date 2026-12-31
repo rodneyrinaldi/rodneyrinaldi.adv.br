@@ -1,5 +1,5 @@
 /**
- * Questionnaires opened by a link on the B2B product pages (D-055). Each form is a JSON file in
+ * Questionnaires opened by a link on the B2B product pages (D-055) and the service pages (D-064). Each form is a JSON file in
  * src/content/forms/<slug>.json; this module holds its shape, the check of a file and the check of the
  * answers, shared by the browser fold and the server route. Nothing is stored: the server builds one PDF,
  * sends it to the control e-mail and hands the same file back to the visitor.
@@ -21,7 +21,7 @@ export type FormConfig = {
   active: boolean;
   /** Language of the form's own texts; the fold's fixed texts and the PDF follow it. */
   lang: Locale;
-  /** B2B product ids whose page may show the form; only product pages can (D-055). */
+  /** Ids of the B2B products or services whose page may show the form; only those pages can (D-055, D-064). */
   pages: string[];
   submitLabel?: string;
   fields: FormField[];
@@ -57,7 +57,7 @@ export function parseForm(raw: unknown): { form: FormConfig; problems: [] } | { 
   if (o.description !== undefined && typeof o.description !== "string") problems.push("description: must be text");
   if (typeof o.active !== "boolean") problems.push("active: true or false");
   if (typeof o.lang !== "string" || !isLocale(o.lang)) problems.push("lang: pt, en or es");
-  if (!Array.isArray(o.pages) || o.pages.length === 0 || !o.pages.every(isText)) problems.push("pages: list of B2B product ids");
+  if (!Array.isArray(o.pages) || o.pages.length === 0 || !o.pages.every(isText)) problems.push("pages: list of B2B product or service ids");
   if (o.submitLabel !== undefined && !isText(o.submitLabel)) problems.push("submitLabel: must be text");
   if (!Array.isArray(o.fields) || o.fields.length === 0) problems.push("fields: at least one field");
   const ids = new Set<string>();

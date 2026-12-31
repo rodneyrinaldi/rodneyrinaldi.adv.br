@@ -116,6 +116,12 @@
   --stj-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   --stj-shadow-lifted: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 149, 106, 0.22);
 
+  /* Service pages (D-064): who inherits in the family illustration and the globe on the stage. */
+  --heir-bg: light-dark(rgba(212, 149, 106, 0.16), rgba(212, 149, 106, 0.18));
+  --heir-line: light-dark(#b0683a, #d4956a);
+  --gone-bg: light-dark(rgba(28, 42, 48, 0.05), rgba(255, 255, 255, 0.05));
+  --globe-ring: rgba(242, 237, 229, 0.28);
+
   /* ---------- type ---------- */
   --font-display: "Manrope", system-ui, sans-serif;
   --font-text: "Nunito Sans", system-ui, sans-serif;

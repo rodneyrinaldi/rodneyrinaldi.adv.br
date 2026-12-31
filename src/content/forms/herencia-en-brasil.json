@@ -1,0 +1,157 @@
+{
+  "slug": "herencia-en-brasil",
+  "title": "Primer análisis",
+  "description": "Cuénteme lo que sabe sobre la familia y los bienes. No hace falta estar seguro de todo: responda lo que sepa. Las respuestas me llegan solo a mí y no quedan guardadas en el sitio. Al final, usted descarga una copia de sus respuestas en PDF.",
+  "active": true,
+  "lang": "es",
+  "pages": [
+    "heranca-no-brasil"
+  ],
+  "submitLabel": "Enviar para el primer análisis",
+  "fields": [
+    {
+      "id": "nome",
+      "type": "text",
+      "variant": "short",
+      "label": "Su nombre",
+      "required": true
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "variant": "short",
+      "format": "email",
+      "label": "Su correo electrónico",
+      "required": true
+    },
+    {
+      "id": "pais",
+      "type": "text",
+      "variant": "short",
+      "label": "País donde vive",
+      "required": true
+    },
+    {
+      "id": "idioma_resposta",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Portugués",
+        "Inglés",
+        "Español"
+      ],
+      "label": "¿En qué idioma prefiere la respuesta?",
+      "required": true
+    },
+    {
+      "id": "falecido",
+      "type": "text",
+      "variant": "short",
+      "label": "Nombre de quien dejó los bienes en Brasil",
+      "required": true
+    },
+    {
+      "id": "parentesco",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Hijo o hija",
+        "Nieto o nieta",
+        "Bisnieto o bisnieta",
+        "Cónyuge",
+        "Otro"
+      ],
+      "label": "Su parentesco con esa persona",
+      "required": true
+    },
+    {
+      "id": "ano_falecimento",
+      "type": "number",
+      "min": 1900,
+      "max": 2026,
+      "step": 1,
+      "label": "Año aproximado del fallecimiento",
+      "required": false
+    },
+    {
+      "id": "ultimo_endereco",
+      "type": "text",
+      "variant": "short",
+      "label": "Última ciudad y estado en Brasil, si lo sabe",
+      "required": false
+    },
+    {
+      "id": "geracoes",
+      "type": "text",
+      "variant": "long",
+      "label": "¿Quién de la familia, entre usted y esa persona, ya falleció, y cuándo? Por ejemplo: mi padre falleció en 2015, después de mi abuelo.",
+      "required": true
+    },
+    {
+      "id": "bens",
+      "type": "options",
+      "selection": "multiple",
+      "options": [
+        "Casa o departamento",
+        "Terreno o inmueble rural",
+        "Cuenta o inversión en el banco",
+        "Vehículo",
+        "Otro",
+        "No sé"
+      ],
+      "label": "Lo que sabe o cree que existe",
+      "required": true
+    },
+    {
+      "id": "bens_detalhe",
+      "type": "text",
+      "variant": "long",
+      "label": "Cuénteme lo que sepa sobre los bienes",
+      "required": false
+    },
+    {
+      "id": "familia_no_brasil",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Sí",
+        "No",
+        "No sé"
+      ],
+      "label": "¿Hay parientes en Brasil cuidando los bienes o viviendo en el inmueble?",
+      "required": true
+    },
+    {
+      "id": "inventario_aberto",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Sí",
+        "No",
+        "No sé"
+      ],
+      "label": "¿Ya se abrió algún inventario?",
+      "required": true
+    },
+    {
+      "id": "documentos",
+      "type": "options",
+      "selection": "multiple",
+      "options": [
+        "Partida de defunción",
+        "Partidas de nacimiento o matrimonio de la familia",
+        "Escritura o matrícula del inmueble",
+        "Ninguno todavía"
+      ],
+      "label": "¿Qué documentos ya tiene?",
+      "required": false
+    },
+    {
+      "id": "observacoes",
+      "type": "text",
+      "variant": "long",
+      "label": "¿Algo más que deba saber?",
+      "required": false
+    }
+  ]
+}

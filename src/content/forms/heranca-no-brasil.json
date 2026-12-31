@@ -1,0 +1,157 @@
+{
+  "slug": "heranca-no-brasil",
+  "title": "Primeira análise",
+  "description": "Conte o que você sabe sobre a família e os bens. Não precisa ter certeza de tudo: responda o que souber. As respostas chegam só a mim e não ficam guardadas no site. Ao final, você baixa uma cópia das suas respostas em PDF.",
+  "active": true,
+  "lang": "pt",
+  "pages": [
+    "heranca-no-brasil"
+  ],
+  "submitLabel": "Enviar para a primeira análise",
+  "fields": [
+    {
+      "id": "nome",
+      "type": "text",
+      "variant": "short",
+      "label": "Seu nome",
+      "required": true
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "variant": "short",
+      "format": "email",
+      "label": "Seu e-mail",
+      "required": true
+    },
+    {
+      "id": "pais",
+      "type": "text",
+      "variant": "short",
+      "label": "País onde você mora",
+      "required": true
+    },
+    {
+      "id": "idioma_resposta",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Português",
+        "Inglês",
+        "Espanhol"
+      ],
+      "label": "Em que idioma prefere a resposta?",
+      "required": true
+    },
+    {
+      "id": "falecido",
+      "type": "text",
+      "variant": "short",
+      "label": "Nome de quem deixou os bens no Brasil",
+      "required": true
+    },
+    {
+      "id": "parentesco",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Filho ou filha",
+        "Neto ou neta",
+        "Bisneto ou bisneta",
+        "Cônjuge",
+        "Outro"
+      ],
+      "label": "Seu parentesco com essa pessoa",
+      "required": true
+    },
+    {
+      "id": "ano_falecimento",
+      "type": "number",
+      "min": 1900,
+      "max": 2026,
+      "step": 1,
+      "label": "Ano aproximado do falecimento",
+      "required": false
+    },
+    {
+      "id": "ultimo_endereco",
+      "type": "text",
+      "variant": "short",
+      "label": "Última cidade e estado no Brasil, se souber",
+      "required": false
+    },
+    {
+      "id": "geracoes",
+      "type": "text",
+      "variant": "long",
+      "label": "Quem da família, entre você e essa pessoa, já faleceu, e quando? Por exemplo: meu pai faleceu em 2015, depois do meu avô.",
+      "required": true
+    },
+    {
+      "id": "bens",
+      "type": "options",
+      "selection": "multiple",
+      "options": [
+        "Casa ou apartamento",
+        "Terreno ou imóvel rural",
+        "Conta ou aplicação no banco",
+        "Veículo",
+        "Outro",
+        "Não sei"
+      ],
+      "label": "O que você sabe ou imagina que existe",
+      "required": true
+    },
+    {
+      "id": "bens_detalhe",
+      "type": "text",
+      "variant": "long",
+      "label": "Conte o que souber sobre os bens",
+      "required": false
+    },
+    {
+      "id": "familia_no_brasil",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Sim",
+        "Não",
+        "Não sei"
+      ],
+      "label": "Há parentes no Brasil cuidando dos bens ou morando no imóvel?",
+      "required": true
+    },
+    {
+      "id": "inventario_aberto",
+      "type": "options",
+      "selection": "single",
+      "options": [
+        "Sim",
+        "Não",
+        "Não sei"
+      ],
+      "label": "Algum inventário já foi aberto?",
+      "required": true
+    },
+    {
+      "id": "documentos",
+      "type": "options",
+      "selection": "multiple",
+      "options": [
+        "Certidão de óbito",
+        "Certidões de nascimento ou casamento da família",
+        "Escritura ou matrícula de imóvel",
+        "Nenhum ainda"
+      ],
+      "label": "Quais documentos você já tem?",
+      "required": false
+    },
+    {
+      "id": "observacoes",
+      "type": "text",
+      "variant": "long",
+      "label": "Algo mais que eu deva saber?",
+      "required": false
+    }
+  ]
+}

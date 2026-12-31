@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { advisoryById, readings, situationById, situations } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { productById, products } from "@/lib/products";
+import { serviceById } from "@/lib/services";
 import { motifSvg } from "@/lib/motif";
 import type { View } from "@/lib/routes";
 import { phoneDisplay, site } from "@/lib/site";
@@ -83,6 +84,14 @@ export function cardOf(view: View, lang: Locale): Card | null {
       const x = p?.landing && pick(p.landing.text, lang);
       if (!p || !x) return null;
       return { label: `${L(t.navB2b)} · ${x.label}`, title: x.title, text: "", art: p.brand ? { kind: "product", id: p.id } : { kind: "motif", seeds: [`b2b-${p.id}`] } };
+    }
+    case "representation":
+      return { label: L(t.navServices), title: L(t.repTitle), text: L(t.repDescription), art: { kind: "motif", seeds: ["representation", "service-heranca-no-brasil"] } };
+    case "service": {
+      const sv = serviceById(id);
+      if (!sv) return null;
+      const x = pick(sv.text, lang);
+      return { label: `${L(t.navRepresentation)} · ${x.label}`, title: x.title, text: x.description, art: { kind: "motif", seeds: [`service-${sv.id}`] } };
     }
     case "about":
       return { label: L(t.navAbout), title: site.author.name, text: L(t.aboutDescription), art: { kind: "photo" } };

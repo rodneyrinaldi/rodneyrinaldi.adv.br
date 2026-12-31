@@ -59,6 +59,18 @@ Questionários desligados, guardados como modelo:
 
 Em desenvolvimento, troque `https://rodneyrinaldi.adv.br` por `http://localhost:3000`.
 
+### Representação: páginas de serviço (D-064, D-065)
+
+No menu, "Serviços" abre Assessoria, Representação e B2B para advogados. O painel Representação
+(`/representacao`, `/en/representation`, `/es/representacion`) mostra um cartão por serviço publicado, e cada
+cartão abre a página do serviço, como no B2B. Um rascunho (`draft: true` em `src/lib/services.ts`) abre pelo
+link, mas fica fora do painel, do sitemap, do Google e do painel da situação. O questionário de primeira análise
+tem um arquivo por idioma; os botões da página já levam ao do idioma dela.
+
+| Serviço | Página (sem formulário) | Com formulário | Situação |
+|---|---|---|---|
+| Herança no Brasil, família no exterior | [pt](https://rodneyrinaldi.adv.br/representacao/heranca-no-brasil) · [en](https://rodneyrinaldi.adv.br/en/representation/inheritance-in-brazil) · [es](https://rodneyrinaldi.adv.br/es/representacion/herencia-en-brasil) | [pt](https://rodneyrinaldi.adv.br/representacao/heranca-no-brasil?form=heranca-no-brasil) · [en](https://rodneyrinaldi.adv.br/en/representation/inheritance-in-brazil?form=inheritance-in-brazil) · [es](https://rodneyrinaldi.adv.br/es/representacion/herencia-en-brasil?form=herencia-en-brasil) (ativos) | publicada |
+
 Páginas próprias de instalação, fora deste site, para onde a página do produto leva (D-063). Os endereços
 ficam em `install` do produto, em `src/lib/products.ts`; são só em português.
 
@@ -70,8 +82,9 @@ ficam em `install` do produto, em `src/lib/products.ts`; são só em português.
 
 - `src/lib/texts.ts`: todos os textos da interface, em `[pt, en, es]`.
 - `src/lib/content.ts`: as 9 situações e as leituras.
-- `src/content/forms/`: os questionários das páginas de produto (D-055), um JSON por formulário, abertos por `?form=<slug>`.
+- `src/content/forms/`: os questionários das páginas de produto e de serviço (D-055, D-064), um JSON por formulário, abertos por `?form=<slug>`.
 - `src/lib/products.ts`: o B2B (ferramentas e consultorias para advogados) e o texto da página de cada produto.
+- `src/lib/services.ts`: os serviços para clientes e o texto da página de cada um (D-064); textos de origem em `docs/textos/`.
 - `public/brand/stj-mcp/`: logos do stj-mcp recortados de `docs/ficha-tecnica-logo-stj-mcp.jpeg` e recoloridos na paleta do site (D-049).
 - `src/lib/routes.ts`: todos os endereços nos três idiomas (fonte única de links, sitemap e hreflang).
 - `src/styles/tokens.css`: cores dos dois temas, tipos, espaços, sombras.

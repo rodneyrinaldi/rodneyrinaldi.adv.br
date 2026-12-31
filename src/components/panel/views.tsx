@@ -7,12 +7,14 @@ import type { ReactNode } from "react";
 import { advisoryProfiles, readings, situationById, situations } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { productById, products } from "@/lib/products";
+import { isLiveService, serviceById, services } from "@/lib/services";
 import { pathOf, type View } from "@/lib/routes";
 import { addressLine, cityLine, site } from "@/lib/site";
 import { t } from "@/lib/texts";
 import { Lockup } from "../Brand";
 import { ProductLanding, SoonPage } from "../b2b/ProductLanding";
-import { AdvisoryCard, ProductCard, ReadingCard, SituationCard } from "../cards/Cards";
+import { ServiceLanding } from "../services/ServiceLanding";
+import { AdvisoryCard, ProductCard, ReadingCard, ServiceCard, SituationCard } from "../cards/Cards";
 import { Channels } from "../shared/Channels";
 import { Avatar } from "../shared/PhotoFrame";
 import { ContactForm } from "./ContactForm";
@@ -85,6 +87,8 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
     const next = situations[i + 1];
     const related = readings.filter((r) => r.situation === s.id);
     const advisory = advisoryProfiles.filter((p) => p.situations.includes(s.id));
+    // Published services of this situation (D-064); a draft stays out of the panel.
+    const served = services.filter((sv) => sv.situation === s.id && isLiveService(sv));
     return {
       title: text.title,
       description: text.headline,
@@ -137,6 +141,13 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
               </a>
             )}
           </div>
+          {served.map((sv) => (
+            <p key={sv.id} className={styles.serviceLine}>
+              <a href={pathOf(`service:${sv.id}`, lang)} data-no-panel>
+                {pick(sv.text, lang).situationLine}
+              </a>
+            </p>
+          ))}
         </>
       ),
     };
@@ -373,6 +384,35 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
     };
   }
 
+  // Representation (D-065): a card per published service, each opening its own full page.
+  if (kind === "representation") {
+    const live = services.filter(isLiveService);
+    return {
+      title: pick(t.navRepresentation, lang),
+      description: pick(t.repDescription, lang),
+      crumbs: [home, { label: pick(t.navRepresentation, lang) }],
+      body: (
+        <>
+          <p className={styles.eyebrow}>{pick(t.repEyebrow, lang)}</p>
+          <Title page={asPage}>{pick(t.repTitle, lang)}</Title>
+          <p className={styles.intro}>{pick(live.length ? t.repLead : t.repEmpty, lang)}</p>
+          {live.length > 0 && (
+            <div className={styles.cards}>
+              {live.map((sv) => (
+                <ServiceCard key={sv.id} service={sv} lang={lang} />
+              ))}
+            </div>
+          )}
+          <div className={`actions ${styles.more}`}>
+            <a className="btn btn-main" href={pathOf("help", lang)}>
+              {pick(t.repTalk, lang)}
+            </a>
+          </div>
+        </>
+      ),
+    };
+  }
+
   // Full pages under /b2b, never panels (D-044): the "coming soon" page and each product's own page.
   if (kind === "soon") {
     return {
@@ -392,6 +432,18 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
       description: landing.lead,
       crumbs: [home, { label: pick(t.navB2b, lang), href: pathOf("b2b", lang) }, { label: pick(p.text, lang).name }],
       body: <ProductLanding product={p} lang={lang} />,
+    };
+  }
+
+  if (kind === "service") {
+    const sv = serviceById(id);
+    if (!sv) return null;
+    const x = pick(sv.text, lang);
+    return {
+      title: x.title,
+      description: x.description,
+      crumbs: [home, { label: pick(t.navRepresentation, lang), href: pathOf("representation", lang) }, { label: x.card.name }],
+      body: <ServiceLanding service={sv} lang={lang} />,
     };
   }
 

@@ -11,13 +11,13 @@ import { t } from "@/lib/texts";
 import styles from "./FormFold.module.css";
 
 /**
- * The questionnaire fold of a B2B product page (D-055). Hidden by default: it renders nothing at all unless
- * the address carries ?form=<slug> naming a form that exists, is active and may open on this product page.
+ * The questionnaire fold of a B2B product or service page (D-055, D-064). Hidden by default: it renders nothing at all unless
+ * the address carries ?form=<slug> naming a form that exists, is active and may open on this page.
  * The page itself stays a static page; the browser asks the server for the form. No links, no menus: only
  * the questions, the consent and the confirmation. On sending, the server returns the PDF it also e-mailed,
  * and the browser downloads those same bytes.
  */
-export function FormFold({ productId }: { productId: string }) {
+export function FormFold({ pageId }: { pageId: string }) {
   const [form, setForm] = useState<PublicForm | null>(null);
   const [answers, setAnswers] = useState<FormAnswers>({});
   const [consent, setConsent] = useState(false);
@@ -31,7 +31,7 @@ export function FormFold({ productId }: { productId: string }) {
     const slug = new URLSearchParams(window.location.search).get(FORM_PARAM);
     if (!slug) return;
     let alive = true;
-    fetch(`${API.form(slug)}?page=${encodeURIComponent(productId)}`, { headers: { Accept: "application/json" } })
+    fetch(`${API.form(slug)}?page=${encodeURIComponent(pageId)}`, { headers: { Accept: "application/json" } })
       .then((r) => (r.ok ? (r.json() as Promise<{ form?: PublicForm }>) : null))
       .then((body) => {
         if (!alive || !body?.form) return;
@@ -43,12 +43,14 @@ export function FormFold({ productId }: { productId: string }) {
         setAnswers(start);
         setStartedAt(Date.now());
         setForm(body.form);
+        // A link to #formulario (the service page buttons) lands on the fold once it exists.
+        if (window.location.hash === "#formulario") requestAnimationFrame(() => box.current?.scrollIntoView());
       })
       .catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [productId]);
+  }, [pageId]);
 
   // The receipt lives only in this tab's memory.
   useEffect(
@@ -93,7 +95,7 @@ export function FormFold({ productId }: { productId: string }) {
       const response = await fetch(API.form(form.slug), {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/pdf, application/json" },
-        body: JSON.stringify({ page: productId, answers, consent, [HONEYPOT]: trap, elapsedMs: startedAt > 0 ? Date.now() - startedAt : 0 }),
+        body: JSON.stringify({ page: pageId, answers, consent, [HONEYPOT]: trap, elapsedMs: startedAt > 0 ? Date.now() - startedAt : 0 }),
       });
       if (response.ok && response.headers.get("content-type")?.includes("application/pdf")) {
         const blob = await response.blob();

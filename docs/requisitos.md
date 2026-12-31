@@ -83,6 +83,30 @@ Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.t
   download; reenvio pelo e-mail do visitante se o envio falhar. Sem links na dobra além desse.
   Formulário ativo: `stj-mcp-pioneers` (`/b2b/stj-mcp?form=stj-mcp-pioneers`).
 
+## Serviços e Representação (D-064, D-065)
+
+- **Menu:** "Serviços" abre uma lista com Assessoria, Representação e B2B para advogados; no celular, os três
+  ficam na linha do "Mais", antes de Leituras e Quem sou.
+- **Representação:** serviços para clientes com uma necessidade particular, cada um numa página que fala com
+  esse cliente. Não é produto do B2B (de advogado para advogado) nem a assessoria mensal (D-032). Dados e
+  textos em `src/lib/services.ts`; textos de origem em `docs/textos/`.
+- **Endereços:** painel `/representacao`, `/en/representation`, `/es/representacion`, com um cartão por
+  serviço publicado; cada serviço em `/representacao/<slug>`, página inteira, nunca painel. Sem serviço
+  publicado, o painel mostra só a abertura e "Contar o meu caso".
+- **Barra do topo:** igual à do B2B: nome e OAB, "Voltar a Representação" (também no fim da página) só quando
+  a página foi aberta pelo painel nesta aba, idioma e tema. Aberta direto, sem "Voltar".
+- **Busca:** x-default em inglês, porque o público vive fora do Brasil. Rascunho (`draft: true`): abre pelo
+  link, com `noindex`, fora do painel, do sitemap e sem a linha no painel da situação.
+- **Questionário:** um por idioma (`forms` do serviço), aberto por `?form=<slug>`; os botões "Começar pela
+  primeira análise" levam ao do idioma da página, já rolado até a dobra (`#formulario`).
+- **Herança no Brasil para famílias que vivem no exterior:** inventário de bens no Brasil com herdeiros fora
+  do país. Os textos falam com o próprio herdeiro que vive fora, nunca com um parente no Brasil. Seções: é o
+  seu caso; quem herda, com a ilustração "Quem herda na sua família?"; o que dá para fazer de longe; os seis
+  passos; por que olhar agora; o que ajuda a começar; palavras que você vai ouvir; perguntas frequentes; o
+  que a página não faz. Situação: "Alguém da família faleceu", que tem uma linha para a página. Publicada em 31/12/2026, com os
+  pontos de `docs/textos/heranca-no-brasil.md` confirmados pelo autor. No herdei.adv.br: faixa na
+  home, tema "Mora fora do Brasil e tem herança aqui" e nota no Guia, levando à página no mesmo idioma.
+
 ## Páginas e painéis
 
 | Página | pt | en | es |
@@ -155,10 +179,12 @@ prefixo.
 ## Pendências
 
 - P-01 critério de tudo; P-02 slogan e textos; P-03 mídia (vídeo, retrato); P-08 atendimento em inglês e
-  espanhol; bio definitiva;
+  espanhol (confirmado pelo autor para o serviço de herança no exterior, D-067); bio definitiva;
   revisão das traduções; miniaturas de compartilhamento com arte aprovada.
 - B2B (D-044 a D-047): link de download e condições de acesso do stj-mcp; link discreto na home; landings
   antigas de FeePilot e TaskPilot (redirecionar para cá quando tiverem página); revisão das traduções do B2B.
 - Envio do formulário de contato: código pronto, aguardando o Resend reconhecer o DNS do domínio remetente.
   Fica aceito quando o domínio estiver verificado e um envio de teste chegar. Até lá o formulário responde
   "não enviado" e indica WhatsApp e e-mail.
+- Serviço de herança no exterior (D-064): entradas no herdei.adv.br (faixa, tema e nota), pela janela daquele
+  projeto.

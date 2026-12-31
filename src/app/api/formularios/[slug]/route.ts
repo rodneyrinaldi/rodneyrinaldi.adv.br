@@ -1,8 +1,8 @@
 /**
- * Questionnaires of the B2B product pages (D-055).
+ * Questionnaires of the B2B product and service pages (D-055, D-064).
  *
- * GET  /api/formularios/<slug>?page=<product id>  the form, only if it exists, is active and may open on
- *      that product page; otherwise 404 with no detail, and the page shows nothing.
+ * GET  /api/formularios/<slug>?page=<product or service id>  the form, only if it exists, is active and may open on
+ *      that page; otherwise 404 with no detail, and the page shows nothing.
  * POST /api/formularios/<slug>  JSON { page, answers, consent, elapsedMs }: checks the answers, builds
  *      ONE PDF, sends it attached to the control e-mail (subject: the form's exact title) and only then
  *      returns the same bytes for the visitor's download. Nothing is stored and answers are never logged.
