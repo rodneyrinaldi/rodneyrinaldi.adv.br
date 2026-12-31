@@ -97,6 +97,8 @@ Amostra aprovada: `prototipo/b2b.html`. Produtos e textos em `src/lib/products.t
   a página foi aberta pelo painel nesta aba, idioma e tema. Aberta direto, sem "Voltar".
 - **Busca:** x-default em inglês, porque o público vive fora do Brasil. Rascunho (`draft: true`): abre pelo
   link, com `noindex`, fora do painel, do sitemap e sem a linha no painel da situação.
+- **Miniatura:** o painel e cada serviço têm imagem de compartilhamento própria (`/og/<idioma>/...`), com o
+  globo da página no quadro petróleo; um teste confere que todo serviço publicado tem a sua.
 - **Questionário:** um por idioma (`forms` do serviço), aberto por `?form=<slug>`; os botões "Começar pela
   primeira análise" levam ao do idioma da página, já rolado até a dobra (`#formulario`).
 - **Herança no Brasil para famílias que vivem no exterior:** inventário de bens no Brasil com herdeiros fora

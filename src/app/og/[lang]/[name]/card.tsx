@@ -2,7 +2,8 @@
  * Share image (Open Graph, 1200 x 630) of each kind of page (D-022). Same layout everywhere: the brand on
  * top, a label for the kind of page, the title and a short text, the address and OAB at the bottom.
  * The right side changes with the kind: the author's photo (home, about), the contact (help) or the
- * page's own geometric motif (situations, readings, privacy).
+ * page's own geometric motif (situations, readings, privacy). Representation and its services show the globe
+ * of the service page, lines from Brazil to other countries (D-065), as a product shows its logo.
  *
  * Rendered by next/og (Satori), which has no CSS variables: the colors below are the dark theme of
  * src/styles/tokens.css and must follow it.
@@ -30,7 +31,7 @@ const C = {
   line: "rgba(233, 216, 196, 0.13)",
 };
 
-type Art = { kind: "photo" } | { kind: "motif"; seeds: string[] } | { kind: "contact" } | { kind: "product"; id: string };
+type Art = { kind: "photo" } | { kind: "motif"; seeds: string[] } | { kind: "contact" } | { kind: "product"; id: string } | { kind: "globe" };
 type Card = { label: string; title: string; text: string; art: Art };
 
 /** What the image of a view says. Same texts as the page itself. */
@@ -86,12 +87,12 @@ export function cardOf(view: View, lang: Locale): Card | null {
       return { label: `${L(t.navB2b)} · ${x.label}`, title: x.title, text: "", art: p.brand ? { kind: "product", id: p.id } : { kind: "motif", seeds: [`b2b-${p.id}`] } };
     }
     case "representation":
-      return { label: L(t.navServices), title: L(t.repTitle), text: L(t.repDescription), art: { kind: "motif", seeds: ["representation", "service-heranca-no-brasil"] } };
+      return { label: L(t.navRepresentation), title: L(t.repTitle), text: L(t.repDescription), art: { kind: "globe" } };
     case "service": {
       const sv = serviceById(id);
       if (!sv) return null;
       const x = pick(sv.text, lang);
-      return { label: `${L(t.navRepresentation)} · ${x.label}`, title: x.title, text: x.description, art: { kind: "motif", seeds: [`service-${sv.id}`] } };
+      return { label: x.label, title: x.title, text: x.description, art: { kind: "globe" } };
     }
     case "about":
       return { label: L(t.navAbout), title: site.author.name, text: L(t.aboutDescription), art: { kind: "photo" } };
@@ -110,6 +111,13 @@ function fit(text: string, max: number): string {
   const cut = text.slice(0, max);
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.:;]$/, "")}…`;
 }
+
+/* The globe on the service page's stage (ServiceLanding), in the dark theme: --globe-ring and --terracotta. */
+const GLOBE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+<g stroke="rgba(242,237,229,0.34)" stroke-width="1.6"><circle cx="160" cy="160" r="140"/><ellipse cx="160" cy="160" rx="140" ry="54"/><ellipse cx="160" cy="160" rx="62" ry="140"/></g>
+<g stroke="#d4956a" stroke-width="2.4" stroke-dasharray="6 8"><path d="M196 222 C 150 120, 110 90, 70 84"/><path d="M196 222 C 230 140, 250 110, 262 96"/><path d="M196 222 C 170 170, 120 160, 88 176"/></g>
+<g fill="#f2ede5"><circle cx="70" cy="84" r="7"/><circle cx="262" cy="96" r="7"/><circle cx="88" cy="176" r="7"/></g>
+<circle cx="196" cy="222" r="11" fill="#d4956a"/></svg>`;
 
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
@@ -187,6 +195,14 @@ function art(a: Art, lang: Locale, assets: Assets) {
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 380, height: 380, borderRadius: 28, background: "#081c21", border: "1px solid rgba(212, 149, 106, 0.3)" }}>
         <img src={assets.products[a.id]} width={320} height={199} alt="" />
+      </div>
+    );
+  }
+  if (a.kind === "globe") {
+    // The same petrol box as a product's logo (--stj-bg, --stj-line), so every landing page reads alike.
+    return (
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 380, height: 380, borderRadius: 28, background: "#081c21", border: "1px solid rgba(212, 149, 106, 0.3)" }}>
+        <img src={svgUri(GLOBE_SVG)} width={300} height={300} alt="" />
       </div>
     );
   }

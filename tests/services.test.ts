@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { loadForms } from "../src/lib/forms-store";
 import { LOCALES, pick } from "../src/lib/i18n";
 import { pageMetadata } from "../src/lib/seo";
-import { isIndexed, isFullPageView, isPanelPath, pathOf, resolvePath } from "../src/lib/routes";
+import { isIndexed, isFullPageView, isPanelPath, ogImageOf, ogViews, pathOf, resolvePath } from "../src/lib/routes";
 import { isLiveService, services } from "../src/lib/services";
 import { situationById } from "../src/lib/content";
 
@@ -63,4 +63,13 @@ test("each language opens its own questionnaire, active and allowed on the page"
       assert.equal(f.lang, lang);
       assert.ok(f.pages.includes(s.id));
     }
+});
+
+test("Representation and every published service have their own share image", () => {
+  const og = ogViews();
+  assert.ok(og.includes("representation"));
+  for (const s of services.filter(isLiveService)) {
+    assert.ok(og.includes(`service:${s.id}`), s.id);
+    for (const lang of LOCALES) assert.equal(ogImageOf(`service:${s.id}`, lang), `/og/${lang}/service-${s.id}.png`);
+  }
 });
