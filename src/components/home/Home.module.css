@@ -378,12 +378,13 @@
 }
 
 /* ---------- Me: the author's portrait ---------- */
+/* Round, like every profile photo (D-066). */
 .frame {
   position: relative;
   width: 50%;
   justify-self: end; /* next to the text */
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
+  aspect-ratio: 1;
+  border-radius: var(--radius-dot);
   overflow: hidden;
   background: linear-gradient(160deg, var(--frame-from), var(--frame-to));
   box-shadow: 0 24px 50px var(--shadow-color);
@@ -393,7 +394,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 22%;
 }
 .mePlace {
   color: var(--text-soft);
@@ -402,7 +403,6 @@
   .frame {
     max-width: 210px;
     justify-self: start;
-    aspect-ratio: 1;
   }
 }
 
